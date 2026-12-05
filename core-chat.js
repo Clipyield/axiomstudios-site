@@ -88,7 +88,7 @@
   btn.type='button';btn.className='cc-open';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','cc-panel');
   var panel=document.createElement('section');
   panel.id='cc-panel';panel.className='cc-panel';panel.hidden=true;panel.setAttribute('aria-label','AXIOM.core chat');
-  panel.innerHTML='<div class="cc-head"><span class="cc-av" aria-hidden="true">A<i>.</i></span><div><b class="cc-title"></b><small class="cc-sub"></small></div><button type="button" class="cc-x">×</button></div>'+
+  panel.innerHTML='<div class="cc-head"><span class="cc-av" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40"><defs><clipPath id="cc-clip"><circle cx="20" cy="20" r="17"/></clipPath></defs><circle class="cc-ring" cx="20" cy="20" r="18.5"/><g clip-path="url(#cc-clip)"><path class="cc-w cc-w1" d="M-24 20 q6 -7 12 0 t12 0 q6 -7 12 0 t12 0 q6 -7 12 0 t12 0 q6 -7 12 0 t12 0"/><path class="cc-w cc-w2" d="M-24 20 q6 -4.5 12 0 t12 0 q6 -4.5 12 0 t12 0 q6 -4.5 12 0 t12 0 q6 -4.5 12 0 t12 0"/><path class="cc-w cc-w3" d="M-24 20 q6 -2.5 12 0 t12 0 q6 -2.5 12 0 t12 0 q6 -2.5 12 0 t12 0 q6 -2.5 12 0 t12 0"/></g></svg></span><div><b class="cc-title"></b><small class="cc-sub"></small></div><button type="button" class="cc-x">×</button></div>'+
     '<div class="cc-log" role="log" aria-live="polite"></div><div class="cc-chips"></div>'+
     '<form class="cc-form" autocomplete="off"><input class="cc-in" maxlength="200" aria-label=""><button class="cc-send" type="submit"></button></form>';
   document.body.appendChild(panel);document.body.appendChild(btn);
