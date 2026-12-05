@@ -30,3 +30,14 @@
 .cc-in::placeholder{color:var(--dim)}
 .cc-send{flex:none;font:600 12px/1 var(--mono);color:var(--ink);background:var(--amber);border:0;border-radius:999px;padding:0 14px;cursor:pointer}
 .cc-open:focus-visible,.cc-x:focus-visible,.cc-chip:focus-visible,.cc-send:focus-visible,.cc-in:focus-visible,.cc-link:focus-visible{outline:2px solid var(--amber-2);outline-offset:2px}
+/* soft motion */
+@keyframes cc-pop{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes cc-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes cc-pulse{0%,100%{box-shadow:0 0 0 0 rgba(22,19,14,.45)}60%{box-shadow:0 0 0 7px rgba(22,19,14,0)}}
+.cc-panel{transform-origin:bottom right;animation:cc-pop .32s cubic-bezier(.2,.8,.2,1) both}
+.cc-open{animation:cc-in .4s ease-out both;transition:transform .2s ease,background .2s ease}
+.cc-open:hover{transform:translateY(-2px)}
+.cc-dot{animation:cc-pulse 2.4s ease-out infinite}
+.cc-msg{animation:cc-in .28s ease-out both}
+.cc-chip,.cc-link,.cc-send{transition:border-color .2s ease,color .2s ease,background .2s ease}
+@media (prefers-reduced-motion:reduce){.cc-panel,.cc-open,.cc-dot,.cc-msg{animation:none}.cc-open:hover{transform:none}}
