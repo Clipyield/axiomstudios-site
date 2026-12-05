@@ -82,13 +82,17 @@
     return best;
   }
 
+  var weft=null,weftT=0;
+  function face(state,ms){if(!weft)return;clearTimeout(weftT);weft.setState(state);if(ms)weftT=setTimeout(function(){weft.setState(input.value?'listening':'idle')},ms)}
+  function mountWeft(){if(weft||!window.WeftAvatar)return;weft=window.WeftAvatar.mount(panel.querySelector('.cc-av canvas'),44);face('greeting',2600)}
+  var ws=document.createElement('script');ws.src='weft_avatar.js';ws.onload=function(){if(!panel.hidden)mountWeft()};document.head.appendChild(ws);
   var css=document.createElement('link');css.rel='stylesheet';css.href='core-chat.css';document.head.appendChild(css);
 
   var btn=document.createElement('button');
   btn.type='button';btn.className='cc-open';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','cc-panel');
   var panel=document.createElement('section');
   panel.id='cc-panel';panel.className='cc-panel';panel.hidden=true;panel.setAttribute('aria-label','AXIOM.core chat');
-  panel.innerHTML='<div class="cc-head"><span class="cc-av" aria-hidden="true">A<i>.</i></span><div><b class="cc-title"></b><small class="cc-sub"></small></div><button type="button" class="cc-x">×</button></div>'+
+  panel.innerHTML='<div class="cc-head"><span class="cc-av" aria-hidden="true"><canvas></canvas></span><div><b class="cc-title"></b><small class="cc-sub"></small></div><button type="button" class="cc-x">×</button></div>'+
     '<div class="cc-log" role="log" aria-live="polite"></div><div class="cc-chips"></div>'+
     '<form class="cc-form" autocomplete="off"><input class="cc-in" maxlength="200" aria-label=""><button class="cc-send" type="submit"></button></form>';
   document.body.appendChild(panel);document.body.appendChild(btn);
@@ -111,7 +115,8 @@
   }
   function answer(q){
     var t=match(q),l=lang();
-    setTimeout(function(){t?say('bot',t.a[l],t.links):say('bot',FALLBACK[l],['mail','fiverr'])},350);
+    face('thinking');
+    setTimeout(function(){t?say('bot',t.a[l],t.links):say('bot',FALLBACK[l],['mail','fiverr']);face(t?'answering':'asking',2800)},900);
   }
   function ask(q){q=q.trim();if(!q)return;say('me',q);answer(q)}
   function render(){
@@ -124,17 +129,18 @@
     panel.querySelector('.cc-send').textContent=L.send;
     chips.replaceChildren();
     TOPICS.forEach(function(t){if(!t.chip)return;var c=document.createElement('button');c.type='button';c.className='cc-chip';c.textContent=t.chip[lang()];
-      c.addEventListener('click',function(){say('me',c.textContent);setTimeout(function(){say('bot',t.a[lang()],t.links)},350)});chips.appendChild(c)});
+      c.addEventListener('click',function(){say('me',c.textContent);face('thinking');setTimeout(function(){say('bot',t.a[lang()],t.links);face('answering',2800)},900)});chips.appendChild(c)});
   }
   var greeted=false;
   function toggle(open){
     panel.hidden=!open;btn.setAttribute('aria-expanded',String(open));btn.classList.toggle('cc-hide',open);
-    if(open){if(!greeted){greeted=true;say('bot',T[lang()].hello)}if(window.matchMedia('(min-width:700px)').matches)input.focus()}
+    if(open){if(weft)face('greeting',2200);else mountWeft();if(!greeted){greeted=true;say('bot',T[lang()].hello)}if(window.matchMedia('(min-width:700px)').matches)input.focus()}
     else btn.focus();
   }
   btn.addEventListener('click',function(){toggle(true)});
   panel.querySelector('.cc-x').addEventListener('click',function(){toggle(false)});
   panel.addEventListener('keydown',function(e){if(e.key==='Escape')toggle(false)});
+  input.addEventListener('input',function(){if(weft&&weft.state!=='thinking'&&weft.state!=='answering')face(input.value?'listening':'idle')});
   form.addEventListener('submit',function(e){e.preventDefault();ask(input.value);input.value=''});
   new MutationObserver(render).observe(root,{attributes:true,attributeFilter:['data-lang']});
   render();

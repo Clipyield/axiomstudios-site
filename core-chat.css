@@ -9,8 +9,8 @@
 .cc-head>div{flex:1;min-width:0}
 .cc-head b{display:block;font:700 14px/1.2 var(--display)}
 .cc-head small{display:block;color:var(--mute);font:400 11px/1.3 var(--mono)}
-.cc-av{flex:none;width:34px;height:34px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font:900 15px/1 var(--display)}
-.cc-av i{font-style:normal;color:var(--amber)}
+.cc-av{flex:none;width:48px;height:48px;border-radius:12px;background:#0d0c0b;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.cc-av canvas{display:block}
 .cc-x{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--mute);font-size:24px;line-height:1;cursor:pointer}
 .cc-x:hover{color:var(--text);background:var(--bg)}
 .cc-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
