@@ -71,9 +71,14 @@ html[data-lang="en"] .de,html[data-lang="de"] .en{display:none!important}
 .hero h1{font-size:clamp(48px,8.4vw,128px);font-weight:900;font-stretch:72%;line-height:.88;letter-spacing:-.03em;margin-top:18px}
 .hero h1 em{font-style:normal;color:var(--amber)}
 .hero .lede{font-size:clamp(18px,1.7vw,22px);color:#cfc9be}
-.reel{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
-.reel .phone:nth-child(2){margin-top:56px}
-@media (max-width:900px){.reel{max-width:520px}}
+.reel{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:12px}
+.reel .phone{flex:0 0 calc((100% - 24px)/3);display:block;color:inherit;text-decoration:none;border-radius:16px;transition:transform .25s ease,border-color .25s ease}
+.reel .phone:hover{transform:translateY(-4px);border-color:var(--amber)}
+.reel .phone:nth-child(2){margin-top:40px}
+.reel .phone:nth-child(n+4){margin-top:-28px}
+.reel .phone:nth-child(5){margin-top:12px}
+@media (max-width:900px){.reel{max-width:640px}}
+@media (max-width:520px){.reel .phone{flex-basis:calc((100% - 12px)/2)}.reel .phone:nth-child(n){margin-top:0}.reel .phone:nth-child(2n){margin-top:32px}.reel .phone:nth-child(5){margin-top:-20px}}
 
 /* phone video frame */
 .phone{position:relative;border-radius:22px;overflow:hidden;background:#000;border:1px solid var(--line);aspect-ratio:9/16;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
@@ -201,8 +206,11 @@ footer a{color:var(--text)}
       </div>
     </div>
     <div class="reel">
-      <div class="phone"><video autoplay muted loop playsinline preload="auto" poster="img/spot3-poster-en.jpg" aria-hidden="true" data-swap data-en="video/loop-spot3.mp4" data-de="video/loop-spot3-de.mp4" data-poster-en="img/spot3-poster-en.jpg" data-poster-de="img/spot3-poster-de.jpg"><source src="video/loop-spot3.mp4" type="video/mp4"></video><span class="label"><span class="en">Brand spot</span><span class="de">Imagespot</span></span></div>
-      <div class="phone"><video autoplay muted loop playsinline preload="auto" poster="img/spot2-poster-en.jpg" aria-hidden="true" data-swap data-en="video/loop-spot2.mp4" data-de="video/loop-spot2-de.mp4" data-poster-en="img/spot2-poster-en.jpg" data-poster-de="img/spot2-poster-de.jpg"><source src="video/loop-spot2.mp4" type="video/mp4"></video><span class="label"><span class="en">Social ad</span><span class="de">Social Ad</span></span></div>
+      <a class="phone" href="#work"><video autoplay muted loop playsinline preload="auto" poster="img/spot3-poster-en.jpg" aria-hidden="true" data-swap data-en="video/loop-spot3.mp4" data-de="video/loop-spot3-de.mp4" data-poster-en="img/spot3-poster-en.jpg" data-poster-de="img/spot3-poster-de.jpg"><source src="video/loop-spot3.mp4" type="video/mp4"></video><span class="label"><span class="en">Brand spot</span><span class="de">Imagespot</span></span></a>
+      <a class="phone" href="#work"><video autoplay muted loop playsinline preload="auto" poster="img/spot2-poster-en.jpg" aria-hidden="true" data-swap data-en="video/loop-spot2.mp4" data-de="video/loop-spot2-de.mp4" data-poster-en="img/spot2-poster-en.jpg" data-poster-de="img/spot2-poster-de.jpg"><source src="video/loop-spot2.mp4" type="video/mp4"></video><span class="label"><span class="en">Social ad</span><span class="de">Social Ad</span></span></a>
+      <a class="phone" href="#work"><video autoplay muted loop playsinline preload="metadata" poster="img/lw8-poster-hoch.jpg" aria-hidden="true"><source src="video/loop-lw8.mp4" type="video/mp4"></video><span class="label"><span class="en">Product film</span><span class="de">Produktfilm</span></span></a>
+      <a class="phone" href="#core"><video autoplay muted loop playsinline preload="metadata" poster="img/loop-core-poster.jpg" aria-hidden="true"><source src="video/loop-core.mp4" type="video/mp4"></video><span class="label"><span class="en">AXIOM.core</span><span class="de">AXIOM.core</span></span></a>
+      <a class="phone" href="#shadow"><video autoplay muted loop playsinline preload="metadata" poster="img/loop-shadow-poster.jpg" aria-hidden="true"><source src="video/loop-shadow.mp4" type="video/mp4"></video><span class="label"><span class="en">Shadow</span><span class="de">Shadow</span></span></a>
     </div>
   </div>
 </header>
