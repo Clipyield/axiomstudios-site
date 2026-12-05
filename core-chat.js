@@ -421,7 +421,8 @@
 
   /* Shadow, creative part 1: a short demo of a night run, in the style of the Shadow spot */
   function nightRun(){
-    if(busy)return;busy=1;var L=S_T[ul()],run=++runId;
+    log.querySelectorAll('.cc-yn').forEach(function(x){x.disabled=true});
+    busy=1;var L=S_T[ul()],run=++runId;
     var box=el('div','cc-msg cc-bot cc-s cc-run');box.appendChild(el('b','cc-run-t',L.demoTitle));
     var list=el('div','cc-run-l');box.appendChild(list);
     var nums=el('div','cc-nums'),n={};
@@ -429,7 +430,7 @@
     box.appendChild(nums);log.appendChild(box);down();face('working');
     var i=0,c={tried:0,blocked:0,found:0};
     (function step(){
-      if(run!==runId||persona!=='shadow'){busy=0;return}
+      if(run!==runId||persona!=='shadow'){if(run===runId)busy=0;return}
       if(i>=RUN.length){busy=0;say('bot',L.demoEnd,['quiz']);setChips(['quiz','report','fix','copy']);face('answering',2600);return}
       var r=RUN[i++],row=el('div','cc-run-r'+(r[3]?'':' cc-bad'));
       row.appendChild(el('i',null,r[0]));row.appendChild(el('span',null,ul()==='de'?r[2]:r[1]));row.appendChild(el('em',null,r[3]?L.ok:L.bad));
@@ -441,10 +442,11 @@
   /* Shadow, creative part 2: it red-teams the visitor with five yes/no questions. Nothing is stored or sent. */
   var runId=0;
   function quiz(){
-    if(busy)return;busy=1;var L=S_T[ul()],run=++runId,found=0,i=0;
+    log.querySelectorAll('.cc-yn').forEach(function(x){x.disabled=true});
+    busy=1;var L=S_T[ul()],run=++runId,found=0,i=0;
     say('bot',L.quizStart);face('working');
     (function next(){
-      if(run!==runId||persona!=='shadow'){busy=0;return}
+      if(run!==runId||persona!=='shadow'){if(run===runId)busy=0;return}
       if(i>=QUIZ.length){busy=0;var m=say('bot',found?L.resBad(found):L.resGood,found?['core','fiverr']:['core']);
         var again=el('button','cc-link',L.again);again.type='button';again.addEventListener('click',quiz);m.querySelector('.cc-links').appendChild(again);
         setChips(['why','night','core','run']);face(found?'waiting':'idle',3000);return}
