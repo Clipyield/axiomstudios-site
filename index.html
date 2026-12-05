@@ -123,7 +123,7 @@ html[data-lang="en"] .de,html[data-lang="de"] .en{display:none!important}
 
 /* social */
 .social{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.handles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.handles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
 @media (max-width:760px){.handles{grid-template-columns:1fr}}
 .handles a{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;border:1px solid var(--line);border-radius:18px;padding:22px 24px;background:var(--bg);transition:border-color .15s}
 .handles a:hover{border-color:var(--amber)}
@@ -328,6 +328,25 @@ footer a{color:var(--text)}
   </div>
 </section>
 
+<section id="core">
+  <div class="wrap">
+    <div class="duo" style="margin-top:0;border-top:0;padding-top:0">
+      <div class="phone" style="max-width:340px;margin:0 auto"><video controls playsinline preload="none" poster="img/core-spot-poster.jpg" aria-label="AXIOM.core spot"><source src="video/core-spot.mp4" type="video/mp4"></video></div>
+      <div>
+        <p class="eyebrow"><span class="en">New · AXIOM.core</span><span class="de">Neu · AXIOM.core</span></p>
+        <h2 class="en">Your own team on your PC. Your rules.</h2>
+        <h2 class="de">Ihr eigenes Team auf Ihrem PC. Ihre Regeln.</h2>
+        <p class="lede en">AXIOM.core runs the busywork of a small company: orders, invoices, customer updates, posts. One helper per job, all on a computer you own, under your company's name. Nothing leaves without your tap.</p>
+        <p class="lede de">AXIOM.core erledigt die Routinearbeit im kleinen Betrieb: Bestellungen, Rechnungen, Kundenupdates, Postings. Ein Helfer pro Aufgabe, alles auf Ihrem eigenen Rechner, unter Ihrem Firmennamen. Nichts geht raus ohne Ihren Klick.</p>
+        <div class="row" style="margin-top:18px">
+          <a class="btn" href="https://www.fiverr.com/axiom_ind" target="_blank" rel="noopener"><span class="en">Order on Fiverr</span><span class="de">Auf Fiverr buchen</span></a>
+          <a class="btn ghost" href="#contact"><span class="en">Ask for a demo</span><span class="de">Demo anfragen</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="social" id="social">
   <div class="wrap">
     <div class="head">
@@ -339,6 +358,8 @@ footer a{color:var(--text)}
       <a href="https://www.instagram.com/axiom.5tudi05/" target="_blank" rel="noopener"><div><b>Instagram</b><br><span>@axiom.5tudi05</span></div></a>
       <a href="https://www.tiktok.com/@4xi0m.5tudi05" target="_blank" rel="noopener"><div><b>TikTok</b><br><span>@4xi0m.5tudi05</span></div></a>
       <a href="https://www.youtube.com/@4xi0m.5tudi05" target="_blank" rel="noopener"><div><b>YouTube</b><br><span>@4xi0m.5tudi05</span></div></a>
+      <a href="https://www.linkedin.com/in/okan-urhan/" target="_blank" rel="noopener"><div><b>LinkedIn</b><br><span>Okan Urhan</span></div></a>
+      <a href="https://www.fiverr.com/axiom_ind" target="_blank" rel="noopener"><div><b>Fiverr</b><br><span><span class="en">Hire us</span><span class="de">Direkt buchen</span> · axiom_ind</span></div></a>
     </div>
   </div>
 </section>
