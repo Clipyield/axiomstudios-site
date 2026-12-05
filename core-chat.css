@@ -3,7 +3,7 @@
 .cc-open:hover{background:var(--amber-2)}
 .cc-open.cc-hide{display:none}
 .cc-dot{width:8px;height:8px;border-radius:50%;background:var(--ink)}
-.cc-panel{--cc-acc:var(--amber);--cc-acc2:var(--amber-2);padding:0;margin:0;position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:61;width:min(370px,calc(100vw - 32px));height:min(540px,calc(100dvh - 32px));display:flex;flex-direction:column;background:var(--bg-2);color:var(--text);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 30px 70px -20px rgba(0,0,0,.9);font:400 14px/1.45 var(--body)}
+.cc-panel{--cc-acc:var(--amber);--cc-acc2:var(--amber-2);padding:0;margin:0;position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:61;width:min(370px,calc(100vw - 32px));height:min(620px,calc(100dvh - 32px));display:flex;flex-direction:column;background:var(--bg-2);color:var(--text);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 30px 70px -20px rgba(0,0,0,.9);font:400 14px/1.45 var(--body)}
 .cc-panel[hidden]{display:none}
 .cc-head{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px;border-bottom:1px solid var(--line);background:var(--bg-3)}
 .cc-head>div{flex:1;min-width:0}
@@ -21,8 +21,9 @@
 .cc-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .cc-link{font:600 12px/1 var(--mono);color:var(--ink);background:var(--cc-acc);border-radius:999px;padding:8px 11px;text-decoration:none}
 .cc-link+.cc-link{background:none;color:var(--text);border:1px solid var(--line)}
-.cc-chips{display:flex;gap:6px;overflow-x:auto;padding:0 14px 10px;scrollbar-width:none}
-.cc-chips::-webkit-scrollbar{display:none}
+.cc-chips{display:flex;flex-wrap:wrap;gap:6px;padding:2px 14px 10px;max-height:104px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;flex:none}
+.cc-chips.cc-chips-open{max-height:190px}
+.cc-chip-more{border-style:dashed!important;color:var(--mute)!important}
 .cc-chip{flex:none;font:500 12px/1 var(--mono);color:var(--text);background:none;border:1px solid var(--line);border-radius:999px;padding:8px 11px;cursor:pointer;white-space:nowrap}
 .cc-chip:hover{border-color:var(--cc-acc);color:var(--cc-acc)}
 .cc-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:var(--bg-3)}
