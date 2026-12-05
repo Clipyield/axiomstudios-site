@@ -71,16 +71,26 @@ html[data-lang="en"] .de,html[data-lang="de"] .en{display:none!important}
 .hero h1{font-size:clamp(48px,8.4vw,128px);font-weight:900;font-stretch:72%;line-height:.88;letter-spacing:-.03em;margin-top:18px}
 .hero h1 em{font-style:normal;color:var(--amber)}
 .hero .lede{font-size:clamp(18px,1.7vw,22px);color:#cfc9be}
-.reel{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:12px}
-.reel .phone{flex:0 0 calc((100% - 24px)/3);display:block;color:inherit;text-decoration:none;border-radius:16px;transition:transform .25s ease,border-color .25s ease}
-.reel .phone:hover{transform:translateY(-4px);border-color:var(--amber)}
-.reel .phone:nth-child(2){margin-top:40px}
-.reel .phone:nth-child(n+4){margin-top:-28px}
-.reel .phone:nth-child(5){margin-top:12px}
-@media (max-width:900px){.reel{max-width:640px}}
-@media (max-width:520px){.reel .phone{flex-basis:calc((100% - 12px)/2)}.reel .phone:nth-child(n){margin-top:0}.reel .phone:nth-child(2n){margin-top:32px}.reel .phone:nth-child(5){margin-top:-20px}}
-
-/* phone video frame */
+.reel{display:flex;flex-direction:column;align-items:center;gap:18px}
+.deck{position:relative;width:min(100%,330px);aspect-ratio:9/16;touch-action:pan-y}
+.deck .phone{position:absolute;inset:0;display:block;color:inherit;text-decoration:none;opacity:0;pointer-events:none;transform:scale(.8);transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .6s ease,border-color .25s ease;will-change:transform}
+.deck .phone:first-child,.deck .phone[data-pos="0"]{opacity:1;pointer-events:auto;transform:none;z-index:5}
+.deck.on .phone:first-child:not([data-pos="0"]){opacity:0;pointer-events:none}
+.deck .phone[data-pos="0"]:hover{border-color:var(--amber)}
+.deck .phone[data-pos="1"]{opacity:.75;pointer-events:auto;cursor:pointer;z-index:4;transform:translateX(13%) rotate(5deg) scale(.92)}
+.deck .phone[data-pos="2"]{opacity:.4;z-index:3;transform:translateX(24%) rotate(10deg) scale(.84)}
+.deck .phone[data-pos="-1"]{opacity:.75;pointer-events:auto;cursor:pointer;z-index:4;transform:translateX(-13%) rotate(-5deg) scale(.92)}
+.deck .phone[data-pos="-2"]{opacity:.4;z-index:3;transform:translateX(-24%) rotate(-10deg) scale(.84)}
+.deck-nav{display:flex;align-items:center;gap:14px}
+.deck-nav button{font:inherit;color:var(--text);background:none;border:1px solid var(--line);border-radius:999px;width:38px;height:38px;cursor:pointer;display:grid;place-items:center;transition:border-color .2s,color .2s}
+.deck-nav button:hover{border-color:var(--amber);color:var(--amber)}
+.deck-dots{display:flex;gap:8px}
+.deck-dots i{width:22px;height:4px;border-radius:2px;background:var(--line);cursor:pointer;overflow:hidden;position:relative}
+.deck-dots i.on::after{content:"";position:absolute;inset:0;background:var(--amber);transform-origin:left;animation:deckbar var(--deck-ms,6000ms) linear forwards}
+.deck-dots.hold i.on::after{animation:none}
+@keyframes deckbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (max-width:900px){.deck{width:min(74%,300px)}}
+@media (prefers-reduced-motion:reduce){.deck .phone{transition:none}.deck-dots i.on::after{animation:none}}
 .phone{position:relative;border-radius:22px;overflow:hidden;background:#000;border:1px solid var(--line);aspect-ratio:9/16;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
 .phone video{width:100%;height:100%;object-fit:cover}
 .phone .label{position:absolute;left:10px;top:10px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;background:rgba(18,17,16,.7);padding:5px 8px;border-radius:999px;pointer-events:none}
@@ -206,11 +216,18 @@ footer a{color:var(--text)}
       </div>
     </div>
     <div class="reel">
+     <div class="deck" id="deck">
       <a class="phone" href="#work"><video autoplay muted loop playsinline preload="auto" poster="img/spot3-poster-en.jpg" aria-hidden="true" data-swap data-en="video/loop-spot3.mp4" data-de="video/loop-spot3-de.mp4" data-poster-en="img/spot3-poster-en.jpg" data-poster-de="img/spot3-poster-de.jpg"><source src="video/loop-spot3.mp4" type="video/mp4"></video><span class="label"><span class="en">Brand spot</span><span class="de">Imagespot</span></span></a>
       <a class="phone" href="#work"><video autoplay muted loop playsinline preload="auto" poster="img/spot2-poster-en.jpg" aria-hidden="true" data-swap data-en="video/loop-spot2.mp4" data-de="video/loop-spot2-de.mp4" data-poster-en="img/spot2-poster-en.jpg" data-poster-de="img/spot2-poster-de.jpg"><source src="video/loop-spot2.mp4" type="video/mp4"></video><span class="label"><span class="en">Social ad</span><span class="de">Social Ad</span></span></a>
       <a class="phone" href="#work"><video autoplay muted loop playsinline preload="metadata" poster="img/lw8-poster-hoch.jpg" aria-hidden="true"><source src="video/loop-lw8.mp4" type="video/mp4"></video><span class="label"><span class="en">Product film</span><span class="de">Produktfilm</span></span></a>
       <a class="phone" href="#core"><video autoplay muted loop playsinline preload="metadata" poster="img/loop-core-poster.jpg" aria-hidden="true"><source src="video/loop-core.mp4" type="video/mp4"></video><span class="label"><span class="en">AXIOM.core</span><span class="de">AXIOM.core</span></span></a>
       <a class="phone" href="#shadow"><video autoplay muted loop playsinline preload="metadata" poster="img/loop-shadow-poster.jpg" aria-hidden="true"><source src="video/loop-shadow.mp4" type="video/mp4"></video><span class="label"><span class="en">Shadow</span><span class="de">Shadow</span></span></a>
+     </div>
+     <div class="deck-nav" id="decknav" hidden>
+      <button type="button" data-deck="-1" aria-label="Previous spot">&#8592;</button>
+      <div class="deck-dots" id="deckdots"></div>
+      <button type="button" data-deck="1" aria-label="Next spot">&#8594;</button>
+     </div>
     </div>
   </div>
 </header>
@@ -466,6 +483,34 @@ footer a{color:var(--text)}
   var b=document.getElementById('demostart');
   if(b)b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='demo/waermepumpe/?lang='+cur();f.title='LW-8 3D';f.setAttribute('allowfullscreen','');document.getElementById('demoframe').replaceChildren(f)});
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('video[autoplay]').forEach(function(v){v.removeAttribute('autoplay');v.pause()})}
+  (function(){
+    var deck=document.getElementById('deck');if(!deck)return;
+    var cards=[].slice.call(deck.querySelectorAll('.phone')),n=cards.length,cur=0,MS=6000,timer=null,hold=false;
+    var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var nav=document.getElementById('decknav'),dots=document.getElementById('deckdots');
+    cards.forEach(function(c,i){var d=document.createElement('i');d.addEventListener('click',function(){go(i,true)});dots.appendChild(d)});
+    nav.hidden=false;deck.classList.add('on');dots.style.setProperty('--deck-ms',MS+'ms');
+    function draw(){
+      cards.forEach(function(c,i){
+        var d=(i-cur+n)%n;if(d>n/2)d-=n;
+        c.setAttribute('data-pos',d);c.tabIndex=d===0?0:-1;
+        var v=c.querySelector('video');if(!v)return;
+        if(d===0&&!still){v.play().catch(function(){})}else{v.pause()}
+      });
+      [].forEach.call(dots.children,function(d,i){d.classList.remove('on');if(i===cur){void d.offsetWidth;d.classList.add('on')}});
+    }
+    function arm(){clearTimeout(timer);dots.classList.toggle('hold',hold||still);if(!hold&&!still)timer=setTimeout(function(){go(cur+1)},MS)}
+    function go(i){cur=(i%n+n)%n;draw();arm()}
+    cards.forEach(function(c,i){c.addEventListener('click',function(e){if(i!==cur){e.preventDefault();go(i)}})});
+    nav.querySelectorAll('[data-deck]').forEach(function(b){b.addEventListener('click',function(){go(cur+Number(b.dataset.deck))})});
+    deck.addEventListener('mouseenter',function(){hold=true;arm()});
+    deck.addEventListener('mouseleave',function(){hold=false;arm()});
+    var x0=null;
+    deck.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+    deck.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40)go(cur+(dx<0?1:-1))},{passive:true});
+    document.addEventListener('visibilitychange',function(){if(document.hidden){clearTimeout(timer)}else{arm()}});
+    go(0);
+  })();
 })();
 </script>
 <script src="core-chat.js" defer></script>
