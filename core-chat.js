@@ -11,11 +11,11 @@
     en:{open:'Ask .core',title:'AXIOM.core',sub:'Quick answers · nothing you type is stored',
       ph:'Type a question…',send:'Send',close:'Close chat',
       hello:'Hi, I\'m .core. Ask me what AXIOM.core does or what the studio makes. For orders I\'ll point you to Fiverr.',
-      fiverr:'Open Fiverr',mail:'Write an email',demo:'Ask for a demo',work:'See the work',follow:'Our channels',toShadow:'Talk to Shadow',toCore:'Ask Core',spot:'Watch the spot',talk:'Talk to'},
+      fiverr:'Open Fiverr',mail:'Write an email',demo:'Ask for a demo',work:'See the work',follow:'Our channels',test:'Test my company',toShadow:'Talk to Shadow',toCore:'Ask Core',spot:'Watch the spot',talk:'Talk to'},
     de:{open:'.core fragen',title:'AXIOM.core',sub:'Schnelle Antworten · nichts wird gespeichert',
       ph:'Frage eingeben…',send:'Senden',close:'Chat schließen',
       hello:'Hallo, ich bin .core. Fragen Sie mich, was AXIOM.core macht oder was das Studio produziert. Für Bestellungen verweise ich auf Fiverr.',
-      fiverr:'Fiverr öffnen',mail:'E-Mail schreiben',demo:'Demo anfragen',work:'Arbeiten ansehen',follow:'Unsere Kanäle',toShadow:'Mit Shadow sprechen',toCore:'Core fragen',spot:'Spot ansehen',talk:'Sprechen mit'}
+      fiverr:'Fiverr öffnen',mail:'E-Mail schreiben',demo:'Demo anfragen',work:'Arbeiten ansehen',follow:'Unsere Kanäle',test:'Meinen Betrieb testen',toShadow:'Mit Shadow sprechen',toCore:'Core fragen',spot:'Spot ansehen',talk:'Sprechen mit'}
   };
 
   /* Each topic: chip label, keywords (lowercase, both languages), answer, optional "more" (second level), links, follow-up topics. */
@@ -122,6 +122,8 @@
      a:{en:"Shadow is my critic. Every night it attacks a copy of me, looking for weak points, and reports what it found. It never changes anything itself: you approve every fix. It is colder than I am, but you can talk to it.",
         de:"Shadow ist mein Kritiker. Jede Nacht greift es eine Kopie von mir an, sucht Schwachstellen und berichtet, was es gefunden hat. Es ändert selbst nie etwas: Sie geben jede Korrektur frei. Es ist kühler als ich, aber Sie können mit ihm sprechen."},
      links:["shadow","spot"],next:["privacy","approve","core"]},
+    {id:"test",chip:{en:"Test my company",de:"Meinen Betrieb testen"},act:"toquiz",
+     k:["test my company","test me","teste mich","teste","testen","betrieb","my company","meinen betrieb testen","betrieb testen","firma testen","quiz","check my company","selbsttest","self test","security check","sicherheitscheck","five questions","fünf fragen"]},
     {id:"ai",chip:{en:"Is this AI?",de:"Ist das KI?"},
      k:["ai","ki","artificial","künstliche","intelligence","intelligenz","chatgpt","gpt","claude","llm","model","modell","machine learning"],
      a:{en:"Yes. The helpers in AXIOM.core are AI agents. They run with your own AI account on your own PC, and a person approves what goes out.",
@@ -277,7 +279,7 @@
     {weak:'no', en:'If an invoice was changed last week, would you notice today?',de:'Wenn letzte Woche eine Rechnung geändert wurde: Würden Sie es heute merken?'},
     {weak:'yes',en:'Does customer data leave your own computers for routine work?',de:'Verlassen Kundendaten für Routinearbeit Ihre eigenen Rechner?'}];
 
-  var P={core:{start:['core','tasks','brand','privacy','price','shadow'],T:T,topics:TOPICS,fallback:FALLBACK,fbLinks:['mail','fiverr'],think:'thinking',miss:'asking',wait:900},
+  var P={core:{start:['core','tasks','test','privacy','price','shadow'],T:T,topics:TOPICS,fallback:FALLBACK,fbLinks:['mail','fiverr'],think:'thinking',miss:'asking',wait:900},
          shadow:{start:['run','quiz','who','night','fix'],T:S_T,topics:S_TOPICS,fallback:S_FALLBACK,fbLinks:['core','mail'],think:'searching',miss:'waiting',wait:1200}};
   var persona='core';
   function TT(k){var s=P[persona].T[ul()];return k in s?s[k]:T[ul()][k]}
@@ -345,6 +347,7 @@
 
   function linkEl(kind){
     var L=T[ul()],a;
+    if(kind==='test'){a=el('button','cc-link',L.test);a.type='button';a.addEventListener('click',startTest);return a}
     if(kind==='shadow'||kind==='core'||kind==='run'||kind==='quiz'){
       a=el('button','cc-link',kind==='shadow'?L.toShadow:kind==='core'?L.toCore:S_TOPICS[kind==='run'?0:1].chip[ul()]);a.type='button';
       a.addEventListener('click',function(){kind==='run'?nightRun():kind==='quiz'?quiz():setPersona(kind)});return a}
@@ -373,6 +376,7 @@
     var st=mem[persona];
     if(t.act==="run")return nightRun();
     if(t.act==="quiz")return quiz();
+    if(t.act==="toquiz")return startTest();
     var again=st.seen[t.id]&&t.more&&!st.more[t.id];
     if(again)st.more[t.id]=1;
     st.seen[t.id]=1;st.last=t;st.miss=0;
@@ -383,8 +387,9 @@
     setTimeout(function(){
       if(persona!==who)return;
       deliver(t);
-      if(!t.act){face("answering",2800);
-        if(t2&&!t2.act)setTimeout(function(){if(persona===who){deliver(t2);face("answering",2800)}},1100)}
+      if(t.act)return;
+      {face("answering",2800);
+        if(t2&&!t2.act&&!t.act)setTimeout(function(){if(persona===who){deliver(t2);face("answering",2800)}},1100)}
     },cfg.wait);
   }
   function miss(nearHits){
@@ -456,11 +461,13 @@
     })();
   }
 
+  /* one tap from anywhere: switch to Shadow and start the five questions */
+  function startTest(){runId++;busy=0;if(persona!=='shadow')setPersona('shadow');setTimeout(quiz,persona==='shadow'&&met?700:300)}
   function setPersona(p,quiet){
     if(p===persona||!P[p])return;runId++;busy=0;clearTimeout(weftT);persona=p;panel.setAttribute('data-p',p);
     panel.querySelectorAll('.cc-tabs button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-p')===p))});
     chipIds=null;chipsOpen=false;render();
-    if(!quiet){note(p==='shadow'?S_T[ul()].joined:S_T[ul()].back);if(p==='shadow'&&!met){met=true;say('bot',S_T[ul()].hello)}}
+    if(!quiet){note(p==='shadow'?S_T[ul()].joined:S_T[ul()].back);if(p==='shadow'&&!met){met=true;say('bot',S_T[ul()].hello,['quiz','run'])}}
     face(p==='shadow'?'idle':'greeting',p==='shadow'?0:2000);
   }
   /* Suggestions wrap onto several lines (no sideways scrolling) and follow the conversation. */
@@ -488,11 +495,12 @@
     drawChips();
   }
   var greeted=false,met=false;
-  function toggle(open,p){
+  function toggle(open,p,act){
     panel.hidden=!open;btn.setAttribute('aria-expanded',String(open));btn.classList.toggle('cc-hide',open);
     if(open){mountWeft();
-      if(p&&p!==persona){if(!greeted&&p==='shadow'){greeted=true;met=true;setPersona(p,true);say('bot',S_T[ul()].hello)}else setPersona(p)}
-      else if(!greeted){greeted=true;say('bot',T[ul()].hello)}
+      if(p&&p!==persona){if(!greeted&&p==='shadow'){greeted=true;met=true;setPersona(p,true);say('bot',S_T[ul()].hello,['quiz','run'])}else setPersona(p)}
+      else if(!greeted){greeted=true;say('bot',T[ul()].hello,['test'])}
+      if(act==='quiz')startTest();
       if(persona==='core')face('greeting',2200);
       if(window.matchMedia('(min-width:700px)').matches)input.focus()}
     else btn.focus();
@@ -503,8 +511,8 @@
   panel.addEventListener('keydown',function(e){if(e.key==='Escape')toggle(false)});
   input.addEventListener('input',function(){var w=wefts[persona];if(w&&!busy&&w.state!=='thinking'&&w.state!=='searching'&&w.state!=='answering')face(input.value?'listening':'idle')});
   form.addEventListener('submit',function(e){e.preventDefault();ask(input.value);input.value=''});
-  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-chat]');if(a){e.preventDefault();toggle(true,a.getAttribute('data-chat'))}});
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-chat]');if(a){e.preventDefault();toggle(true,a.getAttribute('data-chat'),a.getAttribute('data-chat-act'))}});
   new MutationObserver(function(){chatLang=null;render()}).observe(root,{attributes:true,attributeFilter:['data-lang']});
   render();
-  window.__coreChat={match:match,rank:rank,open:function(p){toggle(true,p)}};
+  window.__coreChat={match:match,rank:rank,open:function(p,act){toggle(true,p,act)}};
 })();
