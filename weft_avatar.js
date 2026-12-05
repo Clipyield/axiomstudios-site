@@ -166,7 +166,7 @@ function start(){if(!LOOP&&LIVE.size)LOOP=requestAnimationFrame(loop)}
 function mount(cv,S,pers){
  pers=pers||{};const E=EYES[pers.eye]||EYES.round,kn=pers.knot||[2,3];
  const o={cv,ctx:cv.getContext('2d'),S,w:new Array(NS).fill(0),lx:0,ly:0,open:1,bt:-9,nb:1+Math.random()*3,seed:(Math.random()*99)|0,spin:0,state:0,col:PAL.g,
-  own:pers.color||null,kp:kn[0],kq:kn[1],ex:E[0],ey:E[1],pupil:E[2],twin:pers.eye==='twin',blink:pers.blink||1,look:pers.look||1,spinK:pers.spin==null?1:pers.spin,sparkle:!!pers.sparkle,tmp:-1,tmpEnd:0,vis:true};
+  own:pers.color||null,kp:kn[0],kq:kn[1],ex:E[0],ey:E[1],pupil:E[2],twin:pers.eye==='twin',blink:pers.blink||1,look:pers.look||1,spinK:pers.spin==null?1:pers.spin,sparkle:!!pers.sparkle,mono:!!pers.mono,tmp:-1,tmpEnd:0,vis:true};
  o.w[0]=1;
  let T=0,last=performance.now(),drawn=false;const born=last;
  const resize=s=>{o.S=s;cv.width=Math.round(s*dpr);cv.height=Math.round(s*dpr);cv.style.width=cv.style.height=s+'px';drawn=false};resize(S);
@@ -175,7 +175,7 @@ function mount(cv,S,pers){
   const fps=o.S<40?(CALM?FPS_CALM_SMALL:FPS_SMALL):(CALM?FPS_CALM_BIG:FPS_BIG);if(now-last<1000/fps-2)return;
   const dt=Math.min(0.08,(now-last)/1000);last=now;drawn=true;if(!RM)T+=dt;
   if(o.tmp>=0&&now>o.tmpEnd)o.tmp=-1;const cur=o.tmp>=0?o.tmp:o.state;
-  const c=[0,0,0],e=Math.min(1,dt*6);for(let i=0;i<NS;i++){o.w[i]+=((i===cur?1:0)-o.w[i])*e;const sc=(o.own&&ST[i].own)?o.own:ST[i].c;for(let k=0;k<3;k++)c[k]+=o.w[i]*sc[k]}o.col=c;
+  const c=[0,0,0],e=Math.min(1,dt*6);for(let i=0;i<NS;i++){o.w[i]+=((i===cur?1:0)-o.w[i])*e;const sc=(o.own&&(ST[i].own||o.mono))?o.own:ST[i].c;for(let k=0;k<3;k++)c[k]+=o.w[i]*sc[k]}o.col=c;
   let tx,ty;if(now-P.t<2500){const r=cv.getBoundingClientRect(),dx=P.x-(r.left+r.width/2),dy=P.y-(r.top+r.height/2),m=Math.hypot(dx,dy)+140;tx=dx/m;ty=dy/m}
   else{const k=Math.floor(T/(1.7/o.look))+o.seed;tx=(hs(k,1,0)-0.5)*1.3;ty=(hs(k,2,0)-0.5)*0.8;if(hs(k,3,0)<0.35){tx=0;ty=0}}
   const g=Math.min(1,dt*9*o.look);o.lx+=(tx-o.lx)*g;o.ly+=(ty-o.ly)*g;
