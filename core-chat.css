@@ -1,0 +1,43 @@
+/* AXIOM.core chat widget */
+.cc-open{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:60;display:inline-flex;align-items:center;gap:9px;font:600 13px/1 var(--mono);letter-spacing:.06em;color:var(--ink);background:var(--amber);border:0;border-radius:999px;padding:13px 18px;cursor:pointer;box-shadow:0 14px 34px -12px rgba(0,0,0,.8)}
+.cc-open:hover{background:var(--amber-2)}
+.cc-open.cc-hide{display:none}
+.cc-dot{width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.cc-panel{padding:0;margin:0;position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:61;width:min(370px,calc(100vw - 32px));height:min(540px,calc(100dvh - 32px));display:flex;flex-direction:column;background:var(--bg-2);color:var(--text);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 30px 70px -20px rgba(0,0,0,.9);font:400 14px/1.45 var(--body)}
+.cc-panel[hidden]{display:none}
+.cc-head{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px;border-bottom:1px solid var(--line);background:var(--bg-3)}
+.cc-head>div{flex:1;min-width:0}
+.cc-head b{display:block;font:700 14px/1.2 var(--display)}
+.cc-head small{display:block;color:var(--mute);font:400 11px/1.3 var(--mono)}
+.cc-av{flex:none;width:34px;height:34px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font:900 15px/1 var(--display)}
+.cc-av i{font-style:normal;color:var(--amber)}
+.cc-x{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--mute);font-size:24px;line-height:1;cursor:pointer}
+.cc-x:hover{color:var(--text);background:var(--bg)}
+.cc-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.cc-msg{max-width:86%;padding:9px 12px;border-radius:14px}
+.cc-msg p{margin:0}
+.cc-bot{align-self:flex-start;background:var(--bg-3);border:1px solid var(--line);border-bottom-left-radius:4px}
+.cc-me{align-self:flex-end;background:var(--amber);color:var(--ink);border-bottom-right-radius:4px}
+.cc-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cc-link{font:600 12px/1 var(--mono);color:var(--ink);background:var(--amber);border-radius:999px;padding:8px 11px;text-decoration:none}
+.cc-link+.cc-link{background:none;color:var(--text);border:1px solid var(--line)}
+.cc-chips{display:flex;gap:6px;overflow-x:auto;padding:0 14px 10px;scrollbar-width:none}
+.cc-chips::-webkit-scrollbar{display:none}
+.cc-chip{flex:none;font:500 12px/1 var(--mono);color:var(--text);background:none;border:1px solid var(--line);border-radius:999px;padding:8px 11px;cursor:pointer;white-space:nowrap}
+.cc-chip:hover{border-color:var(--amber);color:var(--amber)}
+.cc-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:var(--bg-3)}
+.cc-in{flex:1;min-width:0;font:400 16px/1.2 var(--body);color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:10px 14px}
+.cc-in::placeholder{color:var(--dim)}
+.cc-send{flex:none;font:600 12px/1 var(--mono);color:var(--ink);background:var(--amber);border:0;border-radius:999px;padding:0 14px;cursor:pointer}
+.cc-open:focus-visible,.cc-x:focus-visible,.cc-chip:focus-visible,.cc-send:focus-visible,.cc-in:focus-visible,.cc-link:focus-visible{outline:2px solid var(--amber-2);outline-offset:2px}
+/* soft motion */
+@keyframes cc-pop{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes cc-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes cc-pulse{0%,100%{box-shadow:0 0 0 0 rgba(22,19,14,.45)}60%{box-shadow:0 0 0 7px rgba(22,19,14,0)}}
+.cc-panel{transform-origin:bottom right;animation:cc-pop .32s cubic-bezier(.2,.8,.2,1) both}
+.cc-open{animation:cc-in .4s ease-out both;transition:transform .2s ease,background .2s ease}
+.cc-open:hover{transform:translateY(-2px)}
+.cc-dot{animation:cc-pulse 2.4s ease-out infinite}
+.cc-msg{animation:cc-in .28s ease-out both}
+.cc-chip,.cc-link,.cc-send{transition:border-color .2s ease,color .2s ease,background .2s ease}
+@media (prefers-reduced-motion:reduce){.cc-panel,.cc-open,.cc-dot,.cc-msg{animation:none}.cc-open:hover{transform:none}}
