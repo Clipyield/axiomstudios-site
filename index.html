@@ -184,6 +184,15 @@ footer a{color:var(--text)}
 @media (max-width:760px){footer .wrap{grid-template-columns:1fr}}
 .shadow-hint{margin:18px 0 0;padding-left:12px;border-left:3px solid #ff3b2f;color:var(--mute);font-size:15px;max-width:46ch}
 .shadow-btn{background:#ff3b2f;border-color:#ff3b2f;color:#fff}.shadow-btn:hover{background:#ff5a4f;border-color:#ff5a4f}
+.pamph{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,28px);margin-top:28px}
+.pamph a.pcard{display:block;text-decoration:none;color:var(--text);background:var(--bg-2);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .15s,transform .15s}
+.pamph a.pcard:hover{border-color:var(--amber);transform:translateY(-3px)}
+.pamph a.pcard img{display:block;width:100%;height:auto;aspect-ratio:210/297;object-fit:cover;background:var(--bg-3)}
+.pamph .cap{display:block;padding:14px 16px 16px}
+.pamph .cap b{display:block;font-size:17px;line-height:1.2}
+.pamph .cap small{display:block;margin-top:6px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+.pamph a.pcard.red small{color:#ff5a4f}
+@media (max-width:760px){.pamph{grid-template-columns:1fr 1fr}.pamph a.pcard:last-child{grid-column:1/-1;max-width:50%;justify-self:center}}
 .shadow-sec .phone{border-color:#4a1d18;box-shadow:0 30px 70px -30px rgba(255,59,47,.45)}
 </style>
 </head>
@@ -392,6 +401,24 @@ footer a{color:var(--text)}
           <a class="btn ghost" href="https://www.fiverr.com/axiom_ind" target="_blank" rel="noopener"><span class="en">Order on Fiverr</span><span class="de">Auf Fiverr buchen</span></a>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="brochures" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow"><span class="en">AXIOM.core · Brochures</span><span class="de">AXIOM.core · Infoblätter</span></p>
+    <h2 class="en">Read it on paper.</h2>
+    <h2 class="de">Zum Nachlesen.</h2>
+    <p class="lede en">Three short brochures, two pages each: what your .core does in a working day, how it checks your office's security, and how Shadow tests our own system every night. Open, save or print.</p>
+    <p class="lede de">Drei kurze Infoblätter, je zwei Seiten: was Ihr .core an einem Arbeitstag übernimmt, wie er die Sicherheit Ihres Büros prüft und wie Shadow jede Nacht unser eigenes System testet. Öffnen, speichern oder ausdrucken.</p>
+    <div class="pamph">
+      <a class="pcard en" href="docs/AXIOM_core_AI-Worker_EN.pdf" target="_blank" rel="noopener"><img src="img/pamphlets/AXIOM_core_AI-Worker_EN.jpg" alt="You clock off. Your office keeps working." loading="lazy" width="636" height="900"><span class="cap"><b>You clock off. Your office keeps working.</b><small>AI worker · PDF</small></span></a>
+      <a class="pcard de" href="docs/AXIOM_core_KI-Mitarbeiter_DE.pdf" target="_blank" rel="noopener"><img src="img/pamphlets/AXIOM_core_KI-Mitarbeiter_DE.jpg" alt="Feierabend. Ihr Büro arbeitet weiter." loading="lazy" width="636" height="900"><span class="cap"><b>Feierabend. Ihr Büro arbeitet weiter.</b><small>KI-Mitarbeiter · PDF</small></span></a>
+      <a class="pcard en" href="docs/AXIOM_core_Cybersecurity_EN.pdf" target="_blank" rel="noopener"><img src="img/pamphlets/AXIOM_core_Cybersecurity_EN.jpg" alt="The door is locked. And your PC?" loading="lazy" width="636" height="900"><span class="cap"><b>The door is locked. And your PC?</b><small>Security · PDF</small></span></a>
+      <a class="pcard de" href="docs/AXIOM_core_Cybersicherheit_DE.pdf" target="_blank" rel="noopener"><img src="img/pamphlets/AXIOM_core_Cybersicherheit_DE.jpg" alt="Die Tür ist zu. Und Ihr PC?" loading="lazy" width="636" height="900"><span class="cap"><b>Die Tür ist zu. Und Ihr PC?</b><small>Cybersicherheit · PDF</small></span></a>
+      <a class="pcard red en" href="docs/AXIOM_core_Shadow_EN.pdf" target="_blank" rel="noopener"><img src="img/pamphlets/AXIOM_core_Shadow_EN.jpg" alt="Every night he breaks in. Into our own system." loading="lazy" width="636" height="900"><span class="cap"><b>Every night he breaks in. Into our own system.</b><small>Shadow · PDF</small></span></a>
+      <a class="pcard red de" href="docs/AXIOM_core_Shadow_DE.pdf" target="_blank" rel="noopener"><img src="img/pamphlets/AXIOM_core_Shadow_DE.jpg" alt="Jede Nacht bricht er ein. Bei uns selbst." loading="lazy" width="636" height="900"><span class="cap"><b>Jede Nacht bricht er ein. Bei uns selbst.</b><small>Shadow · PDF</small></span></a>
     </div>
   </div>
 </section>
