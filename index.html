@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AXIOM.studios · Ad films, social media, automation</title>
-<meta name="description" content="AXIOM.studios, Salzburg: ad spots, brand films and product videos for companies that think big, plus social media management and automation that keep your channels running.">
+<title>AXIOM.studios · Werbefilm, Social Media &amp; Automatisierung · Salzburg</title>
+<meta name="description" content="AXIOM.studios ist ein Werbestudio in Seekirchen bei Salzburg: Werbespots, Imagefilme und Produktvideos, dazu Social-Media-Betreuung und Automatisierung. Ad films, social media and automation from Salzburg, Austria.">
 <link rel="stylesheet" href="fonts-v2.css">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/og.jpg">
@@ -16,7 +16,50 @@
 <meta property="og:description" content="Ad spots, brand films and product videos for companies that think big. Plus social media management and automation. Salzburg, Austria.">
 <meta property="og:url" content="https://axiomstudios.at/">
 <meta property="og:image" content="https://axiomstudios.at/img/og.jpg">
+<meta property="og:locale" content="de_AT">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:image:alt" content="AXIOM.studios, Werbestudio in Salzburg">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["ProfessionalService", "Organization"],
+      "@id": "https://axiomstudios.at/#studio",
+      "name": "AXIOM.studios",
+      "alternateName": ["AXIOM studios", "Axiom Studios Salzburg", "AXIOM.industries"],
+      "description": "Werbestudio in Seekirchen am Wallersee bei Salzburg: Werbespots, Imagefilme, Produktvideos, Social-Media-Betreuung und Automatisierung für Unternehmen.",
+      "url": "https://axiomstudios.at/",
+      "logo": "https://axiomstudios.at/img/og.jpg",
+      "image": "https://axiomstudios.at/img/og.jpg",
+      "email": "okan@axiomstudios.at",
+      "telephone": "+43 690 10702616",
+      "vatID": "ATU83848801",
+      "founder": {"@type": "Person", "name": "Okan Urhan", "jobTitle": "Founder & Creative Director", "sameAs": "https://www.linkedin.com/in/okan-urhan/"},
+      "address": {"@type": "PostalAddress", "streetAddress": "Salzburger Straße 22/8", "postalCode": "5201", "addressLocality": "Seekirchen am Wallersee", "addressRegion": "Salzburg", "addressCountry": "AT"},
+      "areaServed": [{"@type": "Country", "name": "Austria"}, {"@type": "Country", "name": "Germany"}, {"@type": "Country", "name": "Switzerland"}],
+      "knowsLanguage": ["de", "en"],
+      "knowsAbout": ["Werbespot", "Imagefilm", "Produktvideo", "Social-Media-Marketing", "Social-Media-Betreuung", "Automatisierung", "Ad film production"],
+      "sameAs": [
+        "https://www.instagram.com/axiom.5tudi05/",
+        "https://www.tiktok.com/@axiom.5tudi05",
+        "https://www.youtube.com/@4xi0m.5tudi05",
+        "https://www.twitch.tv/axiom_c0re",
+        "https://www.fiverr.com/axiom_ind"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://axiomstudios.at/#site",
+      "url": "https://axiomstudios.at/",
+      "name": "AXIOM.studios",
+      "inLanguage": ["de-AT", "en"],
+      "publisher": {"@id": "https://axiomstudios.at/#studio"}
+    }
+  ]
+}
+</script>
 <style>
 :root{
   --bg:#121110; --bg-2:#1b1a18; --bg-3:#24221f; --line:#34312c;
@@ -478,6 +521,7 @@ footer a{color:var(--text)}
     if(save){try{localStorage.setItem(KEY,l)}catch(e){}}
   }
   var start=null;try{start=localStorage.getItem(KEY)}catch(e){}
+  var q=(location.search.match(/[?&]lang=(de|en)\b/)||[])[1];if(q)start=q;
   if(start!=='de'&&start!=='en'){var nl=(navigator.languages&&navigator.languages[0])||navigator.language||'en';start=/^de/i.test(nl)?'de':'en'}
   setLang(start,false);
   document.querySelectorAll('[data-set-lang]').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.setLang,true)})});
