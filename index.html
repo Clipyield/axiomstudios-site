@@ -115,7 +115,8 @@ html[data-lang="en"] .de,html[data-lang="de"] .en{display:none!important}
 .svc.feature{background:linear-gradient(160deg,#2a2218,var(--bg-2) 60%);border-color:#4a3b26}
 
 /* work */
-.work{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,24px)}
+.work{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,24px)}
+@media (max-width:1180px){.work{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:980px){.work{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:620px){.work{grid-template-columns:1fr;max-width:420px;margin:0 auto}}
 .case h3{margin-top:18px;font-size:24px;font-weight:800;font-stretch:85%}
@@ -296,6 +297,13 @@ footer a{color:var(--text)}
       <p class="lede de">Studio-Spots und Beispielprojekte. Die gezeigten Geschäfte und Produkte sind erfunden und keine Kunden.</p>
     </div>
     <div class="work">
+      <article class="case">
+        <div class="phone"><video controls playsinline preload="none" poster="img/crew-shortb-poster.jpg" aria-label="THE CREW"><source src="video/crew-shortb.mp4" type="video/mp4"></video></div>
+        <h3 class="en">Your own crew.</h3><h3 class="de">Ihre eigene Crew.</h3>
+        <p class="meta"><span class="en">Brand film · 41 s</span><span class="de">Imagefilm · 41 s</span></p>
+        <p class="en">Law office, building site, farm, machine shop, delivery fleet: one crew checks, plans and does the paperwork, on your own computer, under your own rules. The companies shown are invented.</p>
+        <p class="de">Kanzlei, Baustelle, Bauernhof, Werkstatt, Lieferflotte: eine Crew prüft, plant und erledigt den Papierkram, auf Ihrem eigenen Rechner, nach Ihren Regeln. Die gezeigten Firmen sind erfunden.</p>
+      </article>
       <article class="case">
         <div class="phone"><video controls playsinline preload="none" poster="img/spot3-poster-en.jpg" data-swap data-en="video/spot3-en.mp4" data-de="video/spot3-de.mp4" data-poster-en="img/spot3-poster-en.jpg" data-poster-de="img/spot3-poster-de.jpg" aria-label="Spot 3"><source src="video/spot3-en.mp4" type="video/mp4"></video></div>
         <h3 class="en">Small scale. Big story.</h3><h3 class="de">Klein, aber oho.</h3>
