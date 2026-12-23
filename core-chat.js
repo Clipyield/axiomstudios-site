@@ -353,7 +353,7 @@
       a.addEventListener('click',function(){kind==='run'?nightRun():kind==='quiz'?quiz():setPersona(kind)});return a}
     a=el('a','cc-link');
     if(kind==='fiverr'){a.href=FIVERR;a.target='_blank';a.rel='noopener';a.textContent=L.fiverr}
-    else if(kind==='work'||kind==='follow'){a.href=kind==='work'?'#work':'#social';a.textContent=L[kind];a.addEventListener('click',function(){if(!window.matchMedia('(min-width:900px)').matches)toggle(false)})}
+    else if(kind==='work'||kind==='follow'){a.href=kind==='work'?'./#work':'./#social';a.textContent=L[kind];a.addEventListener('click',function(){if(!window.matchMedia('(min-width:900px)').matches)toggle(false)})}
     else if(kind==='spot'){a.href='#shadow';a.textContent=L.spot;a.addEventListener('click',function(){if(!window.matchMedia('(min-width:900px)').matches)toggle(false)})}
     else if(kind==='demo'){a.href='mailto:'+MAIL+'?subject='+encodeURIComponent(ul()==='de'?'Demo AXIOM.core':'AXIOM.core demo');a.textContent=L.demo}
     else{a.href='mailto:'+MAIL;a.textContent=L.mail}
