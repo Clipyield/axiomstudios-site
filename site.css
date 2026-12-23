@@ -217,3 +217,4 @@ footer p{margin:10px 0 0}
 footer a{color:var(--text);text-underline-offset:3px}
 @media (max-width:760px){footer .wrap{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+.solo>.sec{padding-top:clamp(38px,5vw,76px)}
