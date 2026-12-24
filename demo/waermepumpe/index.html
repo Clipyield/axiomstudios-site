@@ -714,7 +714,7 @@ const L=()=>CONFIG.ui[S.lang];
 const BOMT={de:{b:'Teileliste',q:'Teil suchen …',pc:'Teile',pos:'Positionen',none:'Kein Teil gefunden.',x:'×'},en:{b:'Parts list',q:'Search a part …',pc:'parts',pos:'positions',none:'No part found.',x:'×'}};
 function applyLang(){
   const u=L();document.documentElement.lang=S.lang;
-  $('brand').textContent=CONFIG.brand;$('sub').textContent=CONFIG.sub;$('foot').textContent=CONFIG.footer;
+  $('brand').textContent=CONFIG.brand;$('sub').textContent=S.lang==='en'?'Product guide':CONFIG.sub;$('foot').textContent=S.lang==='en'?'Interactive demo · AXIOM.studios · fictional sample product':CONFIG.footer;
   document.title=CONFIG.brand+' – '+CONFIG.sub;
   $('exl').textContent=u.ex;$('tcut').textContent=u.cut;$('tlab').textContent=u.lab;$('trot').textContent=u.rot;$('tsnd').textContent='🔊 '+u.snd;$('trun').textContent=u.run;$('quizbtn').textContent='?  '+u.quiz;
   $('tbom').textContent=BOMT[S.lang].b;$('bomQ').placeholder=BOMT[S.lang].q;bomRender();$('tourlbl').textContent='▶  '+u.tour;$('hint').textContent=u.hint;
