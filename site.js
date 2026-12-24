@@ -1,9 +1,11 @@
 (function(){
   var root=document.documentElement,KEY='axiom-lang',$=function(i){return document.getElementById(i)};
   var still=matchMedia('(prefers-reduced-motion: reduce)').matches,narrow=matchMedia('(max-width:900px)');
+  var T0='';
   function cur(){return root.getAttribute('data-lang')==='de'?'de':'en'}
   function setLang(l,save){
     root.setAttribute('data-lang',l);root.lang=l;
+    if(!T0)T0=document.title;document.title=l==='en'?'AXIOM.studios · Ad films and product films from Salzburg':T0;
     document.querySelectorAll('[data-set-lang]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.setLang===l))});
     document.querySelectorAll('[data-img-de]').forEach(function(i){i.src=i.getAttribute('data-img-'+l)});
     if($('demofull'))$('demofull').href='demo/waermepumpe/?lang='+l;
