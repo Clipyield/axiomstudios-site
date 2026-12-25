@@ -12,7 +12,7 @@ var s=(l.search.match(/[?&]lang=(de|en)\b/)||[])[1];try{s=s||localStorage.getIte
 if(s!=='de'&&s!=='en')s=/^de/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'de')?'de':'en';
 d.lang=s;d.setAttribute('data-lang',s)})(document.documentElement,location);
 </script>
-<link rel="stylesheet" href="fonts-v2.css?v=1225">
+<link rel="stylesheet" href="fonts-v2.css?v=1226">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/touch-icon.png">
 <link rel="canonical" href="https://axiomstudios.at/">
@@ -66,7 +66,7 @@ d.lang=s;d.setAttribute('data-lang',s)})(document.documentElement,location);
   ]
 }
 </script>
-<link rel="stylesheet" href="site.css?v=1225">
+<link rel="stylesheet" href="site.css?v=1226">
 </head>
 <body>
 <nav class="top" id="nav" aria-label="Main">
@@ -129,11 +129,12 @@ d.lang=s;d.setAttribute('data-lang',s)})(document.documentElement,location);
 <section class="sec shop" id="shop">
   <div class="wrap">
     <div class="say">
-      <h2><span class="en">Now with your name on it.</span><span class="de">Und jetzt mit Ihrem Namen.</span></h2>
-      <p class="lede"><span class="en">Type your company name and watch the sign above the door. The shop is from our spot “Small scale. Big story.” In your film, everything around it would be yours too.</span><span class="de">Tippen Sie Ihren Firmennamen ein und schauen Sie auf das Schild über der Tür. Das Geschäft stammt aus unserem Spot „Klein, aber oho.“ In Ihrem Film gehört auch alles rundherum Ihnen.</span></p>
+      <h2><span class="en">Type your name. The town lights up.</span><span class="de">Ihr Name bringt die Stadt zum Leuchten.</span></h2>
+      <p class="lede"><span class="en">Type your company name and watch what happens above the door. The shop is from our spot “Small scale. Big story.” Your own film could start just like this.</span><span class="de">Tippen Sie Ihren Firmennamen ein und schauen Sie, was über der Tür passiert. Das Geschäft stammt aus unserem Spot „Klein, aber oho.“ Genau so könnte Ihr eigener Film beginnen.</span></p>
       <label for="shopname"><span class="en">Your company name</span><span class="de">Ihr Firmenname</span></label>
       <input id="shopname" type="text" maxlength="40" autocomplete="organization" spellcheck="false" enterkeyhint="done">
-      <div class="row"><a class="btn" href="#contact" id="shopask"><span class="en">I want this film</span><span class="de">Diesen Film möchte ich</span></a><button type="button" class="btn line" id="shopsave"><span class="en">Save the picture</span><span class="de">Bild speichern</span></button></div>
+      <fieldset class="kinds"><legend><span class="en">What kind of shop?</span><span class="de">Welches Geschäft?</span></legend><input type="radio" name="shopkind" id="k-baeckerei" value="baeckerei" checked><label for="k-baeckerei"><span class="en">Bakery</span><span class="de">Bäckerei</span></label><input type="radio" name="shopkind" id="k-blumen" value="blumen"><label for="k-blumen"><span class="en">Flowers</span><span class="de">Blumen</span></label><input type="radio" name="shopkind" id="k-cafe" value="cafe"><label for="k-cafe"><span class="en">Café</span><span class="de">Café</span></label><input type="radio" name="shopkind" id="k-friseur" value="friseur"><label for="k-friseur"><span class="en">Hair salon</span><span class="de">Friseur</span></label><input type="radio" name="shopkind" id="k-werkstatt" value="werkstatt"><label for="k-werkstatt"><span class="en">Workshop</span><span class="de">Werkstatt</span></label></fieldset>
+      <div class="row"><a class="btn" href="#contact" id="shopask"><span class="en">I want this film</span><span class="de">Diesen Film möchte ich</span></a><button type="button" class="btn line" id="shopsave"><span class="sv"><span class="en">Save the picture</span><span class="de">Bild speichern</span></span><span class="sh"><span class="en">Share the picture</span><span class="de">Bild teilen</span></span></button></div>
       <p class="small"><span class="en">The name stays on your device until you send it.</span><span class="de">Der Name bleibt auf Ihrem Gerät, bis Sie ihn selbst senden.</span></p>
     </div>
     <canvas id="shopsign" width="960" height="1208" role="img" aria-label="Miniaturgeschäft mit Ihrem Firmennamen / Miniature shop with your company name"></canvas>
@@ -279,6 +280,6 @@ d.lang=s;d.setAttribute('data-lang',s)})(document.documentElement,location);
     </div>
   </div>
 </footer>
-<script src="site.js?v=1225"></script>
+<script src="site.js?v=1226"></script>
 </body>
 </html>
