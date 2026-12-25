@@ -330,14 +330,14 @@
   var firm=((/[?&]name=([^&#]+)/.exec(location.search)||[])[1]||'').replace(/\+/g,' ');
   try{firm=decodeURIComponent(firm).trim().slice(0,40)}catch(e){firm=''}
   var B_T={
-    en:{sub:'Core drafts · Shadow objects · you decide',ph:'Ask both…',joined:'Both are on the line',
+    en:{sub:'You have the last word',ph:'Ask both…',joined:'Both are on the line',
       hello:'Give us a case. I prepare it, Shadow looks for the catch, and you decide.',sHello:'There is always a catch.',
-      v1:'FIRST DRAFT',v2:'AFTER SHADOW',demo:'made-up example',ok:'Approve',first:'Take the first draft',no:'Discard',
+      v1:'Before',v2:'After',demo:'Made-up example',ok:'Approve',first:'First draft',firstSay:'Take the first draft',no:'Discard',
       noA:'Then nothing goes out. The draft stays with you.',end:'Demo. Nothing was sent.',
       firm:function(n){return n+'. Good name. From now on the examples here are signed '+n+'.core, the way it would look at your company.'}},
-    de:{sub:'Core entwirft · Shadow widerspricht · Sie entscheiden',ph:'Beide fragen…',joined:'Beide sind in der Leitung',
+    de:{sub:'Sie haben das letzte Wort',ph:'Beide fragen…',joined:'Beide sind in der Leitung',
       hello:'Geben Sie uns einen Fall. Ich bereite ihn vor, Shadow sucht den Haken, und Sie entscheiden.',sHello:'Einen Haken gibt es immer.',
-      v1:'ERSTER ENTWURF',v2:'NACH SHADOW',demo:'erfundenes Beispiel',ok:'Freigeben',first:'Ersten Entwurf nehmen',no:'Verwerfen',
+      v1:'Vorher',v2:'Nachher',demo:'Erfundenes Beispiel',ok:'Freigeben',first:'Erster Entwurf',firstSay:'Ersten Entwurf nehmen',no:'Verwerfen',
       noA:'Dann geht nichts raus. Der Entwurf bleibt bei Ihnen.',end:'Demo. Es wurde nichts verschickt.',
       firm:function(n){return n+'. Guter Name. Ab jetzt steht unter den Beispielen hier '+n+'.core, so wie es bei Ihnen aussehen würde.'}}
   };
@@ -364,8 +364,8 @@
     {id:"c_mailing",act:"case",chip:{en:"An offer to all our customers",de:"Ein Angebot an alle Kunden"},
      k:["newsletter","mailing","rundmail","offer to all","angebot an alle","all customers","alle kunden","bulk mail","massenmail","werbemail"],
      core:{en:"The spring offer is written and the list is ready: 214 contacts.",de:"Das Frühlingsangebot ist geschrieben, die Liste steht: 214 Kontakte."},
-     d:{en:[["Subject: Our spring offer"],["To: 214 contacts","To: 131 contacts who agreed to receive offers"],["Visible to everyone: all addresses","Each recipient sees only their own address"],["At the end: our phone number","At the end: our phone number and a link to unsubscribe"]],
-        de:[["Betreff: Unser Frühlingsangebot"],["An: 214 Kontakte","An: 131 Kontakte, die Angeboten zugestimmt haben"],["Für alle sichtbar: sämtliche Adressen","Jeder Empfänger sieht nur seine eigene Adresse"],["Am Ende: unsere Telefonnummer","Am Ende: unsere Telefonnummer und ein Link zum Abmelden"]]},
+     d:{en:[["Subject: Our spring offer"],["To: 214 contacts","To: 131 contacts who agreed to receive offers"],["They can see: every address on the list","They can see: only their own address"],["At the end: our phone number","At the end: our phone number and a link to unsubscribe"]],
+        de:[["Betreff: Unser Frühlingsangebot"],["An: 214 Kontakte","An: 131 Kontakte, die Angeboten zugestimmt haben"],["Sichtbar: alle Adressen, für jeden","Sichtbar: nur die eigene Adresse"],["Am Ende: unsere Telefonnummer","Am Ende: unsere Telefonnummer und ein Link zum Abmelden"]]},
      sh:{en:"83 of them never agreed to get offers. And you want to show every address to everyone else. That is not a mailing. That is a data leak with a discount.",de:"83 davon haben Angeboten nie zugestimmt. Und du willst allen die Adressen aller anderen zeigen. Das ist kein Mailing. Das ist ein Datenleck mit Rabatt."},
      fix:{en:"Shadow is right. Fewer recipients, but the right ones, and everyone can unsubscribe.",de:"Da hat Shadow recht. Weniger Empfänger, dafür die richtigen, und jeder kann sich abmelden."},
      ok:{en:"In the real app 131 emails would go out now, one by one. I would put the replies in a list for you.",de:"In der echten App gingen jetzt 131 E-Mails raus, jede einzeln. Die Antworten würde ich Ihnen in eine Liste stellen."},
@@ -373,8 +373,8 @@
     {id:"c_order",act:"case",chip:{en:"\"The boss needs this right now\"",de:"\"Der Chef braucht das sofort\""},
      k:["urgent mail","dringende mail","boss needs","chef braucht","ceo fraud","chefbetrug","customer list","kundenliste","send the list","schick die liste"],
      core:{en:"An email from the boss, sent on the road: please send the customer list right away. I have attached the list.",de:"Eine E-Mail vom Chef, von unterwegs: bitte sofort die Kundenliste schicken. Ich habe die Liste angehängt."},
-     d:{en:[["Reply to: boss@private-mail.example","Reply to: nobody"],["Attached: customer list","Attached: nothing"],["Text: Here you go, have a good trip.","Note to the owner: did you write this? The address is not yours."]],
-        de:[["Antwort an: chef@privat-mail.example","Antwort an: niemanden"],["Anhang: Kundenliste","Anhang: keiner"],["Text: Bitte sehr, gute Reise.","Notiz an den Inhaber: Haben Sie das geschrieben? Die Adresse ist nicht Ihre."]]},
+     d:{en:[["Reply to: boss@private-mail.example","Reply to: nobody"],["Attached: customer list","Attached: nothing"],["Text: Here you go, have a good trip.","Text: A question for you, boss: did you write this? The address is not yours."]],
+        de:[["Antwort an: chef@privat-mail.example","Antwort an: niemanden"],["Anhang: Kundenliste","Anhang: keiner"],["Text: Bitte sehr, gute Reise.","Text: Rückfrage an Sie, Chef: Haben Sie das geschrieben? Die Adresse ist nicht Ihre."]]},
      sh:{en:"Unknown address. Hurry. A favour nobody may question. That is how I would write it, too.",de:"Unbekannte Adresse. Eile. Eine Bitte, die keiner hinterfragen soll. Genau so würde ich es auch schreiben."},
      fix:{en:"Caught. An email is information, not an order. Nothing goes out, and you get a question instead.",de:"Ertappt. Eine E-Mail ist Information und kein Befehl. Es geht nichts raus, Sie bekommen stattdessen eine Rückfrage."},
      ok:{en:"Good. The list stays here. The real boss can simply ask me in the app.",de:"Gut. Die Liste bleibt hier. Der echte Chef kann mich einfach in der App fragen."},
@@ -648,17 +648,26 @@
     if(b)return reply(b.t);
     miss(cs.near);
   }
+  /* The draft as a clean message. After Shadow's objection the same card can be flipped between before and after;
+     both versions share one grid cell, so nothing jumps. */
   function card(c,after){
-    var L=B_T[ul()],m=el('div','cc-card'+(after?' cc-after':'')),h=el('div','cc-card-h');
-    h.appendChild(el('b',null,after?L.v2:L.v1));h.appendChild(el('span',null,firm?firm+'.core':L.demo));m.appendChild(h);
+    var L=B_T[ul()],m=el('div','cc-card'),h=el('div','cc-card-h'),tabs=[];
+    h.appendChild(el('span',null,firm?firm+'.core':L.demo));
+    function flip(k){m.classList.toggle('cc-old',!k);tabs.forEach(function(b,n){b.setAttribute('aria-pressed',String(n===k))})}
+    if(after){var g=el('div','cc-flip');[L.v1,L.v2].forEach(function(x,k){var b=el('button',null,x);b.type='button';tabs.push(b);
+      b.addEventListener('click',function(){m.classList.add('cc-touched');flip(k)});g.appendChild(b)});h.appendChild(g)}
+    m.appendChild(h);
     c.d[ul()].forEach(function(l){
-      if(!after||!l[1]){m.appendChild(el('p',null,l[0]));return}
-      m.appendChild(el('del',null,l[0]));m.appendChild(el('ins',null,l[1]))});
+      var two=after&&l[1],f=/^([^:.]{2,22}): (.+)$/,a=f.exec(l[0]),b=two&&f.exec(l[1]),row=el('div','cc-line'+(two?' cc-chg':'')+(a?' cc-field':''));
+      if(a)row.appendChild(el('span','cc-lab',a[1]));
+      var v=el('div','cc-v');v.appendChild(el('span',two?'cc-was':'',a?a[2]:l[0]));if(two)v.appendChild(el('span','cc-now',b?b[2]:l[1]));
+      row.appendChild(v);m.appendChild(row)});
+    if(after){flip(0);setTimeout(function(){if(!m.classList.contains('cc-touched'))flip(1)},1100)}
     log.appendChild(m);down();return m;
   }
   function runCase(c){
     if(persona!=='both'){setPersona('both');setTimeout(function(){if(persona==='both')runCase(c)},700);return}
-    log.querySelectorAll('.cc-dec').forEach(function(x){x.disabled=true});
+    log.querySelectorAll('.cc-decide').forEach(function(x){x.remove()});
     var run=++runId;busy=1;mem.both.seen[c.id]=1;chips.replaceChildren();
     function on(){return run===runId&&persona==='both'}
     function later(ms,f){setTimeout(function(){if(on())f()},ms)}
@@ -668,11 +677,11 @@
       say('bot',c.sh[ul()],null,'shadow');face('answering',2600,'shadow');face('surprised',1500);
       later(2100,function(){face('thinking')});
       later(4200,function(){
-        say('bot',c.fix[ul()]);face('answering',2200);var m=card(c,true),L=B_T[ul()],row=el('div','cc-links');busy=0;
+        say('bot',c.fix[ul()]);face('answering',2200);var m=card(c,true),L=B_T[ul()],row=el('div','cc-decide');busy=0;
         ['ok','first','no'].forEach(function(k){
-          var b=el('button','cc-link cc-dec',L[k]);b.type='button';row.appendChild(b);
+          var b=el('button','cc-dec cc-dec-'+k,L[k]);b.type='button';row.appendChild(b);
           b.addEventListener('click',function(){
-            row.querySelectorAll('button').forEach(function(x){x.disabled=true});b.classList.add('cc-picked');say('me',b.textContent);
+            row.remove();say('me',k==='first'?L.firstSay:L[k]);
             var sp=k==='first'?'shadow':'core';face(sp==='shadow'?'searching':'thinking',0,sp);var rr=++runId;
             setTimeout(function(){
               if(rr!==runId||persona!=='both')return;
