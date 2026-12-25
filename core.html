@@ -1,13 +1,20 @@
 <!doctype html>
-<html lang="en" data-lang="en">
+<html lang="de" data-lang="de" data-title-en="AXIOM.core · Your own team on your PC">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AXIOM.core · Ihr eigenes Team auf Ihrem PC</title>
 <meta name="description" content="AXIOM.core bereitet im kleinen Betrieb Bestellungen, Rechnungen, Kundenupdates und Postings vor, auf Ihrem eigenen Rechner. Nichts geht raus ohne Ihren Klick.">
-<link rel="stylesheet" href="fonts-v2.css">
+<script>
+/* before first paint: right language, and always the secure address */
+(function(d,l){if(l.protocol==='http:'&&/(^|\.)axiomstudios\.at$/.test(l.hostname)){l.replace('https:'+l.href.slice(5));return}
+var s=(l.search.match(/[?&]lang=(de|en)\b/)||[])[1];try{s=s||localStorage.getItem('axiom-lang')}catch(e){}
+if(s!=='de'&&s!=='en')s=/^de/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'de')?'de':'en';
+d.lang=s;d.setAttribute('data-lang',s)})(document.documentElement,location);
+</script>
+<link rel="stylesheet" href="fonts-v2.css?v=1225">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="img/og.jpg">
+<link rel="apple-touch-icon" href="img/touch-icon.png">
 <link rel="canonical" href="https://axiomstudios.at/core.html">
 <meta name="theme-color" content="#0b121c">
 <meta property="og:type" content="website">
@@ -19,21 +26,22 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="de_AT">
 <meta property="og:locale:alternate" content="en_GB">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=1225">
 </head>
 <body>
-<nav class="top" aria-label="Main">
+<nav class="top" id="nav" aria-label="Main">
   <div class="wrap">
     <a class="mark" href="./">AXIOM<span>.studios</span></a>
-    <ul>
+    <ul id="menu">
       <li><a href="./#work"><span class="en">Films</span><span class="de">Filme</span></a></li>
       <li><a href="./#services"><span class="en">Services</span><span class="de">Leistungen</span></a></li>
       <li><a href="./#demo"><span class="en">3D demo</span><span class="de">3D-Demo</span></a></li>
       <li><a href="./#process"><span class="en">Process</span><span class="de">Ablauf</span></a></li>
       <li><a href="core.html" aria-current="page">AXIOM.core</a></li>
-      <li class="keep"><div class="langs" role="group" aria-label="Language / Sprache"><button type="button" data-set-lang="de" aria-pressed="false">DE</button><button type="button" data-set-lang="en" aria-pressed="true">EN</button></div></li>
+      <li class="keep"><div class="langs" role="group" aria-label="Language / Sprache"><button type="button" data-set-lang="de" aria-pressed="true">DE</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div></li>
       <li class="keep"><a class="btn" href="./#contact"><span class="en">Contact</span><span class="de">Kontakt</span></a></li>
     </ul>
+    <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menü / Menu"><i aria-hidden="true"></i></button>
   </div>
 </nav>
 
@@ -83,7 +91,7 @@
     </div>
   </div>
 </footer>
-<script src="site.js"></script>
+<script src="site.js?v=1225"></script>
 <script src="core-chat.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de" data-lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seite nicht gefunden · AXIOM.studios</title>
+<meta name="robots" content="noindex">
+<script>
+/* before first paint: right language, and always the secure address */
+(function(d,l){if(l.protocol==='http:'&&/(^|\.)axiomstudios\.at$/.test(l.hostname)){l.replace('https:'+l.href.slice(5));return}
+var s=(l.search.match(/[?&]lang=(de|en)\b/)||[])[1];try{s=s||localStorage.getItem('axiom-lang')}catch(e){}
+if(s!=='de'&&s!=='en')s=/^de/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'de')?'de':'en';
+d.lang=s;d.setAttribute('data-lang',s)})(document.documentElement,location);
+</script>
+<link rel="stylesheet" href="/fonts-v2.css?v=1225">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site.css?v=1225">
+<style>
+.lost{min-height:100svh;display:flex;align-items:flex-end;background:linear-gradient(180deg,rgba(11,18,28,.1),rgba(11,18,28,.94) 74%),url(/img/core-crew.jpg) 50% 30%/cover}
+.lost .wrap{width:100%;padding-block:0 clamp(40px,8vh,96px)}
+.lost .lede{margin:18px 0 26px;color:var(--text)}
+</style>
+</head>
+<body>
+<main class="lost"><div class="wrap">
+<h1><span class="en">Nothing in this drawer.</span><span class="de">In dieser Lade ist nichts.</span></h1>
+<p class="lede"><span class="en">Well, almost nothing. The page you are looking for does not exist, or it has moved.</span><span class="de">Na ja, fast nichts. Diese Seite gibt es nicht oder nicht mehr.</span></p>
+<div class="row"><a class="btn" href="/#work"><span class="en">See our films</span><span class="de">Unsere Filme ansehen</span></a><a class="btn line" href="/#contact"><span class="en">Contact</span><span class="de">Kontakt</span></a></div>
+</div></main>
+<script>if(document.documentElement.lang==='en')document.title='Page not found · AXIOM.studios'</script>
+</body>
+</html>
