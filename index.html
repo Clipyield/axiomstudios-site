@@ -1,13 +1,20 @@
 <!doctype html>
-<html lang="en" data-lang="en">
+<html lang="de" data-lang="de" data-title-en="AXIOM.studios · Ad films and product films from Salzburg">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AXIOM.studios · Werbefilm und Produktfilm aus Salzburg</title>
 <meta name="description" content="AXIOM.studios in Seekirchen bei Salzburg macht Werbespots, Imagefilme, Produktfilme und interaktive 3D-Guides für Unternehmen. Auf Wunsch mit Social-Media-Betreuung.">
-<link rel="stylesheet" href="fonts-v2.css">
+<script>
+/* before first paint: right language, and always the secure address */
+(function(d,l){if(l.protocol==='http:'&&/(^|\.)axiomstudios\.at$/.test(l.hostname)){l.replace('https:'+l.href.slice(5));return}
+var s=(l.search.match(/[?&]lang=(de|en)\b/)||[])[1];try{s=s||localStorage.getItem('axiom-lang')}catch(e){}
+if(s!=='de'&&s!=='en')s=/^de/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'de')?'de':'en';
+d.lang=s;d.setAttribute('data-lang',s)})(document.documentElement,location);
+</script>
+<link rel="stylesheet" href="fonts-v2.css?v=1225">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="img/og.jpg">
+<link rel="apple-touch-icon" href="img/touch-icon.png">
 <link rel="canonical" href="https://axiomstudios.at/">
 <meta name="theme-color" content="#0b121c">
 <meta property="og:type" content="website">
@@ -59,21 +66,22 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=1225">
 </head>
 <body>
-<nav class="top" aria-label="Main">
+<nav class="top" id="nav" aria-label="Main">
   <div class="wrap">
     <a class="mark" href="#top">AXIOM<span>.studios</span></a>
-    <ul>
+    <ul id="menu">
       <li><a href="#work"><span class="en">Films</span><span class="de">Filme</span></a></li>
       <li><a href="#services"><span class="en">Services</span><span class="de">Leistungen</span></a></li>
       <li><a href="#demo"><span class="en">3D demo</span><span class="de">3D-Demo</span></a></li>
       <li><a href="#process"><span class="en">Process</span><span class="de">Ablauf</span></a></li>
       <li><a href="core.html">AXIOM.core</a></li>
-      <li class="keep"><div class="langs" role="group" aria-label="Language / Sprache"><button type="button" data-set-lang="de" aria-pressed="false">DE</button><button type="button" data-set-lang="en" aria-pressed="true">EN</button></div></li>
+      <li class="keep"><div class="langs" role="group" aria-label="Language / Sprache"><button type="button" data-set-lang="de" aria-pressed="true">DE</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div></li>
       <li class="keep"><a class="btn" href="#contact"><span class="en">Contact</span><span class="de">Kontakt</span></a></li>
     </ul>
+    <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menü / Menu"><i aria-hidden="true"></i></button>
   </div>
 </nav>
 
@@ -96,11 +104,11 @@
       <span class="cap"><span><b><span class="en">Small scale. Big story.</span><span class="de">Klein, aber oho.</span></b><small><span class="en">Brand spot, 34 seconds</span><span class="de">Imagespot, 34 Sekunden</span></small></span><span class="play"><span class="en">Play film</span><span class="de">Film abspielen</span></span></span>
       <template><span class="en">Three handmade miniature shops come alive on a workbench, then the camera pulls back. If it works at twelve centimetres, imagine it at your scale.</span><span class="de">Drei handgemachte Miniaturläden erwachen auf der Werkbank zum Leben, dann fährt die Kamera zurück. Wenn das mit zwölf Zentimetern funktioniert, stellen Sie sich Ihr Unternehmen vor.</span></template>
     </button>
-    <button type="button" class="film" style="--at:46% 50%" data-film="lw8" data-wide="0" data-src-en="video/lw8-de-hoch.mp4" data-poster-en="img/lw8-poster-hoch.jpg" data-src-de="video/lw8-de-hoch.mp4" data-poster-de="img/lw8-poster-hoch.jpg">
+    <button type="button" class="film" style="--at:46% 50%" data-film="lw8" data-wide="0" data-src-en="video/lw8-de-hoch.mp4" data-poster-en="img/lw8-poster-hoch.jpg" data-src-de="video/lw8-de-hoch.mp4" data-poster-de="img/lw8-poster-hoch.jpg" data-sub-en="subs/lw8-en.vtt">
       <video muted loop playsinline preload="none" poster="img/wall-lw8.jpg" aria-hidden="true" tabindex="-1"><source src="video/wall-lw8.mp4" type="video/mp4"></video>
       <span class="side" aria-hidden="true"><span class="en">Heat pump LW-8</span><span class="de">Wärmepumpe LW-8</span></span>
       <span class="cap"><span><b><span class="en">Heat pump LW-8</span><span class="de">Wärmepumpe LW-8</span></b><small><span class="en">Product film, 30 seconds</span><span class="de">Produktfilm, 30 Sekunden</span></small></span><span class="play"><span class="en">Play film</span><span class="de">Film abspielen</span></span></span>
-      <template><span class="en">A product that needs explaining, explained in 30 seconds: from the unit in the snow to the inside of the compressor. Spoken in German.</span><span class="de">Ein erklärungsbedürftiges Produkt, in 30 Sekunden erklärt: vom Gerät im Schnee bis ins Innere des Verdichters.</span></template>
+      <template><span class="en">A product that needs explaining, explained in 30 seconds: from the unit in the snow to the inside of the compressor. Spoken in German, with English subtitles.</span><span class="de">Ein erklärungsbedürftiges Produkt, in 30 Sekunden erklärt: vom Gerät im Schnee bis ins Innere des Verdichters.</span></template>
     </button>
     <button type="button" class="film" style="--at:50% 60%" data-film="alps" data-wide="0" data-src-en="video/spot2-en.mp4" data-poster-en="img/spot2-poster-en.jpg" data-src-de="video/spot2-de.mp4" data-poster-de="img/spot2-poster-de.jpg">
       <video muted loop playsinline preload="none" poster="img/wall-alps.jpg" aria-hidden="true" tabindex="-1"><source src="video/wall-alps.mp4" type="video/mp4"></video>
@@ -116,6 +124,20 @@
     </button>
   </div>
   <p class="wrap wallnote"><span class="en">Our own spots and sample projects. The shops and products shown are invented, not clients. Produced with AI assistance.</span><span class="de">Eigene Spots und Beispielprojekte. Die gezeigten Geschäfte und Produkte sind erfunden, keine Kunden. KI-gestützt produziert.</span></p>
+</section>
+
+<section class="sec shop" id="shop">
+  <div class="wrap">
+    <div class="say">
+      <h2><span class="en">Now with your name on it.</span><span class="de">Und jetzt mit Ihrem Namen.</span></h2>
+      <p class="lede"><span class="en">Type your company name and watch the sign above the door. The shop is from our spot “Small scale. Big story.” In your film, everything around it would be yours too.</span><span class="de">Tippen Sie Ihren Firmennamen ein und schauen Sie auf das Schild über der Tür. Das Geschäft stammt aus unserem Spot „Klein, aber oho.“ In Ihrem Film gehört auch alles rundherum Ihnen.</span></p>
+      <label for="shopname"><span class="en">Your company name</span><span class="de">Ihr Firmenname</span></label>
+      <input id="shopname" type="text" maxlength="40" autocomplete="organization" spellcheck="false" enterkeyhint="done">
+      <div class="row"><a class="btn" href="#contact" id="shopask"><span class="en">I want this film</span><span class="de">Diesen Film möchte ich</span></a><button type="button" class="btn line" id="shopsave"><span class="en">Save the picture</span><span class="de">Bild speichern</span></button></div>
+      <p class="small"><span class="en">The name stays on your device until you send it.</span><span class="de">Der Name bleibt auf Ihrem Gerät, bis Sie ihn selbst senden.</span></p>
+    </div>
+    <canvas id="shopsign" width="960" height="1208" role="img" aria-label="Miniaturgeschäft mit Ihrem Firmennamen / Miniature shop with your company name"></canvas>
+  </div>
 </section>
 
 <section class="sec snow" id="services">
@@ -198,7 +220,7 @@
   <div class="wrap">
     <h2><span class="en">Also from our studio</span><span class="de">Auch aus unserem Studio</span></h2>
     <div class="pair">
-      <a class="tile" href="core.html"><img src="img/svc-auto.jpg" alt="" loading="lazy"><span><b>AXIOM.core</b><span class="en">Software that prepares the busywork of a small company, on your own PC.</span><span class="de">Software, die im kleinen Betrieb die Routinearbeit vorbereitet, auf Ihrem eigenen PC.</span> <u><span class="en">See AXIOM.core</span><span class="de">AXIOM.core ansehen</span></u></span></a>
+      <a class="tile" href="core.html"><img src="img/core-crew.jpg" alt="" loading="lazy"><span><b>AXIOM.core</b><span class="en">Software that prepares the busywork of a small company, on your own PC.</span><span class="de">Software, die im kleinen Betrieb die Routinearbeit vorbereitet, auf Ihrem eigenen PC.</span> <u><span class="en">See AXIOM.core</span><span class="de">AXIOM.core ansehen</span></u></span></a>
       <div class="tile"><img src="img/hero-ozhar.jpg" alt="" loading="lazy" style="object-position:62% 30%"><span><b>VEYRMOOR</b><span class="en">Our own dark-fantasy game in Unreal Engine 5. In development.</span><span class="de">Unser eigenes Dark-Fantasy-Spiel in Unreal Engine 5. In Entwicklung.</span></span></div>
     </div>
   </div>
@@ -257,6 +279,6 @@
     </div>
   </div>
 </footer>
-<script src="site.js"></script>
+<script src="site.js?v=1225"></script>
 </body>
 </html>
