@@ -105,7 +105,7 @@ button.cc-link+.cc-link,.cc-link+button.cc-link{border:1px solid var(--line)}
 .cc-v{display:grid}
 .cc-v span{grid-area:1/1;transition:opacity .45s ease,transform .45s ease,visibility .45s}
 .cc-was{color:var(--mute);opacity:0;visibility:hidden;transform:translateY(-6px)}
-.cc-now{font-weight:560}
+.cc-now{font-weight:560}.cc-lab .cc-now{font-weight:400}
 .cc-old .cc-was{opacity:1;visibility:visible;transform:none}
 .cc-old .cc-now{opacity:0;visibility:hidden;transform:translateY(6px)}
 .cc-chg::before{content:"";position:absolute;left:-14px;top:14px;width:6px;height:6px;background:var(--core,#c8ff1a);transition:background-color .45s}

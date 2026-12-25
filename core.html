@@ -27,7 +27,7 @@ d.lang=s;d.setAttribute('data-lang',s)})(document.documentElement,location);
 <meta property="og:locale" content="de_AT">
 <meta property="og:locale:alternate" content="en_GB">
 <link rel="stylesheet" href="site.css?v=1226">
-<link rel="stylesheet" href="core-chat.css?v=1228">
+<link rel="stylesheet" href="core-chat.css?v=1229">
 </head>
 <body>
 <nav class="top" id="nav" aria-label="Main">
@@ -65,20 +65,20 @@ d.lang=s;d.setAttribute('data-lang',s)})(document.documentElement,location);
 
 <section class="sec talk" id="talk">
   <div class="wrap">
-    <div class="head"><h2><span class="en">Hear them disagree</span><span class="de">Hören Sie zu, wenn die beiden streiten</span></h2><p class="lede"><span class="en">Core drafts, Shadow objects, and you have the last word. Pick a case and watch the draft change.</span><span class="de">Core entwirft, Shadow widerspricht, und Sie haben das letzte Wort. Wählen Sie einen Fall und sehen Sie zu, wie sich der Entwurf ändert.</span></p></div>
+    <div class="head"><h2><span class="en">Two opinions before anything goes out</span><span class="de">Zwei Meinungen, bevor etwas rausgeht</span></h2><p class="lede"><span class="en">Core writes the draft, Shadow looks for mistakes, and you decide what is sent. Try it with an example.</span><span class="de">Core schreibt den Entwurf, Shadow sucht nach Fehlern, und Sie entscheiden, was verschickt wird. Probieren Sie es mit einem Beispiel aus.</span></p></div>
     <div class="stage">
-      <button type="button" class="voice v-c" data-chat="core"><canvas data-weft="core" width="220" height="220" aria-hidden="true"></canvas><b>Core</b><span class="en">Gets the work done</span><span class="de">Erledigt die Arbeit</span></button>
+      <button type="button" class="voice v-c" data-chat="core"><canvas data-weft="core" width="220" height="220" aria-hidden="true"></canvas><b>Core</b><span class="en">Writes the draft</span><span class="de">Schreibt den Entwurf</span></button>
       <div class="cases">
         <ul>
-          <li><button type="button" data-chat="both" data-chat-act="c_invoice"><span><span class="en">An invoice with a new bank account</span><span class="de">Eine Rechnung mit neuer Kontonummer</span></span></button></li>
-          <li><button type="button" data-chat="both" data-chat-act="c_complaint"><span><span class="en">An angry customer on Friday evening</span><span class="de">Ein verärgerter Kunde am Freitagabend</span></span></button></li>
-          <li><button type="button" data-chat="both" data-chat-act="c_mailing"><span><span class="en">An offer to all our customers</span><span class="de">Ein Angebot an alle Kunden</span></span></button></li>
-          <li><button type="button" data-chat="both" data-chat-act="c_order"><span><span class="en">“The boss needs this right now”</span><span class="de">„Der Chef braucht das sofort“</span></span></button></li>
+          <li><button type="button" data-chat="both" data-chat-act="c_invoice"><span><span class="en">Invoice with a new bank account</span><span class="de">Rechnung mit neuer Kontonummer</span></span></button></li>
+          <li><button type="button" data-chat="both" data-chat-act="c_complaint"><span><span class="en">Complaint on a Friday evening</span><span class="de">Reklamation am Freitagabend</span></span></button></li>
+          <li><button type="button" data-chat="both" data-chat-act="c_mailing"><span><span class="en">Offer to all customers</span><span class="de">Angebot an alle Kunden</span></span></button></li>
+          <li><button type="button" data-chat="both" data-chat-act="c_order"><span><span class="en">Urgent email from the “boss”</span><span class="de">Eilige E-Mail vom „Chef“</span></span></button></li>
         </ul>
         <form id="talkask" autocomplete="off"><input type="text" maxlength="200" aria-label="Frage an beide / Ask both"><button type="submit" class="btn"><span class="en">Ask both</span><span class="de">Beide fragen</span></button></form>
-        <p class="small"><span class="en">The website version answers with prepared texts. The cases are made up, and nothing you type is stored.</span><span class="de">Die Website-Version antwortet mit vorbereiteten Texten. Die Fälle sind erfunden, und nichts, was Sie schreiben, wird gespeichert.</span></p>
+        <p class="small"><span class="en">This is a demo with prepared answers and made-up examples. Nothing you type is stored.</span><span class="de">Das ist eine Demo mit vorbereiteten Antworten und erfundenen Beispielen. Ihre Eingaben werden nicht gespeichert.</span></p>
       </div>
-      <button type="button" class="voice v-s" data-chat="shadow"><canvas data-weft="shadow" width="220" height="220" aria-hidden="true"></canvas><b>Shadow</b><span class="en">Finds the catch</span><span class="de">Findet den Haken</span></button>
+      <button type="button" class="voice v-s" data-chat="shadow"><canvas data-weft="shadow" width="220" height="220" aria-hidden="true"></canvas><b>Shadow</b><span class="en">Looks for mistakes</span><span class="de">Sucht nach Fehlern</span></button>
     </div>
   </div>
 </section>
@@ -113,6 +113,6 @@ d.lang=s;d.setAttribute('data-lang',s)})(document.documentElement,location);
   </div>
 </footer>
 <script src="site.js?v=1226"></script>
-<script src="core-chat.js?v=1228" defer></script>
+<script src="core-chat.js?v=1229" defer></script>
 </body>
 </html>
