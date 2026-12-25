@@ -47,6 +47,7 @@ body.bom #panel{width:400px}
 .ba span,.bi span{flex:1}.ba em,.bi em{font-style:normal;color:var(--mut);font:600 12px system-ui;white-space:nowrap}
 .ba.on{background:rgba(255,106,43,.16)}.ba.on em{color:var(--acc2)}
 .bi{font-weight:500;font-size:14.5px;padding:10px 12px 10px 16px}.bi u{text-decoration:none;color:var(--mut);font:600 11px system-ui;width:30px;font-variant-numeric:tabular-nums}
+.bi span small{display:block;font:500 12px system-ui;opacity:.8;margin-top:2px}
 .bi:hover,.ba:hover{background:rgba(255,255,255,.09)}.bi.on{background:var(--acc);color:#1a0d05}.bi.on u,.bi.on em{color:#1a0d05}
 .bd{margin:4px 12px 6px 16px;color:var(--mut);font-size:13px}
 .bnone{color:var(--mut);font-size:13px;padding:8px 10px}
@@ -64,6 +65,7 @@ body.rec #fade{transition:none}
 .meter{display:flex;height:14px;border-radius:7px;overflow:hidden;background:rgba(255,255,255,.07)}.meter i{display:block;height:100%;transition:width .3s}#mE{background:var(--acc)}#mA{background:#4d9bff}
 #mState{padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.08);font-size:12px!important}
 .tour{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;background:var(--acc);color:#1a0d05;font:700 16px system-ui;padding:14px 16px;border-radius:14px;cursor:pointer}
+#lvlnav{flex-wrap:wrap}#lvlnav .tour{flex:1 1 auto}
 .tour small{font-weight:600;opacity:.75}
 .acts{display:flex;gap:8px}#tourcnt{display:none}.acts .tour{white-space:nowrap;justify-content:center}.tour.alt{background:rgba(255,255,255,.09);color:var(--ink);width:auto;white-space:nowrap;border:1px solid var(--line)}
 .dots{display:flex;gap:6px;flex-wrap:wrap}
@@ -85,6 +87,7 @@ body.rec #fade{transition:none}
 .lbl.show{opacity:1}
 .lbl .pt{width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(255,106,43,.25);margin-left:-14px}
 .lbl .nm{background:rgba(14,17,21,.82);border:1px solid var(--line);border-radius:8px;padding:4px 9px;font:600 12px system-ui}
+.lbl.dim{transform:translate(-50%,-50%)}.lbl.dim .nm{background:rgba(14,17,21,.9);color:#ffb089;font-variant-numeric:tabular-nums}
 .lbl.hl .nm{background:var(--acc);color:#1a0d05;border-color:var(--acc)}
 .lbl.hl .pt{animation:pulse 1.4s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,106,43,.6)}100%{box-shadow:0 0 0 14px rgba(255,106,43,0)}}
@@ -100,7 +103,7 @@ body.rec .lbl{transition:none}
  .spec,#tourcnt{display:none}.tour{padding:10px 12px;font-size:14px}
  #bar{left:10px;right:10px;transform:none;bottom:66px;justify-content:space-between;padding:6px 8px;overflow:hidden}
  #bar .grp{padding:0 2px}#bar input[type=range]{width:78px}#bar .hide-m{display:none}
- .tg{padding:8px 10px}
+ .tg{padding:8px 8px;font-size:12px}#bar{gap:4px}#bar .sep{display:none}#bar #ex{width:58px}
  #nav{right:10px;left:10px;bottom:10px;justify-content:space-between}
  #nav button{width:48px;height:48px}
  #rail{top:56px;right:10px;transform:none;flex-direction:row;padding:4px;border-radius:14px}#rail button{padding:5px 9px 5px 20px}#rail button span{display:none}#rail button b{font-size:12px}#rail button::before{left:7px}
@@ -156,6 +159,7 @@ body.rec .lbl{transition:none}
   <button class="tg" id="tcut"></button>
   <button class="tg hide-m" id="tlab"></button>
   <button class="tg" id="trun"></button>
+  <button class="tg" id="tcad">CAD</button>
   <button class="tg" id="tbom"></button>
   <button class="tg hide-m" id="trot"></button>
   <button class="tg" id="tsnd" style="display:none"></button>
@@ -170,6 +174,7 @@ body.rec .lbl{transition:none}
 </div>
 <div id="fade"></div>
 <script src="lib/three.min.js"></script>
+<script src="model/lw8.js?v=1"></script>
 <script>
 /* =====================================================================
    RE-SKIN CONFIG  – everything a client swap needs is in this block.
@@ -199,7 +204,7 @@ const CONFIG = {
         {cam:{az:20,el:20,d:13,ty:-0.4,tx:0},lab:["dis","dome","suc","sump"],cues:{"de":[[0.0,["dome"]],[2.54,[]],[5.28,["dis"]],[8.17,["suc"]],[10.94,["sump"]]],"en":[[0.0,["dome"]],[2.6,[]],[5.43,["dis"]],[8.53,["suc"]],[10.99,["sump"]]]},de:["Heißgas und Öl","In der Mitte hat das Gas rund 20 bar und 70 °C. Es strömt durch das Rückschlagventil nach oben in die Leitung. Die Welle fördert Öl aus dem Sumpf zu Lagern und Spiralen."],en:["Hot gas and oil","At the centre the gas has about 20 bar and 70 °C. It flows up through the check valve into the pipe. The shaft lifts oil from the sump to the bearings and scrolls."]}],
       lab:{shell:{p:[2.05,-1.3,-1.1],de:"Stahlmantel",en:"Steel shell"},dis:{p:[0,2.35,0],de:"Druckstutzen",en:"Discharge port"},fix:{p:[-1.5,0.5,1.35],de:"Feste Spirale",en:"Fixed scroll"},orb:{p:[1.55,0.0,1.0],de:"Kreisende Spirale",en:"Orbiting scroll"},
         stator:{p:[-1.25,-2.9,0.75],de:"Stator",en:"Stator"},wind:{p:[-1.05,-1.72,0.7],de:"Kupferwicklung",en:"Copper winding"},rotor:{p:[0.55,-2.6,0.62],de:"Rotor",en:"Rotor"},shaft:{p:[0.1,-3.75,0.2],de:"Welle",en:"Shaft"},lowb:{p:[0.9,-4.0,0.5],de:"Unteres Lager",en:"Lower bearing"},
-        sump:{p:[1.2,-4.6,1.4],de:"Ölsumpf",en:"Oil sump"},suc:{p:[2.55,-0.25,-1.55],de:"Sauganschluss",en:"Suction port"},ecc:{p:[0.16,-0.42,0.2],de:"Exzenter",en:"Eccentric pin"},old:{p:[-1.0,-0.36,0.95],de:"Oldham-Ring",en:"Oldham ring"},
+        sump:{p:[1.2,-4.6,1.4],de:"Ölsumpf",en:"Oil sump"},suc:{p:[1.35,0.42,-2.1],de:"Sauganschluss",en:"Suction port"},ecc:{p:[0.16,-0.42,0.2],de:"Exzenter",en:"Eccentric pin"},old:{p:[-1.0,-0.36,0.95],de:"Oldham-Ring",en:"Oldham ring"},
         frame:{p:[1.75,-0.8,-0.9],de:"Lagergehäuse",en:"Bearing frame"},cw:{p:[-0.6,-1.55,0.5],de:"Gegengewicht",en:"Counterweight"},in:{p:[1.85,0.3,-0.75],de:"Sauggas tritt ein",en:"Suction gas enters"},dome:{p:[-1.2,1.35,-1.2],de:"Druckdom",en:"High-pressure dome"}}},
     {scale:"1 nm",cam:{az:18,el:12,d:8.6,ty:0,tx:0},de:["Im Kältemittel","Weniger Platz, mehr Stöße: Die Moleküle werden schneller. Genau das ist Wärme. Zieh am Regler und verdichte selbst."],en:["Inside the refrigerant","Less room, more collisions: the molecules speed up. That is exactly what heat is. Drag the slider and compress it yourself."]}],
   parts: {
@@ -289,11 +294,11 @@ function addPart(key,off,build){
     const d=new THREE.Vector3(...dir).normalize();s.position.set(x,y,z);s.quaternion.setFromUnitVectors(ZAX,d);add0(s);screws.push({obj:s,base:s.position.clone(),dir:d,q0:s.quaternion.clone()})};
   // sub: a piece of this assembly that moves further when exploded (for example a lid)
   const sub=(obj,o)=>{subs.push({obj,base:obj.position.clone(),off:new THREE.Vector3(...o)})};
-  build(g,reg,scr,sub);g.traverse(o=>{o.userData.part=key;if(o.isMesh&&o.material.opacity>0){o.castShadow=true;o.receiveShadow=true}});
+  build(g,reg,scr,sub,screws);g.traverse(o=>{o.userData.part=key;if(o.isMesh&&o.material.opacity>0){o.castShadow=!o.userData.small;o.receiveShadow=true}});
   // parts list: every top-level piece carries a name 'de|en' (optional '#qty'); pieces with the same name form one list position
   const items=[],byN={};g.children.forEach(c=>{if(c.isMesh&&c.material.opacity<0.01){c.userData.n='';return}
     const [nm,q]=(c.userData.n||'Kleinteil|Small part').split('#');c.traverse(d=>{d.userData.n=nm});
-    let it=byN[nm];if(!it){it=byN[nm]={de:nm.split('|')[0],en:nm.split('|')[1],qty:0,fix:q?+q:0,objs:[]};items.push(it)}
+    let it=byN[nm];if(!it){it=byN[nm]={de:nm.split('|')[0],en:nm.split('|')[1],qty:0,fix:q?+q:0,objs:[],w:c.userData.w||''};items.push(it)}
     it.objs.push(c);it.qty+=c.isInstancedMesh?c.count:1});
   items.forEach(it=>{if(it.fix)it.qty=it.fix});items.sort((a,b)=>(a.objs[0].userData.isScrew?1:0)-(b.objs[0].userData.isScrew?1:0));
   scene.add(g);parts[key]={group:g,mats,off,hl:0,hlT:0,screws,subs,items,anchor:new THREE.Vector3(...CONFIG.parts[key].a)};
@@ -301,185 +306,53 @@ function addPart(key,off,build){
 function inst(geo,mat,n,fn){const m=new THREE.InstancedMesh(geo,mat,n);const o=new THREE.Object3D();for(let i=0;i<n;i++){fn(o,i);o.updateMatrix();m.setMatrixAt(i,o.matrix)}m.instanceMatrix.needsUpdate=true;return m}
 
 /* ---------------- product geometry (swap this for a client) ---------------- */
-// refrigerant circuit, shared by the copper pipes and the flow animation
-const LOOP={
-  B:{c:0xff4a3a,p:[[1.28,-0.36,0.1],[1.36,-0.2,0.05],[1.34,0.3,-0.02],[1.2,0.56,-0.1],[1.02,0.56,-0.12],[1.02,0.47,-0.12]]},   // compressor -> 4-way valve: hot gas
-  B2:{c:0xff4a3a,p:[[0.94,0.37,-0.12],[0.94,0.28,-0.16],[0.95,0.34,-0.27],[0.9,0.42,-0.3]]},                                 // 4-way valve -> condenser
-  C:{c:0xffa040,p:[[0.9,-0.3,-0.3],[0.96,-0.34,-0.4],[1.14,-0.34,-0.4],[1.24,-0.2,-0.38],[1.2,0.0,-0.31],[1.2,0.17,-0.3]]},   // condenser -> filter drier -> expansion valve: warm liquid
-  D:{c:0x3f8cff,p:[[1.2,0.33,-0.3],[1.14,0.62,-0.44],[0.72,0.66,-0.5],[0.54,0.2,-0.5],[0.5,-0.5,-0.47],[0.46,-0.68,-0.42]]},  // expansion valve -> evaporator: cold liquid
-  A:{c:0x8fd6ff,p:[[0.43,0.74,-0.5],[0.56,0.87,-0.42],[1.0,0.9,-0.3],[1.24,0.7,-0.24],[1.2,0.3,-0.15],[1.1,0.27,-0.12],[1.1,0.37,-0.12]]}, // evaporator -> 4-way valve: cool gas
-  A2:{c:0x8fd6ff,p:[[1.02,0.37,-0.12],[1.02,0.18,-0.14],[1.2,-0.05,-0.2],[1.3,-0.2,-0.22],[1.3,-0.33,-0.22]]},                // 4-way valve -> accumulator
-  A3:{c:0x8fd6ff,p:[[1.24,-0.33,-0.26],[1.2,-0.1,-0.2],[1.08,0.06,-0.02],[1.0,0.06,0.08],[1.0,-0.06,0.08]]}                   // accumulator -> compressor
-};
-const pipeMats={};let frostM=null,puddle=null,dispM=null,revM=null;const frostMeshes=[];
+// Geometry source: LW-8 CAD model (B-rep, real millimetres), tessellated into model/lw8.js. 1 scene unit = 400 mm.
+const LW=window.LW8,LWB=(()=>{const s=atob(LW.bin),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);LW.bin=null;return b.buffer})();
+const lwGeo=[];
+function geoOf(i){if(lwGeo[i])return lwGeo[i];const [po,no,io,n,ni,is,cx,cy,cz,sc]=LW.geo[i],q=new Int16Array(LWB,po,n*3),p=new Float32Array(n*3),c=[cx,cy,cz];
+  for(let k=0;k<n*3;k++)p[k]=q[k]/32767*sc+c[k%3];
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',new THREE.BufferAttribute(new Int8Array(LWB,no,n*3),3,true));
+  g.setIndex(new THREE.BufferAttribute(is===2?new Uint16Array(LWB,io,ni):new Uint32Array(LWB,io,ni),1));g.computeBoundingSphere();return lwGeo[i]=g}
+const lwMat=t=>new THREE.Matrix4().set(t[0],t[1],t[2],t[9],t[3],t[4],t[5],t[10],t[6],t[7],t[8],t[11],0,0,0,1);
+// surface finishes: colour, roughness, metalness
+const FIN={white:[0xd6dadf,.5,.05],anth:[0x2b3138,.5,.35],steel:[0x8d99a6,.4,.9],steelb:[0xc9d1d8,.24,1],stainless:[0xc9d1d8,.25,1],alu:[0xb9c2cb,.36,.95],fin:[0x848e97,.6,.45],copper:[0xc47a4a,.28,1],winding:[0xc06a35,.36,1],brass:[0xc9a24a,.3,1],
+  zinc:[0xc9d1d8,.3,1],weld:[0x2b3036,.5,.7],shell:[0x15181c,.4,.35],cast:[0x6d7781,.55,.7],lam:[0x7d8791,.5,.85],magnet:[0x3a4048,.35,.9],blackpl:[0x1a1e23,.5,.15],coil:[0x16191d,.5,.2],rubber:[0x101214,.85,0],foam:[0x15171a,.95,0],cable:[0x15181c,.7,.05],
+  cablegrey:[0x6d757d,.75,.05],orange:[0xff6a2b,.45,.15],orange2:[0xf06a28,.42,.35],heater:[0x9a3a22,.6,.05],red:[0xe0402f,.5,.1],blue:[0x2f7fe0,.5,.1],relay:[0x2c6fb7,.5,.1],capblue:[0x22304a,.4,.2],greenpl:[0x2e8b57,.5,.05],whitepl:[0xe3e6e8,.5,.02],pcb:[0x1f6b45,.5,.1],
+  smd:[0xa58a62,.5,.2],glass:[0xdfe8ee,.15,.1],ferrite:[0x33383e,.65,.1],display:[0x8fd6ff,.3,.1]};
+// real section cuts: solids are closed, so the visible inside of a cut solid is drawn as a flat hatched cut face
+const CUTU={v:{value:0},on:{value:1}};
+function capped(m,u,planes){m.clippingPlanes=planes;m.clipShadows=true;m.onBeforeCompile=s=>{s.uniforms.uCut=u;s.fragmentShader='uniform float uCut;\n'+s.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\n if(uCut>.5&&!gl_FrontFacing){float hb=step(.72,fract((gl_FragCoord.x+gl_FragCoord.y)/13.));gl_FragColor.rgb=mix(diffuse*.55+vec3(.16,.17,.18),vec3(1.,.42,.17),hb*.8);}')};m.customProgramCacheKey=()=>'cap';return m}
+const clipComp=new THREE.Plane(new THREE.Vector3(-1,0,0),40),clipHx=new THREE.Plane(new THREE.Vector3(-1,0,0),40);
+const LOOPC={B:0xff4a3a,B2:0xff4a3a,C:0xffa040,D:0x3f8cff,A:0x8fd6ff,A2:0x8fd6ff,A3:0x8fd6ff}; // hot gas, warm liquid, cold liquid, cool gas
+const LOOP={};Object.keys(LOOPC).forEach(k=>{LOOP[k]={c:LOOPC[k],p:LW.loop[k]}});
+const EXPL={front:[0,-0.1,3.5],cover:[0,2.7,0],fan:[0,0,1.9],evap:[-1.1,0,-2.3],comp:[2.5,0,1.5],rev:[1.3,1.9,-0.3],cond:[1.7,0.1,-2.6],valve:[2.9,0.9,-1.3],ctrl:[2.9,1.5,1.9],base:[0,-1.1,0],pipes:[0,0,0],wires:[0,0,0]};
+const pipeMats={},insideC=[];let frostM=null,puddle=null,dispM=null,revM=null;const frostMeshes=[],cadMats=[],cadEdges=[];
+const INC=/^(Feste|Rückschlag|Kreisende|Oldham|Lagergehäuse|Hauptlager|Spiralschraube|Kurbelwelle|Gegengewicht|Rotor|Permanent|Stator|Unteres|Ölförder)/; // sits inside the compressor shell
 function buildProduct(){
-  const white=()=>M(0xd6dadf,0.55,0.1,{clippingPlanes:[clipPlane]}),anth=()=>M(0x2b3138,0.5,0.6,{clippingPlanes:[clipPlane]});
-  const CU=0xc47a4a;
-  // ---------- Frontblende: Blech mit Abkantungen, Schutzgitter, Einströmdüse, 12 Schrauben
-  addPart('front',[0,-0.1,3.5],(g,reg,scr)=>{
-    const sh=new THREE.Shape();sh.moveTo(-1.4,-0.92);sh.lineTo(1.4,-0.92);sh.lineTo(1.4,0.95);sh.lineTo(-1.4,0.95);sh.lineTo(-1.4,-0.92);
-    const hole=new THREE.Path();hole.absarc(-0.5,0,0.74,0,Math.PI*2,true);sh.holes.push(hole);
-    g.tag('Frontblech|Front sheet#1');const wm=reg(white());const pl=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:0.02,bevelEnabled:false,curveSegments:64}),wm);pl.position.z=0.55;g.add(pl);
-    g.add(box(2.78,0.02,0.05,wm,0,0.935,0.527));g.add(box(2.78,0.02,0.05,wm,0,-0.905,0.527));g.add(box(0.02,1.83,0.05,wm,1.385,0.015,0.527));g.add(box(0.02,1.83,0.05,wm,-1.385,0.015,0.527));
-    g.tag('Einströmdüse|Inlet ring');const noz=new THREE.Mesh(new THREE.TorusGeometry(0.775,0.04,12,72),wm);noz.position.set(-0.5,0,0.535);noz.scale.z=1.6;g.add(noz);
-    const gm=reg(anth());
-    g.tag('Schutzgitter|Fan guard#1');[0.12,0.2,0.28,0.36,0.44,0.52,0.6,0.68,0.76].forEach(r=>{const t=new THREE.Mesh(new THREE.TorusGeometry(r,0.008,6,72),gm);t.position.set(-0.5,0,0.6);g.add(t)});
-    for(let i=0;i<8;i++){const a=i*Math.PI/4+0.39;const s=box(0.7,0.016,0.016,gm);s.position.set(-0.5+Math.cos(a)*0.43,Math.sin(a)*0.43,0.592);s.rotation.z=a;g.add(s)}
-    const hub=cyl(0.09,0.09,0.02,gm,32);hub.rotation.x=Math.PI/2;hub.position.set(-0.5,0,0.6);g.add(hub);
-    g.tag('Gitterhalter|Guard bracket');for(let i=0;i<4;i++){const a=i*Math.PI/2+Math.PI/4;g.add(box(0.07,0.035,0.012,gm,-0.5+Math.cos(a)*0.8,Math.sin(a)*0.8,0.578));scr(-0.5+Math.cos(a)*0.8,Math.sin(a)*0.8,0.584,[0,0,1])}
-    [[-1.33,0.88],[-0.45,0.9],[0.45,0.9],[1.33,0.88],[-1.33,-0.85],[-0.45,-0.87],[0.45,-0.87],[1.33,-0.85]].forEach(p=>scr(p[0],p[1],0.57,[0,0,1]));
-    g.tag('Zierleiste|Trim strip');g.add(box(0.7,0.02,0.012,reg(M(0xff6a2b,0.45,0.3,{clippingPlanes:[clipPlane]})),0.95,-0.62,0.574));
-    g.tag('Typenschild|Badge');{const c=document.createElement('canvas');c.width=512;c.height=160;const x=c.getContext('2d');x.fillStyle='#d6dadf';x.fillRect(0,0,512,160);x.fillStyle='#2b3138';x.font='700 96px system-ui,Arial';x.fillText('LW-8',10,112);
-     const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;const lp=new THREE.Mesh(new THREE.PlaneGeometry(0.5,0.156),reg(M(0xffffff,0.55,0.1,{map:t,clippingPlanes:[clipPlane]})));lp.position.set(0.87,-0.48,0.572);g.add(lp)}
-  });
-  // ---------- Gehäuse: Deckel, rechte Wand mit Griffmulde, Rückwand, Eckpfosten, Lamellengitter links, 14 Schrauben
-  addPart('cover',[0,2.7,0],(g,reg,scr)=>{
-    const m=reg(white());
-    g.tag('Deckel|Top cover#1');g.add(box(2.86,0.02,1.16,m,0,0.985,0));g.add(box(2.86,0.05,0.02,m,0,0.955,0.57));g.add(box(2.86,0.05,0.02,m,0,0.955,-0.57));g.add(box(0.02,0.05,1.16,m,1.42,0.955,0));g.add(box(0.02,0.05,1.16,m,-1.42,0.955,0));
-    g.tag('Seitenwand rechts|Right side panel#1');g.add(box(0.02,1.88,1.1,m,1.41,-0.01,0));g.add(box(0.012,0.1,0.3,reg(anth()),1.424,0.5,0));
-    g.tag('Rückwand|Rear panel');g.add(box(0.93,1.88,0.02,m,0.94,-0.01,-0.555));
-    g.tag('Luftgitter-Lamelle|Louvre slat');const sm=reg(anth());for(let i=0;i<14;i++){const s=box(0.02,0.045,1.02,sm,-1.42,-0.84+i*0.13,0);s.rotation.z=0.5;g.add(s)}
-    g.tag('Eckpfosten|Corner post');g.add(box(0.04,1.88,0.04,m,-1.4,-0.01,0.53));g.add(box(0.04,1.88,0.04,m,-1.4,-0.01,-0.53));g.add(box(0.04,1.88,0.04,m,0.45,-0.01,-0.535));
-    [[-1.3,0.5],[0,0.5],[1.3,0.5],[-1.3,-0.5],[0,-0.5],[1.3,-0.5]].forEach(p=>scr(p[0],0.996,p[1],[0,1,0]));
-    [[0.8,0.45],[0.8,-0.45],[-0.8,0.45],[-0.8,-0.45]].forEach(p=>scr(1.421,p[0],p[1],[1,0,0]));
-    [[0.56,0.82],[1.32,0.82],[0.56,-0.82],[1.32,-0.82]].forEach(p=>scr(p[0],p[1],-0.566,[0,0,-1]));
-  });
-  // ---------- Ventilator: Nabe, 5 Flügel, Motor mit Lagerschild, Tragstern, 7 Schrauben
-  addPart('fan',[0,0,1.9],(g,reg,scr)=>{
-    const bm=reg(M(0x1d2228,0.45,0.4));g.tag('Laufrad mit 5 Flügeln|Impeller, 5 blades#1');const rot=new THREE.Group();rot.position.set(-0.5,0,0.32);g.add(rot);spinners.push({obj:rot,axis:'z',speed:7});
-    const hub=cyl(0.15,0.15,0.14,bm,32);hub.rotation.x=Math.PI/2;rot.add(hub);const cap=cyl(0.06,0.11,0.05,bm,24);cap.rotation.x=Math.PI/2;cap.position.z=0.09;rot.add(cap);
-    for(let i=0;i<5;i++){const a=i*Math.PI*2/5;const sh=new THREE.Shape();sh.moveTo(0.12,-0.06);sh.quadraticCurveTo(0.45,-0.22,0.68,-0.1);sh.quadraticCurveTo(0.72,0.08,0.6,0.2);sh.quadraticCurveTo(0.35,0.16,0.12,0.06);
-      const b=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:0.014,bevelEnabled:false,curveSegments:10}),bm);const h=new THREE.Group();h.rotation.z=a;b.rotation.x=0.42;h.add(b);rot.add(h)}
-    g.tag('Ventilatormotor|Fan motor#1');const mm=reg(M(0x8d99a6,0.35,0.9));const mot=cyl(0.125,0.125,0.2,mm,28);mot.rotation.x=Math.PI/2;mot.position.set(-0.5,0,0.15);g.add(mot);
-    const end=cyl(0.14,0.14,0.02,mm,28);end.rotation.x=Math.PI/2;end.position.set(-0.5,0,0.045);g.add(end);
-    for(let i=0;i<9;i++){const f=cyl(0.132,0.132,0.006,mm,28);f.rotation.x=Math.PI/2;f.position.set(-0.5,0,0.08+i*0.016);g.add(f)}
-    const sh2=cyl(0.02,0.02,0.1,mm,12);sh2.rotation.x=Math.PI/2;sh2.position.set(-0.5,0,0.27);g.add(sh2);
-    for(let i=0;i<4;i++){const a=i*Math.PI/2+Math.PI/4;scr(-0.5+Math.cos(a)*0.1,Math.sin(a)*0.1,0.036,[0,0,-1])}
-    g.tag('Tragarm|Support arm');const sm=reg(M(0x49525c,0.45,0.8));for(let i=0;i<3;i++){const a=i*Math.PI*2/3+0.5;const s=box(0.66,0.035,0.02,sm);s.position.set(-0.5+Math.cos(a)*0.46,Math.sin(a)*0.46,0.05);s.rotation.z=a;g.add(s);scr(-0.5+Math.cos(a)*0.77,Math.sin(a)*0.77,0.062,[0,0,1])}
-    g.tag('Motorkabel|Motor cable');g.add(tube([[-0.5,-0.12,0.1],[-0.3,-0.5,0.08],[0.1,-0.82,0.1],[0.44,-0.84,0.2]],0.012,reg(M(0x15181c,0.8,0.05)),40));
-  });
-  // ---------- Verdampfer: 173 Lamellen, 36 Kupferrohre, Rohrbögen, Rohrböden, Verteiler, Sammelrohr, Fühler
-  addPart('evap',[-1.1,0,-2.3],(g,reg,scr)=>{
-    const fm=reg(M(0xc3ccd4,0.45,0.8));
-    g.tag('Lamelle|Fin');g.add(inst(new THREE.BoxGeometry(0.0045,1.72,0.13),fm,115,(o,i)=>o.position.set(-1.36+i*0.015,-0.02,-0.47)));
-    g.add(inst(new THREE.BoxGeometry(0.13,1.72,0.0045),fm,58,(o,i)=>o.position.set(-1.3,-0.02,-0.385+i*0.0138)));
-    const cu=reg(M(CU,0.3,1));
-    g.tag('Kupferrohr|Copper tube');g.add(inst(new THREE.CylinderGeometry(0.016,0.016,1.78,10),cu,18,(o,i)=>{o.rotation.z=Math.PI/2;o.position.set(-0.5,-0.76+Math.floor(i/2)*0.18+(i%2)*0.09,i%2?-0.5:-0.44)}));
-    g.add(inst(new THREE.CylinderGeometry(0.016,0.016,0.84,10),cu,18,(o,i)=>{o.rotation.x=Math.PI/2;o.position.set(i%2?-1.33:-1.27,-0.76+Math.floor(i/2)*0.18+(i%2)*0.09,0.0)}));
-    g.tag('Rohrbogen|Return bend');const ub=new THREE.TorusGeometry(0.047,0.016,8,14,Math.PI);
-    g.add(inst(ub,cu,8,(o,i)=>{o.rotation.set(0,0,-Math.PI/2);o.rotateX(0.59);o.position.set(0.39,-0.715+i*0.18,-0.47)}));
-    g.add(inst(ub,cu,9,(o,i)=>{o.rotation.set(Math.PI/2,0,0);o.rotateZ(Math.PI/2);o.rotateX(-0.59);o.position.set(-1.3,-0.715+i*0.18,0.42)}));
-    g.tag('Rohrboden|Tube sheet');const fr=reg(M(0x8d99a6,0.4,0.9));g.add(box(0.012,1.78,0.16,fr,0.372,-0.02,-0.47));g.add(box(0.16,1.78,0.012,fr,-1.3,-0.02,0.412));g.add(box(0.16,1.78,0.16,fr,-1.3,-0.02,-0.47));
-    [0.7,-0.7].forEach(y=>scr(0.38,y,-0.41,[1,0,0]));[0.7,-0.7].forEach(y=>scr(-1.24,y,0.42,[0,0,1]));
-    g.tag('Sammelrohr|Header#1');const hd=cyl(0.026,0.026,1.5,cu,14);hd.position.set(0.43,-0.02,-0.5);g.add(hd);
-    for(let i=0;i<5;i++){const st=cyl(0.012,0.012,0.06,cu,8);st.rotation.z=Math.PI/2;st.position.set(0.41,-0.62+i*0.33,-0.5);g.add(st)}
-    g.tag('Verteiler mit Kapillaren|Distributor with capillaries#1');const br=reg(M(0xc9a24a,0.3,1));const ds=cyl(0.018,0.04,0.09,br,16);ds.position.set(0.46,-0.72,-0.42);g.add(ds);
-    for(let i=0;i<4;i++)g.add(tube([[0.46,-0.76,-0.42],[0.44,-0.8+i*0.02,-0.4],[0.42,-0.62+i*0.3,-0.4],[0.4,-0.58+i*0.36,-0.44]],0.007,cu,20));
-    g.tag('Abtaufühler|Defrost sensor#1');const cl=reg(M(0x14171b,0.6,0.2));g.add(box(0.05,0.03,0.06,cl,0.41,0.165,-0.47));g.add(tube([[0.43,0.165,-0.45],[0.5,0.3,-0.3],[0.56,0.6,0.1],[0.62,0.62,0.2]],0.008,cl,24));
-    frostM=new THREE.MeshStandardMaterial({color:0xf4f8fc,roughness:0.95,metalness:0,transparent:true,opacity:0,depthWrite:false});
-    const f1=box(1.76,1.76,0.16,frostM,-0.5,-0.02,-0.47),f2=box(0.16,1.76,0.9,frostM,-1.3,-0.02,-0.03);f1.visible=f2.visible=false;frostMeshes.push(f1,f2);g.add(f1);g.add(f2);
-  });
-  // ---------- Verdichter: Mantel, Schweißnähte, Klemmkasten, Anschlüsse, Kurbelgehäuseheizung, Fußplatte mit Gummilagern, Flüssigkeitsabscheider
-  addPart('comp',[2.5,0,1.5],(g,reg,scr,sub)=>{
-    g.tag('Verdichtermantel|Compressor shell#1');const m=reg(M(0x14171b,0.32,0.7));const b=cyl(0.27,0.27,0.62,m,48);b.position.set(1.0,-0.5,0.1);g.add(b);
-    const top=new THREE.Mesh(new THREE.SphereGeometry(0.27,36,14,0,Math.PI*2,0,Math.PI/2),m);top.scale.y=0.45;top.position.set(1.0,-0.19,0.1);g.add(top);
-    const bot=cyl(0.27,0.2,0.07,m,48);bot.position.set(1.0,-0.845,0.1);g.add(bot);
-    [-0.2,-0.8].forEach(y=>{const w=new THREE.Mesh(new THREE.TorusGeometry(0.272,0.008,8,56),m);w.rotation.x=Math.PI/2;w.position.set(1.0,y,0.1);g.add(w)});
-    g.tag('Kennring|ID band');{const r=new THREE.Mesh(new THREE.TorusGeometry(0.274,0.012,8,56),reg(M(0xff6a2b,0.4,0.3)));r.position.set(1.0,-0.36,0.1);r.rotation.x=Math.PI/2;g.add(r)}
-    g.tag('Kurbelgehäuseheizung|Crankcase heater');{const r=cyl(0.278,0.278,0.05,reg(M(0x3a2a22,0.7,0.2)),48);r.position.set(1.0,-0.74,0.1);g.add(r)}
-    g.tag('Klemmkasten|Terminal box');const tb=reg(M(0x3a4149,0.5,0.4));g.add(box(0.16,0.18,0.07,tb,1.0,-0.52,0.385));g.tag('Klemmkastendeckel|Terminal box lid');const lid=box(0.17,0.19,0.015,tb,1.0,-0.52,0.428);g.add(lid);sub(lid,[0,0,0.25]);
-    scr(0.94,-0.45,0.437,[0,0,1]);scr(1.06,-0.59,0.437,[0,0,1]);
-    g.tag('Leistungsschild|Rating plate');{const c=document.createElement('canvas');c.width=256;c.height=160;const x=c.getContext('2d');x.fillStyle='#e9ecef';x.fillRect(0,0,256,160);x.fillStyle='#14171b';x.font='700 34px system-ui,Arial';x.fillText('SCROLL',14,46);x.font='500 22px system-ui,Arial';x.fillText('R290 · 400 V 3~',14,84);x.fillText('Nr. 26-04417',14,116);x.fillStyle='#ff6a2b';x.fillRect(0,140,256,20);
-      const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;const pl=new THREE.Mesh(new THREE.PlaneGeometry(0.2,0.125),reg(M(0xffffff,0.5,0.2,{map:t})));pl.position.set(1.0+Math.sin(0.9)*0.273,-0.52,0.1+Math.cos(0.9)*0.273);pl.rotation.y=0.9;g.add(pl)}
-    g.tag('Sauganschluss|Suction port#1');const cu=reg(M(CU,0.3,1));const s=cyl(0.035,0.035,0.12,cu,16);s.position.set(1.0,-0.03,0.08);g.add(s);const s2=cyl(0.045,0.045,0.03,cu,16);s2.position.set(1.0,-0.08,0.08);g.add(s2);
-    g.tag('Druckanschluss|Discharge port');const d=cyl(0.03,0.03,0.1,cu,16);d.rotation.z=Math.PI/2;d.position.set(1.29,-0.36,0.1);g.add(d);
-    g.tag('Fußplatte|Mounting plate');const fp=reg(M(0x2b3138,0.5,0.7));const plate=cyl(0.36,0.36,0.015,fp,3);plate.position.set(1.0,-0.885,0.1);plate.rotation.y=Math.PI/6;g.add(plate);
-    g.tag('Gummilager|Rubber mount');const rb=reg(M(0x0e1013,0.9,0));[[0.72,0.1],[1.14,0.343],[1.14,-0.143]].forEach(p=>{const f=cyl(0.05,0.05,0.045,rb,18);f.position.set(p[0],-0.915,p[1]);g.add(f);scr(p[0],-0.874,p[1],[0,1,0],true)});
-    // Flüssigkeitsabscheider
-    g.tag('Flüssigkeitsabscheider|Accumulator#1');const am=reg(M(0x1b1f24,0.35,0.7));const ac=cyl(0.09,0.09,0.4,am,28);ac.position.set(1.27,-0.56,-0.24);g.add(ac);
-    const at=new THREE.Mesh(new THREE.SphereGeometry(0.09,24,10,0,Math.PI*2,0,Math.PI/2),am);at.scale.y=0.5;at.position.set(1.27,-0.36,-0.24);g.add(at);
-    const ab=new THREE.Mesh(new THREE.SphereGeometry(0.09,24,10,0,Math.PI*2,Math.PI/2,Math.PI/2),am);ab.scale.y=0.5;ab.position.set(1.27,-0.76,-0.24);g.add(ab);
-    g.tag('Spannband|Clamp strap');const strap=new THREE.Mesh(new THREE.TorusGeometry(0.093,0.008,6,32),reg(M(0xaab4be,0.35,0.9)));strap.rotation.x=Math.PI/2;strap.position.set(1.27,-0.56,-0.24);g.add(strap);
-  });
-  // ---------- 4-Wege-Ventil: Messingkörper, vier Stutzen, Magnetspule, Steuerkapillaren
-  addPart('rev',[1.3,1.9,-0.3],(g,reg)=>{
-    g.tag('Ventilkörper|Valve body#1');const br=reg(M(0xc9a24a,0.3,1));const b=cyl(0.045,0.045,0.3,br,24);b.rotation.z=Math.PI/2;b.position.set(1.02,0.42,-0.12);g.add(b);
-    [0.86,1.18].forEach(x=>{const c=new THREE.Mesh(new THREE.SphereGeometry(0.045,16,10),br);c.position.set(x,0.42,-0.12);c.scale.x=0.5;g.add(c)});
-    g.tag('Anschlussstutzen|Port stub');const cu=reg(M(CU,0.3,1));const t=cyl(0.03,0.03,0.07,cu,14);t.position.set(1.02,0.475,-0.12);g.add(t);[0.94,1.02,1.10].forEach(x=>{const q=cyl(0.03,0.03,0.07,cu,14);q.position.set(x,0.365,-0.12);g.add(q)});
-    g.tag('Magnetspule|Solenoid coil#1');revM=reg(M(0x14171b,0.5,0.3,{emissive:0x000000}));g.add(box(0.09,0.1,0.08,revM,1.02,0.44,-0.03));g.add(box(0.092,0.03,0.082,reg(M(0xff6a2b,0.45,0.3)),1.02,0.44,-0.03));
-    g.tag('Steuerkapillare|Pilot capillary');g.add(tube([[0.87,0.44,-0.1],[0.9,0.5,-0.05],[0.98,0.5,-0.04]],0.006,cu,12));g.add(tube([[1.17,0.44,-0.1],[1.14,0.5,-0.05],[1.06,0.5,-0.04]],0.006,cu,12));
-  });
-  // ---------- Verflüssiger: 30 Edelstahlplatten, Druckplatten, Halter, Kältemittel- und Wasseranschlüsse mit Überwurfmuttern, Entlüfter
-  addPart('cond',[1.7,0.1,-2.6],(g,reg,scr)=>{
-    const st=reg(M(0xc9d1d8,0.25,1));
-    g.tag('Edelstahlplatte|Stainless plate');g.add(inst(new THREE.BoxGeometry(0.004,0.9,0.27),st,30,(o,i)=>o.position.set(0.675+i*0.0058,0.1,-0.3)));
-    g.tag('Druckplatte|Pressure plate');const pp=reg(M(0x9aa5b0,0.35,0.9));g.add(box(0.014,0.94,0.3,pp,0.662,0.1,-0.3));g.add(box(0.014,0.94,0.3,pp,0.857,0.1,-0.3));
-    g.tag('Halter|Bracket');const bk=reg(M(0x49525c,0.45,0.8));[0.6,-0.4].forEach(y=>{g.add(box(0.26,0.015,0.2,bk,0.76,y,-0.45));scr(0.7,y+0.008,-0.5,[0,1,0]);scr(0.82,y+0.008,-0.5,[0,1,0])});
-    g.tag('Kältemittelanschluss|Refrigerant port');const cu=reg(M(CU,0.3,1));[0.42,-0.3].forEach(y=>{const p=cyl(0.03,0.03,0.06,cu,14);p.rotation.z=Math.PI/2;p.position.set(0.885,y,-0.3);g.add(p)});
-    const ins=reg(M(0x3a4149,0.8,0.05)),nut=reg(M(0xc9a24a,0.3,1));
-    [[0.4,0xff4a3a],[-0.2,0x3f8cff]].forEach(([y,c])=>{g.tag('Wasserleitung, isoliert|Insulated water pipe');g.add(tube([[0.655,y,-0.3],[0.58,y,-0.3],[0.555,y,-0.36],[0.555,y,-0.6],[0.555,y,-1.16]],0.045,ins,40));
-      g.tag('Überwurfmutter|Union nut');const n=cyl(0.06,0.06,0.05,nut,6);n.rotation.z=Math.PI/2;n.position.set(0.63,y,-0.3);g.add(n);
-      g.tag('Kennring Vor-/Rücklauf|Flow/return marker');const r=cyl(0.052,0.052,0.05,reg(M(c,0.4,0.3)),20);r.rotation.x=Math.PI/2;r.position.set(0.555,y,-0.66);g.add(r)});
-    g.tag('Entlüfter|Air vent#1');const v=cyl(0.022,0.022,0.09,nut,12);v.position.set(0.555,0.48,-0.45);g.add(v);const vc=cyl(0.028,0.028,0.02,reg(M(0x14171b,0.6,0.2)),12);vc.position.set(0.555,0.535,-0.45);g.add(vc);
-  });
-  // ---------- Expansionsventil mit Schrittmotor-Spule, Filtertrockner sitzt in der Flüssigkeitsleitung
-  addPart('valve',[2.9,0.9,-1.3],(g,reg)=>{
-    g.tag('Ventilkörper|Valve body#1');const br=reg(M(0xc9a24a,0.3,1));const b=cyl(0.05,0.05,0.16,br,20);b.position.set(1.2,0.25,-0.3);g.add(b);
-    const n=cyl(0.058,0.058,0.03,br,6);n.position.set(1.2,0.25,-0.3);g.add(n);
-    g.tag('Schrittmotor-Spule|Stepper coil#1');g.add(box(0.11,0.09,0.11,reg(M(0x1b1f24,0.6,0.2)),1.2,0.25,-0.215));g.add(box(0.112,0.02,0.112,reg(M(0xff6a2b,0.45,0.3)),1.2,0.25,-0.215));
-  });
-  // ---------- Regelung: Gehäuse, Deckel mit 4 Schrauben, Platine, Kondensatoren, Relais, Drossel, Kühlkörper, Klemmleiste, Display, Kabelverschraubungen
-  addPart('ctrl',[2.9,1.5,1.9],(g,reg,scr,sub)=>{
-    const hm=reg(M(0x3a4149,0.6,0.3));
-    g.tag('Schaltkasten|Control box#1');g.add(box(0.72,0.34,0.015,hm,0.95,0.7,0.19));g.add(box(0.72,0.015,0.3,hm,0.95,0.863,0.33));g.add(box(0.72,0.015,0.3,hm,0.95,0.537,0.33));g.add(box(0.015,0.34,0.3,hm,0.597,0.7,0.33));g.add(box(0.015,0.34,0.3,hm,1.303,0.7,0.33));
-    g.tag('Deckel mit Display|Lid with display#1');const lid=new THREE.Group();lid.add(box(0.74,0.36,0.012,hm,0.95,0.7,0.486));g.add(lid);sub(lid,[0,0,0.55]);
-    [[0.61,0.85],[1.29,0.85],[0.61,0.55],[1.29,0.55]].forEach(p=>scr(p[0],p[1],0.492,[0,0,1]));
-    g.tag('Platine|Circuit board');g.add(box(0.66,0.29,0.008,reg(M(0x1f6b45,0.6,0.2)),0.95,0.7,0.205));
-    g.tag('Kondensator|Capacitor#3');const cap=reg(M(0x16191d,0.4,0.5)),capT=reg(M(0xaab4be,0.3,1));[[0.68,0.78],[0.76,0.78],[0.68,0.68]].forEach(p=>{const c=cyl(0.03,0.03,0.11,cap,16);c.rotation.x=Math.PI/2;c.position.set(p[0],p[1],0.265);g.add(c);const t=cyl(0.03,0.03,0.004,capT,16);t.rotation.x=Math.PI/2;t.position.set(p[0],p[1],0.322);g.add(t)});
-    g.tag('Relais|Relay');const rl=reg(M(0x2c6fb7,0.5,0.2));[[0.88,0.79],[0.96,0.79],[1.04,0.79]].forEach(p=>g.add(box(0.06,0.07,0.07,rl,p[0],p[1],0.245)));
-    g.tag('Drossel|Choke');const ch=new THREE.Mesh(new THREE.TorusGeometry(0.04,0.018,10,24),reg(M(CU,0.35,1)));ch.position.set(0.78,0.62,0.23);g.add(ch);
-    g.tag('Kühlkörper|Heat sink#1');const hs=reg(M(0xaab4be,0.4,0.9));g.add(box(0.2,0.14,0.012,hs,1.17,0.74,0.215));for(let i=0;i<9;i++)g.add(box(0.008,0.14,0.07,hs,1.085+i*0.0215,0.74,0.256));
-    g.tag('Anschlussklemme|Terminal#10');const tbm=reg(M(0x2e8b57,0.5,0.1)),tsm=reg(M(0xc9d1d8,0.3,1));for(let i=0;i<10;i++){g.add(box(0.03,0.04,0.045,tbm,0.9+i*0.036,0.58,0.232));const s=cyl(0.008,0.008,0.004,tsm,8);s.rotation.x=Math.PI/2;s.position.set(0.9+i*0.036,0.585,0.257);g.add(s)}
-    g.tag('Steuerchip|Controller chip');const chip=reg(M(0x14171b,0.5,0.3));[[0.9,0.68,0.07],[1.02,0.67,0.05]].forEach(p=>g.add(box(p[2],p[2],0.012,chip,p[0],p[1],0.215)));
-    dispM=reg(M(0x8fd6ff,0.3,0.1,{emissive:0x1d4a66}));const dsp=box(0.16,0.07,0.01,dispM,0.75,0.63,0.494);lid.add(dsp);
-    g.tag('Kabelverschraubung|Cable gland');const gl=reg(M(0x14171b,0.6,0.2));[0.75,0.87,0.99].forEach(x=>{const c=cyl(0.022,0.022,0.04,gl,6);c.position.set(x,0.515,0.33);g.add(c)});
-  });
-  // ---------- Grundrahmen: Wanne mit Sicken, Schienen, Trennwand, Schwingungsdämpfer, Kondensatablauf
-  addPart('base',[0,-1.1,0],(g,reg,scr)=>{
-    const m=reg(M(0x2b3138,0.55,0.6));
-    g.tag('Bodenwanne|Base tray#1');g.add(box(2.8,0.02,1.1,m,0,-0.95,0));g.add(box(2.8,0.07,0.02,m,0,-0.915,0.54));g.add(box(2.8,0.07,0.02,m,0,-0.915,-0.54));g.add(box(0.02,0.07,1.1,m,1.39,-0.915,0));g.add(box(0.02,0.07,1.1,m,-1.39,-0.915,0));
-    g.tag('Versteifungssicke|Stiffening rib');for(let i=0;i<4;i++)g.add(box(0.7,0.012,0.05,m,-0.5,-0.938,-0.3+i*0.2));
-    g.tag('Montageschiene|Mounting rail');g.add(box(0.12,0.11,1.2,m,-1.05,-1.015,0));g.add(box(0.12,0.11,1.2,m,1.05,-1.015,0));
-    g.tag('Schwingungsdämpfer|Vibration damper');const rb=reg(M(0x0e1013,0.9,0));[[-1.05,0.48],[-1.05,-0.48],[1.05,0.48],[1.05,-0.48]].forEach(p=>{const f=cyl(0.075,0.085,0.05,rb,20);f.position.set(p[0],-1.095,p[1]);g.add(f);scr(p[0],-0.958,p[1],[0,1,0],true)});
-    g.tag('Trennwand|Partition wall#1');const pw=reg(M(0x49525c,0.6,0.5));g.add(box(0.02,1.84,1.04,pw,0.47,-0.01,0));g.add(box(0.06,0.02,1.04,pw,0.5,-0.93,0));
-    [0.4,0,-0.4].forEach(z=>scr(0.5,-0.918,z,[0,1,0]));
-    g.tag('Durchführungstülle|Grommet');const gr=reg(M(0x0e1013,0.9,0));[[0.62,0.2],[0.3,-0.25]].forEach(p=>{const q=new THREE.Mesh(new THREE.TorusGeometry(0.035,0.012,8,20),gr);q.rotation.y=Math.PI/2;q.position.set(0.47,p[0],p[1]);g.add(q)});
-    g.tag('Kondensatablauf|Condensate drain');const dr=cyl(0.04,0.04,0.2,reg(M(0xd0d6dc,0.5,0.2)),16);dr.position.set(-0.4,-1.03,-0.3);g.add(dr);
-    puddle=new THREE.Mesh(new THREE.CircleGeometry(0.62,40),new THREE.MeshStandardMaterial({color:0x2a4a66,roughness:0.05,metalness:0.6,transparent:true,opacity:0.001,depthWrite:false}));puddle.rotation.x=-Math.PI/2;puddle.scale.set(1.5,1,1);puddle.position.set(-0.75,CONFIG.floorY+0.004,0.95);puddle.visible=false;g.add(puddle);
-  });
-  // ---------- Kältekreis: Kupferrohre, Filtertrockner, Serviceventile, Druckschalter, Isolierung
-  addPart('pipes',[0,0,0],(g,reg)=>{
-    g.tag('Kältemittelrohr|Refrigerant pipe');Object.keys(LOOP).forEach(k=>{const m=reg(M(CU,0.3,1,{emissive:0x000000}));pipeMats[k]=m;g.add(tube(LOOP[k].p,k==='D'||k==='C'?0.022:0.03,m,64))});
-    g.tag('Filtertrockner|Filter drier#1');const cu=reg(M(CU,0.3,1));const fd=cyl(0.05,0.05,0.16,cu,20);fd.rotation.z=Math.PI/2;fd.position.set(1.05,-0.34,-0.4);g.add(fd);
-    [0.955,1.145].forEach(x=>{const c=cyl(0.05,0.024,0.04,cu,20);c.rotation.z=x<1?Math.PI/2:-Math.PI/2;c.position.set(x,-0.34,-0.4);g.add(c)});
-    g.tag('Serviceventil|Service port#2');const br=reg(M(0xc9a24a,0.3,1)),bk=reg(M(0x14171b,0.6,0.2));
-    [[1.345,0.1,0.02],[1.02,0.1,-0.14]].forEach(p=>{const v=cyl(0.014,0.014,0.07,br,10);v.rotation.x=Math.PI/2;v.position.set(p[0],p[1],p[2]+0.05);g.add(v);const c=cyl(0.02,0.02,0.025,br,6);c.rotation.x=Math.PI/2;c.position.set(p[0],p[1],p[2]+0.09);g.add(c)});
-    g.tag('Druckschalter|Pressure switch#2');[[1.3,0.42,-0.04,0xff4a3a],[1.25,-0.12,-0.21,0x3f8cff]].forEach(p=>{const s=cyl(0.028,0.028,0.05,br,6);s.rotation.z=Math.PI/2;s.position.set(p[0]+0.05,p[1],p[2]);g.add(s);g.add(box(0.03,0.05,0.05,reg(M(p[3],0.5,0.2)),p[0]+0.09,p[1],p[2]))});
-    g.tag('Rohrisolierung|Pipe insulation');g.add(tube(LOOP.A2.p.slice(1,4),0.048,reg(M(0x101214,0.95,0)),24));
-  });
-  // ---------- Verdrahtung: Leitungen von der Regelung zu Verdichter, Ventilator, Ventilen und Fühlern
-  addPart('wires',[0,0,0],(g,reg)=>{
-    const k=reg(M(0x15181c,0.8,0.05)),o=reg(M(0xd8692b,0.7,0.05)),gy=reg(M(0x6d757d,0.8,0.05));
-    g.tag('Verdichterleitung|Compressor cable');g.add(tube([[0.75,0.5,0.33],[0.74,0.2,0.4],[0.86,-0.3,0.46],[1.0,-0.42,0.44]],0.016,o,40));
-    g.tag('Ventilatorleitung|Fan cable');g.add(tube([[0.87,0.5,0.33],[0.8,0.3,0.36],[0.6,-0.5,0.3],[0.5,-0.84,0.22]],0.012,k,40));
-    g.tag('Ventil- und Fühlerleitung|Valve and sensor lead');g.add(tube([[0.99,0.5,0.33],[1.0,0.42,0.2],[1.02,0.44,0.02]],0.009,gy,24));
-    g.add(tube([[0.99,0.5,0.31],[1.1,0.4,0.1],[1.2,0.3,-0.1],[1.2,0.25,-0.16]],0.009,gy,24));
-  });
+  const YAX=new THREE.Vector3(0,1,0),sum={};LW.parts.forEach(p=>{const k=p.a+p.n;sum[k]=(sum[k]||0)+p.q});
+  Object.keys(EXPL).forEach(key=>addPart(key,EXPL[key],(g,reg,scr,sub,screws)=>{
+    const mats={};
+    const mat=(p)=>{const cs=(p.tag||'').slice(0,2)==='c_'&&!['c_rot','c_in','c_bolt','c_old'].includes(p.tag),hx=key==='cond'&&p.m==='stainless',cv=(key==='front'||key==='cover');
+      const id=p.m+(cs?'c':hx?'h':'')+(p.tag&&/^(pipe|revcoil|display)/.test(p.tag)?p.tag:'');if(mats[id])return mats[id];
+      const f=FIN[p.m],m=reg(M(f[0],f[1],f[2],p.tag==='display'?{emissive:0x1d4a66}:{emissive:0x000000}));
+      if(cv)capped(m,CUTU.v,[clipPlane]);else if(cs)capped(m,CUTU.v,[clipComp]);else if(hx)capped(m,CUTU.v,[clipHx]);
+      cadMats.push(m);if(p.tag==='display')dispM=m;if(p.tag==='revcoil')revM=m;if(p.tag&&p.tag.slice(0,5)==='pipe:')pipeMats[p.tag.slice(5)]=m;return mats[id]=m};
+    LW.parts.filter(p=>p.a===key).forEach(p=>{const geo=geoOf(p.g),m=mat(p),T=p.t||[[1,0,0,0,1,0,0,0,1,0,0,0]];g.tag(p.n+'#'+sum[p.a+p.n]);
+      const small=geo.boundingSphere.radius<0.03;
+      if(p.tag==='impeller'){const h=new THREE.Group();h.position.set(T[0][9],T[0][10],T[0][11]);const x=new THREE.Mesh(geo,m);const q=T[0].slice();q[9]=q[10]=q[11]=0;x.applyMatrix4(lwMat(q));h.add(x);g.add(h);spinners.push({obj:h,axis:'z',speed:7});cadEdges.push([x,key]);return}
+      if(p.tag==='screw'){T.forEach((t,i)=>{const s=new THREE.Mesh(geo,m);s.applyMatrix4(lwMat(t));s.userData.isScrew=true;s.userData.small=true;g.add(s);screws.push({obj:s,base:s.position.clone(),dir:new THREE.Vector3(...p.d[i]),q0:s.quaternion.clone(),ax:YAX,ex:p.ex?new THREE.Vector3(...p.ex):null})});return}
+      if(T.length>2){const o=inst(geo,m,T.length,()=>{});T.forEach((t,i)=>o.setMatrixAt(i,lwMat(t)));o.frustumCulled=false;o.userData.small=small;o.userData.w=p.w;g.add(o);if(p.ex)sub(o,p.ex);if(T.length<=16)cadEdges.push([o,key]);return}
+      T.forEach(t=>{const o=new THREE.Mesh(geo,m);o.applyMatrix4(lwMat(t));o.userData.small=small;o.userData.w=p.w;g.add(o);if(p.ex)sub(o,p.ex);cadEdges.push([o,key])})});
+    if(key==='comp')g.children.forEach(o=>{if(!o.userData.isScrew&&INC.test(o.userData.n))insideC.push(o)});
+    if(key==='evap'){frostM=new THREE.MeshStandardMaterial({color:0xf4f8fc,roughness:0.95,metalness:0,transparent:true,opacity:0,depthWrite:false});
+      const f1=box(1.44,1.74,0.14,frostM,-0.35,0,-0.47),f2=box(0.14,1.74,0.64,frostM,-1.3,0,0.08);f1.visible=f2.visible=false;frostMeshes.push(f1,f2);g.add(f1);g.add(f2)}
+    if(key==='base'){puddle=new THREE.Mesh(new THREE.CircleGeometry(0.62,40),new THREE.MeshStandardMaterial({color:0x2a4a66,roughness:0.05,metalness:0.6,transparent:true,opacity:0.001,depthWrite:false}));puddle.rotation.x=-Math.PI/2;puddle.scale.set(1.5,1,1);puddle.position.set(-0.75,CONFIG.floorY+0.004,0.95);puddle.visible=false;g.add(puddle)}
+  }));
 }
 buildProduct();
 // count real parts and screws for the spec line
 const COUNT={parts:0,screws:0};
-Object.keys(parts).forEach(k=>{COUNT.screws+=parts[k].screws.length;parts[k].items.forEach(it=>{COUNT.parts+=it.qty})});
+Object.keys(parts).forEach(k=>{parts[k].items.forEach(it=>{COUNT.parts+=it.qty;if(it.objs[0].userData.isScrew||it.en.startsWith('Scroll bolt'))COUNT.screws+=it.qty})});
 
 // setting: concrete slab, house wall, contact shadow (they fade out when the product is exploded)
 const ENV=[];
@@ -499,7 +372,7 @@ function mkPoints(n,size){const pos=new Float32Array(n*3),col=new Float32Array(n
   const mat=new THREE.PointsMaterial({size,map:dotTex,vertexColors:true,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});const p=new THREE.Points(geo,mat);p.frustumCulled=false;fx.add(p);return {pos,col,geo,mat,n,pts:p}}
 let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 // refrigerant dots: loop segments + serpentine inside the evaporator
-const serp=[];for(let i=0;i<8;i++){const y=-0.72+i*0.18;serp.push(i%2?[-1.25,y,-0.385]:[0.3,y,-0.385]);serp.push(i%2?[0.3,y,-0.385]:[-1.25,y,-0.385])}
+const serp=[];for(let i=0;i<8;i++){const y=-0.72+i*0.18;serp.push(i%2?[-1.2,y,-0.36]:[0.3,y,-0.36]);serp.push(i%2?[0.3,y,-0.36]:[-1.2,y,-0.36])}
 const flows=[];
 function addFlow(pts,c0,c1,n,speed){const vs=pts.map(p=>new THREE.Vector3(...p));const curve=vs.length===2?new THREE.LineCurve3(vs[0],vs[1]):new THREE.CatmullRomCurve3(vs,false,'catmullrom',0.35);flows.push({curve,c0:new THREE.Color(c0),c1:new THREE.Color(c1),n,speed,len:curve.getLength()})}
 addFlow(LOOP.D.p,0x3f8cff,0x3f8cff,10,0.9);addFlow(serp,0x3f8cff,0x8fd6ff,54,0.9);addFlow(LOOP.A.p,0x8fd6ff,0x8fd6ff,11,0.9);addFlow(LOOP.A2.p,0x8fd6ff,0x8fd6ff,5,0.9);addFlow(LOOP.A3.p,0x8fd6ff,0x8fd6ff,4,0.9);
@@ -563,7 +436,7 @@ function simRun(dt,level){
     const x=a.x+(-0.5+(a.x+0.5)*0.62-a.x)*s+(a.x+0.5)*0.35*s2,y=a.y+(a.y*0.72-a.y)*s+a.y*0.35*s2;
     AP.pos[i*3]=x;AP.pos[i*3+1]=y;AP.pos[i*3+2]=a.z;const cold=a.z>-0.4;const w=Math.max(0,Math.min(1,(SIM.T-20)/25));AP.col[i*3]=cold?0.45+0.4*w:1;AP.col[i*3+1]=cold?0.75:0.8-0.35*w;AP.col[i*3+2]=cold?1-0.5*w:0.55-0.3*w}
   AP.geo.attributes.position.needsUpdate=true;AP.geo.attributes.color.needsUpdate=true;AP.mat.opacity=level*0.8*Math.min(1,SIM.fan*2.2);
-  Object.keys(LOOP).forEach(q=>{const m=pipeMats[q];if(!m.userData.e0)m.userData.e0=new THREE.Color();m.userData.e0.set(LOOP[q].c).lerp(hotC,defB).multiplyScalar(level*0.3);m.color.set(0xc47a4a).lerp(tmpC.set(LOOP[q].c).lerp(hotC,defB),level);m.metalness=1-level;m.roughness=0.3+level*0.4});
+  Object.keys(LOOP).forEach(q=>{const m=pipeMats[q];if(S.cad&&level<0.01)return;if(!m.userData.e0)m.userData.e0=new THREE.Color();m.userData.e0.set(LOOP[q].c).lerp(hotC,defB).multiplyScalar(level*0.3);m.color.set(0xc47a4a).lerp(tmpC.set(LOOP[q].c).lerp(hotC,defB),level);m.metalness=1-level;m.roughness=0.3+level*0.4});
 }
 
 /* ---------------- zoom levels: inside the compressor, inside the refrigerant ---------------- */
@@ -572,60 +445,21 @@ const G1=new THREE.Group(),G2=new THREE.Group();G1.visible=G2.visible=false;scen
 const SC={a:0.12,p:0.5,t:0.09,th0:0.6*Math.PI,th1:6.6*Math.PI,phi:0};SC.b=SC.p/(2*Math.PI);SC.ro=SC.p/2-SC.t;
 let orbScroll=null,GP=null,ORB=null,SHAFT=null,OLD=null;const gas=[];
 (function(){
-  function spiral(phase,mat){const out=[],inn=[];for(let i=0;i<=260;i++){const th=SC.th0+(SC.th1-SC.th0)*i/260,r=SC.a+SC.b*th,c=Math.cos(th+phase),sn=Math.sin(th+phase);out.push(new THREE.Vector2((r+SC.t/2)*c,(r+SC.t/2)*sn));inn.push(new THREE.Vector2((r-SC.t/2)*c,(r-SC.t/2)*sn))}
-    const m=new THREE.Mesh(new THREE.ExtrudeGeometry(new THREE.Shape(out.concat(inn.reverse())),{depth:0.5,bevelEnabled:false}),mat);m.rotation.x=-Math.PI/2;m.castShadow=true;m.receiveShadow=true;return m}
-  G1.add(spiral(0,new THREE.MeshStandardMaterial({color:0x9aa5b0,roughness:0.3,metalness:1})));
-  orbScroll=spiral(Math.PI,new THREE.MeshStandardMaterial({color:0xff6a2b,roughness:0.4,metalness:0.5}));ORB=new THREE.Group();ORB.add(orbScroll);G1.add(ORB);
-  const base=cyl(2.05,2.05,0.1,new THREE.MeshStandardMaterial({color:0x1e2329,roughness:0.5,metalness:0.7}),64);base.position.y=-0.05;base.scale.set(0.92,1,0.92);base.receiveShadow=true;ORB.add(base);
-  const wallM=new THREE.MeshStandardMaterial({color:0x9aa5b0,roughness:0.3,metalness:0.8,transparent:true,opacity:0.22,side:THREE.DoubleSide,depthWrite:false});
-  G1.add(Object.assign(new THREE.Mesh(new THREE.CylinderGeometry(2.05,2.05,0.5,64,1,true),wallM)).translateY(0.25));
+  // same CAD solids as in the unit, enlarged (1 level unit = 46.55 mm) and cut by one plane through the shaft axis
+  const K=400/46.55,CY=(-354+4.93*46.55)/400,W0=new THREE.Matrix4().makeScale(K,K,K).multiply(new THREE.Matrix4().makeTranslation(-1.0,-CY,-0.1));
+  const secN=new THREE.Vector3(Math.sin(220*Math.PI/180),0,Math.cos(220*Math.PI/180)),sec=new THREE.Plane(secN,0.02);
+  ORB=new THREE.Group();SHAFT=new THREE.Group();OLD=new THREE.Group();G1.add(ORB,SHAFT,OLD);const ms={};
+  const LM={c_fixplate:{transparent:true,opacity:0.16,depthWrite:false}};
+  LW.parts.filter(p=>p.a==='comp'&&(p.tag||'').slice(0,2)==='c_').forEach(p=>{
+    const cut=['c_shell','c_clip','c_fixskirt','c_out'].includes(p.tag),id=p.m+p.tag;
+    if(!ms[id]){const f=FIN[p.m==='shell'?'shell':p.m],m=new THREE.MeshStandardMaterial(Object.assign({color:f[0],roughness:f[1],metalness:f[2],side:THREE.DoubleSide,envMapIntensity:p.m==='shell'?0.35:0.62},LM[p.tag]||{}));if(cut)capped(m,CUTU.on,[sec]);ms[id]=m}
+    (p.t||[[1,0,0,0,1,0,0,0,1,0,0,0]]).forEach(t=>{const o=new THREE.Mesh(geoOf(p.g),ms[id]);o.applyMatrix4(new THREE.Matrix4().multiplyMatrices(W0,lwMat(t)));
+      if(p.tag==='c_bolt'&&o.position.x*secN.x+o.position.z*secN.z<0)return;
+      if(p.tag!=='c_fixplate'){o.castShadow=true;o.receiveShadow=true}
+      if(p.tag==='c_rot')SHAFT.add(o);else if(p.tag==='c_orb'){o.position.x-=SC.ro;ORB.add(o)}else if(p.tag==='c_old')OLD.add(o);else G1.add(o)})});
   const out=cyl(0.07,0.07,1.3,new THREE.MeshStandardMaterial({color:0xff4a3a,roughness:0.5,metalness:0.2,transparent:true,opacity:0.35,depthWrite:false}),20);out.position.y=1.1;G1.add(out);
   GP=mkPoints(240,0.16);G1.add(GP.pts);
-  // ----- the rest of the compressor, cut open towards the viewer (back part of shell, frame and stator stays)
-  const MS=(c,r,m,x)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:r,metalness:m,side:THREE.DoubleSide},x||{}));
-  const TS=125*Math.PI/180,TL=190*Math.PI/180,sh=o=>{o.castShadow=true;o.receiveShadow=true;return o};
-  const pc=(rt,rb,h,y,mat,open)=>{const m=sh(new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,56,1,!!open,TS,TL),mat));m.position.y=y;G1.add(m);return m};
-  const ring=(r0,r1,y,mat,full)=>{const m=sh(new THREE.Mesh(new THREE.RingGeometry(r0,r1,56,1,full?0:TS-Math.PI/2,full?Math.PI*2:TL),mat));m.rotation.x=-Math.PI/2;m.position.y=y;G1.add(m);return m};
-  const face=(t,r0,r1,y0,y1,mat)=>{const m=sh(new THREE.Mesh(new THREE.PlaneGeometry(r1-r0,y1-y0),mat));const r=(r0+r1)/2;m.position.set(Math.sin(t)*r,(y0+y1)/2,Math.cos(t)*r);m.rotation.y=t-Math.PI/2;G1.add(m)};
-  const steel=MS(0x9aa5b0,0.3,1),cast=MS(0x566069,0.6,0.6),dark=MS(0x15181c,0.35,0.7),cu=MS(0xc47a4a,0.32,1),alu=MS(0xc9d1d8,0.35,0.9);
-  // fixed scroll: top plate (see-through), rims, check valve
-  ring(0.1,2.05,0.5,MS(0x9aa5b0,0.25,0.8,{transparent:true,opacity:0.14,depthWrite:false}),true);
-  [0.0,0.5].forEach(y=>{const t=new THREE.Mesh(new THREE.TorusGeometry(2.05,0.025,8,72),steel);t.rotation.x=Math.PI/2;t.position.y=y;G1.add(t)});
-  {const v=cyl(0.2,0.2,0.05,alu,24);v.position.y=0.56;G1.add(v);const v2=cyl(0.12,0.16,0.14,steel,20);v2.position.y=0.64;G1.add(v2)}
-  // orbiting scroll hub (sits on the eccentric pin)
-  {const h=sh(cyl(0.34,0.34,0.32,MS(0xd8692b,0.45,0.5),28));h.position.y=-0.26;ORB.add(h)}
-  // Oldham ring with four keys; it slides along one axis only
-  OLD=new THREE.Group();{const om=MS(0xc9a24a,0.35,0.9);const t=sh(new THREE.Mesh(new THREE.TorusGeometry(1.32,0.075,10,64),om));t.rotation.x=Math.PI/2;t.scale.z=0.7;OLD.add(t);
-    [[1.32,0,0.09],[-1.32,0,0.09],[0,1.32,-0.09],[0,-1.32,-0.09]].forEach(k=>{OLD.add(sh(box(0.2,0.16,0.2,om,k[0],k[2],k[1])))});OLD.position.y=-0.36;G1.add(OLD)}
-  // bearing frame (cut): plate, hub, bolts
-  pc(2.24,2.24,0.2,-0.62,cast);ring(0.5,2.24,-0.52,cast);ring(0.5,2.24,-0.72,cast);pc(0.62,0.5,0.62,-1.02,cast);pc(0.3,0.3,0.82,-0.92,MS(0xc9a24a,0.35,0.9),true);
-  [TS,TS+TL].forEach(t=>{face(t,0.5,2.24,-0.72,-0.52,cast);face(t,0.3,0.56,-1.33,-0.72,cast)});
-  for(let i=0;i<5;i++){const t=TS+0.3+i*(TL-0.6)/4;const b=sh(cyl(0.09,0.09,0.09,alu,6));b.position.set(Math.sin(t)*1.95,-0.48,Math.cos(t)*1.95);G1.add(b)}
-  // crankshaft with eccentric pin, counterweight, rotor (all turn together)
-  SHAFT=new THREE.Group();G1.add(SHAFT);
-  {const s1=sh(cyl(0.21,0.21,3.95,steel,24));s1.position.y=-2.42;SHAFT.add(s1);const pin=sh(cyl(0.17,0.17,0.42,alu,20));pin.position.set(SC.ro,-0.3,0);SHAFT.add(pin);
-   const cw=sh(new THREE.Mesh(new THREE.CylinderGeometry(0.98,0.98,0.24,28,1,false,Math.PI,Math.PI),cast));cw.position.y=-1.52;SHAFT.add(cw);const cwf=sh(new THREE.Mesh(new THREE.PlaneGeometry(1.96,0.24),cast));cwf.position.y=-1.52;cwf.rotation.y=Math.PI/2;SHAFT.add(cwf);
-   const rot=sh(cyl(0.84,0.84,1.66,MS(0x6d7781,0.45,0.8),40));rot.position.y=-2.62;SHAFT.add(rot);
-   const bars=new THREE.InstancedMesh(new THREE.BoxGeometry(0.06,1.66,0.02),alu,22),o=new THREE.Object3D();for(let i=0;i<22;i++){const a=i/22*Math.PI*2;o.position.set(Math.sin(a)*0.845,-2.62,Math.cos(a)*0.845);o.rotation.set(0,a,0);o.rotateZ(0.16);o.updateMatrix();bars.setMatrixAt(i,o.matrix)}SHAFT.add(bars);
-   [-1.76,-3.48].forEach(y=>{const e=sh(new THREE.Mesh(new THREE.TorusGeometry(0.7,0.09,10,40),alu));e.rotation.x=Math.PI/2;e.position.y=y;SHAFT.add(e)});
-   const cw2=sh(new THREE.Mesh(new THREE.CylinderGeometry(0.72,0.72,0.14,24,1,false,0,Math.PI),cast));cw2.position.y=-3.62;SHAFT.add(cw2);
-   const pk=sh(cyl(0.07,0.1,0.5,alu,14));pk.position.y=-4.62;SHAFT.add(pk)}
-  // stator (cut): laminated core, copper end windings
-  {const c=document.createElement('canvas');c.width=8;c.height=64;const x=c.getContext('2d');for(let i=0;i<64;i++){x.fillStyle=i%4<2?'#4b545d':'#333a41';x.fillRect(0,i,8,1)}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1,6);
-   const lam=MS(0xffffff,0.55,0.7,{map:t});pc(1.98,1.98,1.6,-2.62,lam,true);pc(0.95,0.95,1.6,-2.62,lam,true);ring(0.95,1.98,-1.82,lam);ring(0.95,1.98,-3.42,lam);
-   [TS,TS+TL].forEach(tt=>{face(tt,0.95,1.98,-3.42,-1.82,lam);face(tt,1.12,1.78,-3.3,-1.94,cu)});
-   [-1.68,-3.56].forEach(y=>{const g=new THREE.Group();const w=sh(new THREE.Mesh(new THREE.TorusGeometry(1.44,0.27,14,48,TL),cu));w.rotation.x=-Math.PI/2;g.add(w);g.rotation.y=TS-Math.PI/2;g.position.y=y;G1.add(g);
-     [0,TL].forEach(a=>{const e=sh(new THREE.Mesh(new THREE.SphereGeometry(0.27,14,10),cu));e.position.set(Math.cos(a)*1.44,0,-Math.sin(a)*1.44);g.add(e)})})}
-  // lower bearing, oil sump
-  {const hb=sh(cyl(0.42,0.42,0.3,cast,24));hb.position.y=-4.02;G1.add(hb);for(let i=0;i<3;i++){const a=TS+TL/2+(i-1)*1.25;const arm=sh(box(0.22,0.14,1.9,cast,Math.sin(a)*1.3,-4.02,Math.cos(a)*1.3));arm.rotation.y=a;G1.add(arm)}
-   const oil=cyl(2.24,2.24,0.52,MS(0xd69a2a,0.15,0.1,{transparent:true,opacity:0.55,depthWrite:false}),56);oil.position.y=-4.66;G1.add(oil)}
-  // shell (cut): mantle, dome, bottom, discharge and suction ports, weld seam
-  pc(2.32,2.32,5.9,-1.98,dark,true);{const d=sh(new THREE.Mesh(new THREE.SphereGeometry(2.32,48,14,TS+Math.PI/2,TL,0,Math.PI/2),dark));d.scale.y=0.45;d.position.y=0.97;G1.add(d);
-   const b=sh(new THREE.Mesh(new THREE.CircleGeometry(2.32,56),dark));b.rotation.x=-Math.PI/2;b.position.y=-4.93;G1.add(b);
-   const w=new THREE.Mesh(new THREE.TorusGeometry(2.33,0.035,8,56,TL),MS(0x2b3138,0.5,0.6));w.rotation.x=-Math.PI/2;const wg=new THREE.Group();wg.add(w);wg.rotation.y=TS-Math.PI/2;wg.position.y=0.95;G1.add(wg);
-   const dp=sh(cyl(0.13,0.13,0.75,cu,20));dp.position.y=2.25;G1.add(dp);const dn=sh(cyl(0.2,0.2,0.1,cu,20));dn.position.y=1.98;G1.add(dn);
-   const ts=TS+0.22,sp=sh(cyl(0.17,0.17,0.8,cu,20));sp.rotation.z=Math.PI/2;sp.rotation.y=ts-Math.PI/2;sp.position.set(Math.sin(ts)*2.6,-0.25,Math.cos(ts)*2.6);G1.add(sp)}
-  G1.traverse(o=>{if(o.isMesh&&o.material.opacity>0.9){o.castShadow=true}});
+  {const oil=cyl(2.2,2.2,0.5,new THREE.MeshStandardMaterial({color:0xd69a2a,roughness:0.15,metalness:0.1,transparent:true,opacity:0.5,depthWrite:false,clippingPlanes:[sec]}),56);oil.position.y=-4.5;G1.add(oil)}
   for(let i=0;i<240;i++)gas.push({th:SC.th0+rnd()*(SC.th1-SC.th0),lane:i%2?1:-1,j:(rnd()-.5)*0.1,y:0.08+rnd()*0.36,up:0});
 })();
 // molecules in a cylinder with a piston
@@ -681,6 +515,26 @@ function pick(e){if(S.level)return;const r=canvas.getBoundingClientRect();m2.set
     return !(S.cut>0.5&&h.object.material.clippingPlanes&&h.object.material.clippingPlanes.length&&clipPlane.distanceToPoint(h.point)<0)});
   const k=hit?hit.object.userData.part:null;if(S.quiz){quizPick(k);return}if(S.runUser)return;
   if(S.bom){if(!k){clearItem();bomOpenK=null;S.sel=null;bomHome();setHl(q=>CONFIG.steps[S.step].hl.includes(q));bomRender();return}const n=hit.object.userData.n,i=parts[k].items.findIndex(it=>it.de+'|'+it.en===n);setItem(k,S.item&&S.item.k===k&&S.item.i===i?-1:i);return}selectPart(k&&k!==S.sel?k:null)}
+/* ---------------- CAD view: flat shading, solid edges, overall dimensions ---------------- */
+const cadG=new THREE.Group();cadG.visible=false;scene.add(cadG);L0.push(cadG);const cadLM={},dimL=[];let cadBuilt=false;
+function cadBuild(){cadBuilt=true;const eg=new Map();
+  cadEdges.forEach(([o,k])=>{const lm=cadLM[k]||(cadLM[k]=new THREE.LineBasicMaterial({color:0x0b1016,transparent:true}));
+    let e=eg.get(o.geometry);if(!e){e=new THREE.EdgesGeometry(o.geometry,32);eg.set(o.geometry,e)}
+    const n=o.isInstancedMesh?o.count:1,mm=new THREE.Matrix4();for(let i=0;i<n;i++){const l=new THREE.LineSegments(e,o.material.clippingPlanes&&o.material.clippingPlanes.length?(lm.c=lm.c||{})[o.material.clippingPlanes[0].uuid2||(o.material.clippingPlanes[0].uuid2=Math.random())]||(lm.c[o.material.clippingPlanes[0].uuid2]=Object.assign(lm.clone(),{clippingPlanes:o.material.clippingPlanes})):lm);
+      if(o.isInstancedMesh){o.getMatrixAt(i,mm);l.applyMatrix4(mm)}l.raycast=()=>{};l.userData.cad=true;l.visible=false;o.add(l);cadLM.all=(cadLM.all||[]).concat(l)}});
+  // overall dimensions in mm
+  const m=new THREE.LineBasicMaterial({color:0xffb089}),X=1.445,Zf=0.5875,Y0=CONFIG.floorY,Y1=1.0075,seg=[];
+  const dim=(a,b,ex,txt)=>{const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),E=new THREE.Vector3(...ex),d=B.clone().sub(A).normalize().multiplyScalar(0.07),w=E.clone().normalize().multiplyScalar(0.025),a2=A.clone().add(E),b2=B.clone().add(E);
+    seg.push(A,a2.clone().addScaledVector(E,0.12),B,b2.clone().addScaledVector(E,0.12),a2,b2);[[a2,1],[b2,-1]].forEach(([p,s])=>{seg.push(p,p.clone().addScaledVector(d,s).add(w),p,p.clone().addScaledVector(d,s).sub(w))});
+    const e=document.createElement('div');e.className='lbl dim';e.innerHTML='<span class="nm">'+txt+'</span>';document.body.appendChild(e);dimL.push({e,p:a2.clone().add(b2).multiplyScalar(0.5)})};
+  dim([-X,Y0+0.004,Zf],[X,Y0+0.004,Zf],[0,0,0.35],'1156 mm');dim([X,Y0+0.004,Zf],[X,Y0+0.004,-Zf],[0.35,0,0],'470 mm');dim([-X,Y0,Zf],[-X,Y1,Zf],[-0.32,0,0],'851 mm');
+  cadG.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(seg),m))}
+function setCad(on){S.cad=on;$('tcad').classList.toggle('on',on);if(on&&!cadBuilt)cadBuild();
+  cadMats.forEach(m=>{if(!m.userData.c0)m.userData.c0=[m.color.clone(),m.metalness,m.roughness];const c=m.userData.c0;if(on){m.color.copy(c[0]).lerp(tmpC.set(0xaebbc8),0.62);m.metalness=0;m.roughness=0.75}else{m.color.copy(c[0]);m.metalness=c[1];m.roughness=c[2]}});
+  (cadLM.all||[]).forEach(l=>{l.visible=on})}
+function cadRun(w,h){const on=S.cad&&!S.level&&S.ex<0.03&&!S.fly;cadG.visible=!!on;dimL.forEach(q=>{v3.copy(q.p).project(camera);q.e.style.left=(v3.x+1)/2*w+'px';q.e.style.top=(1-v3.y)/2*h+'px';q.e.classList.toggle('show',!!on&&v3.z<1)});
+  if(S.cad)partKeys.forEach(k=>{const l=cadLM[k];if(!l)return;const a=S.ghost.includes(k)?0.35:(S.hlAny&&!parts[k].hlT?0.3:0.9);l.opacity=a;if(l.c)Object.values(l.c).forEach(c=>{c.opacity=a})})}
+
 /* ---------------- interactive parts list ---------------- */
 const HL=[0,1].map(i=>new THREE.MeshStandardMaterial({color:0xff6a2b,emissive:0xff5a1a,emissiveIntensity:0.5,roughness:0.4,metalness:0.2,side:THREE.DoubleSide,clippingPlanes:i?[clipPlane]:[]}));
 let hlObjs=[],bomOpenK=null;
@@ -698,9 +552,10 @@ function bomRender(){if(!S.bom)return;const lang=S.lang,T=BOMT[lang],q=$('bomQ')
     const open=q||bomOpenK===k;
     h+=`<button class="ba${open?' open':''}${S.sel===k&&!S.item?' on':''}" data-k="${k}"><i>›</i><span>${a+1}  ${CONFIG.parts[k][lang]}</span><em>${n} ${T.pc}</em></button>`;
     if(open){if(!q)h+=`<div class="bd">${CONFIG.parts[k].d[lang]}</div>`;
-      rows.forEach(r=>{h+=`<button class="bi${S.item&&S.item.k===k&&S.item.i===r.i?' on':''}" data-k="${k}" data-i="${r.i}"><u>${a+1}.${r.i+1}</u><span>${r.it[lang]}</span><em>${T.x} ${r.it.qty}</em></button>`})}});
+      rows.forEach(r=>{h+=`<button class="bi${S.item&&S.item.k===k&&S.item.i===r.i?' on':''}" data-k="${k}" data-i="${r.i}"><u>${a+1}.${r.i+1}</u><span>${r.it[lang]}${r.it.w&&S.item&&S.item.k===k&&S.item.i===r.i?`<small>${lang==='en'?enW(r.it.w):r.it.w}</small>`:''}</span><em>${T.x} ${r.it.qty}</em></button>`})}});
   if(q&&!hits)h=`<div class="bnone">${T.none}</div>`;
   $('bomL').innerHTML=h;$('bomT').innerHTML=T.b+`<small>${COUNT.parts} ${T.pc} · ${pos} ${T.pos}</small>`}
+const enW=w=>w.replace(/(\d),(\d)/g,'$1.$2').replace('pulverbeschichtet','powder coated').replace('beschichtet','coated').replace('feuerverzinkt','hot-dip galvanised').replace('verzinkt','zinc plated').replace('Pulver','powder').replace('Stahldraht','steel wire').replace('Stahl','steel').replace('Bleche','laminations').replace('geschliffen','ground').replace('hartanodisiert','hard anodised').replace('Sinterstahl','sintered steel').replace('ummantelt','coated').replace('schwarz eloxiert','black anodised').replace('geschirmt','shielded').replace('Schaum','foam').replace('Silikon','silicone').replace('Kompressionsglas','compression glass').replace('Molekularsieb','molecular sieve').replace('Wdg.','turns').replace('Folie','film').replace('Glas ','glass ').replace('verchromt matt','matt chrome').replace('hydrophil','hydrophilic').replace('Treiber','drivers').replace('vernickelt','nickel plated').replace('stabil','stable').replace('4-lagig','4 layers');
 function bomHome(){S.fly=null;const c=CONFIG.steps[0].cam;S.T.tx=c.tx||0;S.T.ty=c.ty;S.T.tz=0;S.T.d=S.ex>0.4?22:c.d}
 function bomClose(){if(!S.bom)return;S.bom=false;clearItem();bomOpenK=null;document.body.classList.remove('bom');$('bom').hidden=true;$('tbom').classList.remove('on')}
 function setHl(fn){partKeys.forEach(q=>{parts[q].hlT=fn(q)?1:0});S.hlAny=partKeys.some(q=>parts[q].hlT)}
@@ -854,6 +709,7 @@ function updateSim(){
 }
 $('tw').oninput=e=>{SIM.T=+e.target.value};
 // running mode
+$('tcad').onclick=()=>setCad(!S.cad);
 $('trun').onclick=()=>{stopTour();bomClose();if(S.runUser){go(S.step);return}
   S.quiz=null;S.sel=null;S.runUser=true;S.runT=1;SIM.frost=0;SIM.def=0;SIM.clock=360;SIM.nDef=0;SIM.eH=0;SIM.eE=0;SIM.hist=[];SIM.hN=-1;S.ghost=CONFIG.runGhost||[];$('trun').classList.add('on');setCam(CONFIG.runCam);S.T.ex=0;S.T.cut=0;$('ex').value=0;$('tcut').classList.remove('on');setHl(()=>false);renderStep()};
 // knowledge check
@@ -901,7 +757,8 @@ function update(dt){
   const asp=camera.aspect,dd=S.d*(asp<0.8?1.75:1);
   const ty2=S.ty-(asp<0.8?dd*(S.bom?0.21:S.runUser?0.23:0.15):0);camera.position.set(S.tx+Math.sin(az)*Math.cos(el)*dd,ty2+Math.sin(el)*dd,S.tz+Math.cos(az)*Math.cos(el)*dd);
   camera.lookAt(S.tx,ty2,S.tz);
-  clipPlane.normal.set(-Math.sin(az),0,-Math.cos(az));clipPlane.constant=(1-S.cut)*40;
+  clipPlane.normal.set(-Math.sin(az),0,-Math.cos(az));clipPlane.constant=(1-S.cut)*40;CUTU.v.value=S.cut>0.02?1:0;insideC.forEach(o=>{o.visible=S.ex>0.05||S.cut>0.05||!!(S.item&&S.item.k==='comp')});
+  {const c2=S.ex<0.05?(1-S.cut)*40:40,n=clipPlane.normal;clipComp.normal.copy(n);clipHx.normal.copy(n);clipComp.constant=c2-(n.x*1.0+n.z*0.1);clipHx.constant=c2-(n.x*0.76-n.z*0.3)}
   simLevels(dt);
   // running animation
   S.work=ease(S.work,S.runT*(S.ex<0.05?1:0),dt,2.5);
@@ -912,7 +769,7 @@ function update(dt){
   const kS0=Math.min(1,S.ex/0.2),kS=kS0*kS0*(3-2*kS0),e2=Math.max(0,(S.ex-0.16)/0.84);
   partKeys.forEach(k=>{const p=parts[k];
     p.group.position.set(p.off[0]*e2,p.off[1]*e2,p.off[2]*e2);
-    p.screws.forEach(q=>{q.obj.position.copy(q.base).addScaledVector(q.dir,kS*0.3);q.obj.quaternion.copy(q.q0).multiply(qz.setFromAxisAngle(ZAX,kS*26))});
+    p.screws.forEach(q=>{q.obj.position.copy(q.base).addScaledVector(q.dir,kS*0.3);if(q.ex)q.obj.position.addScaledVector(q.ex,e2);q.obj.quaternion.copy(q.q0).multiply(qz.setFromAxisAngle(q.ax||ZAX,kS*26))});
     p.subs.forEach(q=>{q.obj.position.copy(q.base).addScaledVector(q.off,e2)});
     p.hl=ease(p.hl,p.hlT,dt,6);
     let a=S.ghost.includes(k)?0.1:(S.hlAny&&!p.hlT?(S.bom?0.1:0.3):1);if(S.item&&S.item.k===k)a=0.2;if(k==='pipes'||k==='wires')a*=Math.max(0,1-S.ex*8);
@@ -922,7 +779,7 @@ function update(dt){
   });
   cueRun(dt);pcbLive(dt);HLt+=dt;HL[0].emissiveIntensity=HL[1].emissiveIntensity=0.45+0.3*Math.sin(HLt*5);
   // labels
-  const w=innerWidth,h=innerHeight;
+  const w=innerWidth,h=innerHeight;cadRun(w,h);
   Object.keys(labels).forEach(k=>{
     const p=parts[k],e=labels[k];
     const showAll=S.lab&&!S.quiz&&!S.runUser&&S.ex>0.35;
@@ -946,6 +803,6 @@ function update(dt){
 applyLang();go(0);requestAnimationFrame(frame);
 setTimeout(()=>{$('hint').style.opacity=0},6000);
 // hooks for capture tooling
-window.__demo={go,stopTour,setLang:l=>{S.lang=l;applyLang()},state:S,rec:()=>{document.body.classList.add('rec')},manual:()=>{window.__manual=true},select:k=>selectPart(k),cue:()=>S.cue&&{t:S.cue.t,i:S.cue.i},sub:i=>setSub(i),pcb:(c)=>{pcbOpen(true);if(c){PCB.sel=c;pcbText()}},bom:()=>$('tbom').click(),item:(k,i)=>setItem(k,i),parts,runMode:()=>$('trun').click(),setT:t=>{SIM.T=t;$('tw').value=t},level:i=>setLevel(i),sim:SIM,quiz:()=>$('quizbtn').click(),step:(dt,skip)=>{window.__skip=!!skip;update(dt);window.__skip=false},run:(n,dt)=>{for(let k=0;k<n;k++)__demo.step(dt,k<n-1)}};
+window.__demo={go,stopTour,setLang:l=>{S.lang=l;applyLang()},state:S,rec:()=>{document.body.classList.add('rec')},manual:()=>{window.__manual=true},select:k=>selectPart(k),cad:on=>setCad(on),cue:()=>S.cue&&{t:S.cue.t,i:S.cue.i},sub:i=>setSub(i),pcb:(c)=>{pcbOpen(true);if(c){PCB.sel=c;pcbText()}},bom:()=>$('tbom').click(),item:(k,i)=>setItem(k,i),parts,runMode:()=>$('trun').click(),setT:t=>{SIM.T=t;$('tw').value=t},level:i=>setLevel(i),sim:SIM,quiz:()=>$('quizbtn').click(),step:(dt,skip)=>{window.__skip=!!skip;update(dt);window.__skip=false},run:(n,dt)=>{for(let k=0;k<n;k++)__demo.step(dt,k<n-1)}};
 </script>
 </body></html>
