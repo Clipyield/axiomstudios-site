@@ -133,7 +133,7 @@
     var flakes=[];for(var i=0;i<70;i++)flakes.push([Math.random()*W,Math.random()*H,1.2+Math.pow(Math.random(),3)*5,Math.random()*6.3]);
     /* the queue: everybody hops one place forward, the one in front is served and leaves, then joins again at the back.
        sheet x, width, height, home x, home y, foot x, foot y */
-    var folk=new Image(),CREW=[[0,154,375,0,833,95,1238],[158,124,390,105,818,178,1206],[286,128,370,225,838,285,1202],[418,86,218,319,983,365,1198],[508,116,289,396,879,452,1168]],PAIR=[[628,150,326,553,882],[782,124,263,671,945]];
+    var folk=new Image(),CREW=[[0,154,408,0,833,95,1238],[158,124,390,105,818,178,1206],[286,128,370,225,838,285,1202],[418,86,218,319,983,365,1198],[508,116,289,396,879,452,1168]],PAIR=[[628,150,326,553,882],[782,124,263,671,945]];
     var SLOT=[[82,1234],[178,1212],[276,1204],[366,1192],[456,1168]],line=0,TURN=3.4;
     var depth=function(y){return 1+(y-1200)*.0021};
     var ease=function(v){v=v<0?0:v>1?1:v;return v*v*(3-2*v)};
