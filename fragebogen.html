@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="de" data-lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fragebogen IT-Sicherheits-Check · AXIOM.studios</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<script>if(location.protocol==='http:'&&/(^|\.)axiomstudios\.at$/.test(location.hostname))location.replace('https:'+location.href.slice(5))</script>
+<link rel="stylesheet" href="fonts-v2.css?v=1226">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b121c">
+<link rel="stylesheet" href="site.css?v=1232">
+<style>
+.qf{max-width:760px;padding-block:32px 40px}
+.qf h1{font-size:clamp(33px,6vw,52px);line-height:1.05}
+.qf h2{font-size:clamp(24px,3.4vw,32px);margin:52px 0 4px}
+.qf .lede{margin-top:16px}
+.qf .rules{margin-top:20px;display:grid;gap:8px;color:var(--mute)}
+.qf .rules b{color:var(--text);font-weight:620}
+.qf fieldset{display:block;min-width:0;margin:0;padding:22px 0 24px;border:0;border-bottom:1px solid var(--line)}
+.qf legend{float:left;width:100%;padding:0;margin-bottom:14px;font-weight:560;font-size:18px;line-height:1.4}
+.qf .opts{clear:both;width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.qf .opts div{position:relative}
+.qf .opts input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.qf .opts label{display:flex;align-items:center;justify-content:center;min-height:50px;padding:8px;border:1px solid var(--dim);border-radius:8px;font-weight:560;text-align:center}
+.qf .opts input:hover+label{border-color:var(--text)}
+.qf .opts input:checked+label{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.qf .opts input:focus-visible+label{outline:3px solid var(--amber-2);outline-offset:3px}
+.qf .todo legend::after{content:"Bitte noch auswählen";display:block;margin-top:4px;color:var(--amber-2);font-size:16px}
+.qf .firm{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.qf .firm label{display:block;font-weight:560}
+.qf .firm .full{grid-column:1/-1}
+.qf .firm small{display:block;font-size:15px;font-weight:400;color:var(--mute)}
+.qf .firm input,.qf .firm select{display:block;width:100%;min-height:50px;margin-top:8px;padding:10px 14px;border:1px solid var(--dim);border-radius:8px;background:var(--bg-2);color:var(--text);font:400 17px/1.3 var(--body)}
+.qf .done{margin-top:52px;padding:clamp(20px,4vw,32px);border-radius:12px;background:var(--bg-2)}
+.qf .done h2{margin:0 0 12px}.qf .done p{color:var(--mute)}.qf .done .row{margin-top:20px}
+.qf .code{margin-top:20px;padding:14px;border-radius:8px;background:var(--bg);color:var(--mute);font:400 14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;user-select:all}
+.qbar{position:sticky;bottom:0;z-index:30;background:rgba(11,18,28,.97);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
+.qbar .wrap{max-width:760px;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.qbar i{position:absolute;left:0;top:-1px;height:3px;width:var(--p,0%);background:var(--amber);transition:width .25s}
+.qhead{border-bottom:1px solid var(--line)}.qhead .wrap{max-width:760px;display:flex;align-items:center;height:62px}
+@media(max-width:560px){.qf .opts{grid-template-columns:1fr 1fr}.qf .firm{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.qbar i{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="qhead"><div class="wrap"><a class="mark" href="./">AXIOM<span>.studios</span></a></div></header>
+<main class="wrap qf">
+  <h1>Fragebogen zum IT-Sicherheits-Check</h1>
+  <p class="lede">Für Betriebe, die den Check mit uns vereinbart haben. 30 Fragen, etwa eine Viertelstunde. „Weiß nicht“ ist eine erlaubte Antwort.</p>
+  <div class="rules">
+    <p><b>Bitte nie Passwörter eintragen.</b></p>
+    <p>Ihre Antworten bleiben auf diesem Gerät, bis Sie sie selbst per E-Mail schicken. Der Zwischenstand liegt nur in diesem Browser-Tab und ist weg, sobald Sie den Tab schließen.</p>
+  </div>
+  <noscript><p class="lede">Für den Fragebogen muss JavaScript eingeschaltet sein. Schreiben Sie uns sonst einfach: okan@axiomstudios.at</p></noscript>
+  <form id="qf" autocomplete="off" novalidate>
+    <h2>Ihr Betrieb</h2>
+    <div class="firm">
+      <label class="full">Name des Betriebs<input type="text" id="client_name" maxlength="80" autocomplete="organization"></label>
+      <label>Branche<select id="sector"><option value="other">Andere Branche (Handel, Handwerk, Gastro, Dienstleistung ...)</option><option value="health">Gesundheit (Ordination, Labor, Pflege, Apotheke)</option><option value="food">Lebensmittel (Herstellung, Großhandel)</option><option value="manufacturing">Produktion / Herstellung</option><option value="transport">Transport / Verkehr</option><option value="energy">Energie</option><option value="banking">Bank / Finanz</option><option value="digital_infrastructure">Digitale Infrastruktur (Rechenzentrum, Cloud, DNS)</option><option value="ict_service_management">IT-Dienstleister für andere Firmen</option><option value="digital_providers">Online-Marktplatz / Suchmaschine / soziales Netzwerk</option><option value="postal">Post / Kurier</option><option value="waste_management">Abfallwirtschaft</option><option value="chemicals">Chemie</option><option value="drinking_water">Trinkwasser</option><option value="waste_water">Abwasser</option><option value="public_administration">Öffentliche Verwaltung</option><option value="research">Forschung</option></select></label>
+      <label>Anzahl Mitarbeiter<input type="text" inputmode="numeric" id="employees" maxlength="6"></label>
+      <label>Jahresumsatz in Millionen Euro<small>Ungefähr, zum Beispiel 0,4</small><input type="text" inputmode="decimal" id="turnover" maxlength="9"></label>
+      <label>Bilanzsumme in Millionen Euro<small>Wenn nicht bekannt, leer lassen</small><input type="text" inputmode="decimal" id="balance" maxlength="9"></label>
+      <label class="full">Ihre Website oder E-Mail-Adresse<small>Nur nötig, wenn wir auch E-Mail und Website prüfen. Wir prüfen erst nach Ihrem Auftrag.</small><input type="text" inputmode="url" id="domain" maxlength="120" autocapitalize="off" spellcheck="false"></label>
+    </div>
+    <h2>Organisation</h2>
+    <fieldset id="q-GV1"><legend>1. Gibt es eine namentlich benannte Person, die für IT-Sicherheit zuständig ist (auch nebenbei)?</legend><div class="opts"><div><input type="radio" name="GV1" id="GV1-yes" value="yes"><label for="GV1-yes">Ja</label></div><div><input type="radio" name="GV1" id="GV1-partial" value="partial"><label for="GV1-partial">Teilweise</label></div><div><input type="radio" name="GV1" id="GV1-no" value="no"><label for="GV1-no">Nein</label></div><div><input type="radio" name="GV1" id="GV1-unknown" value="unknown"><label for="GV1-unknown">Weiß nicht</label></div></div></fieldset>
+    <fieldset id="q-GV2"><legend>2. Bekommen die Mitarbeiter mindestens einmal im Jahr eine kurze Sicherheitsschulung (Phishing, Passwörter)?</legend><div class="opts"><div><input type="radio" name="GV2" id="GV2-yes" value="yes"><label for="GV2-yes">Ja</label></div><div><input type="radio" name="GV2" id="GV2-partial" value="partial"><label for="GV2-partial">Teilweise</label></div><div><input type="radio" name="GV2" id="GV2-no" value="no"><label for="GV2-no">Nein</label></div><div><input type="radio" name="GV2" id="GV2-unknown" value="unknown"><label for="GV2-unknown">Weiß nicht</label></div></div></fieldset>
+    <fieldset id="q-GV3"><legend>3. Gibt es eine Liste der IT- und Cloud-Anbieter, bei denen Firmen- oder Kundendaten liegen?</legend><div class="opts"><div><input type="radio" name="GV3" id="GV3-yes" value="yes"><label for="GV3-yes">Ja</label></div><div><input type="radio" name="GV3" id="GV3-partial" value="partial"><label for="GV3-partial">Teilweise</label></div><div><input type="radio" name="GV3" id="GV3-no" value="no"><label for="GV3-no">Nein</label></div><div><input type="radio" name="GV3" id="GV3-unknown" value="unknown"><label for="GV3-unknown">Weiß nicht</label></div></div></fieldset>
+    <fieldset id="q-GV4"><legend>4. Gibt es eine schriftliche Regel, wie lange Daten aufbewahrt und wie sie gelöscht werden?</legend><div class="opts"><div><input type="radio" name="GV4" id="GV4-yes" value="yes"><label for="GV4-yes">Ja</label></div><div><input type="radio" name="GV4" id="GV4-partial" value="partial"><label for="GV4-partial">Teilweise</label></div><div><input type="radio" name="GV4" id="GV4-no" value="no"><label for="GV4-no">Nein</label></div><div><input type="radio" name="GV4" id="GV4-unknown" value="unknown"><label for="GV4-unknown">Weiß nicht</label></div></div></fieldset>
+    <h2>Überblick</h2>
+    <fieldset id="q-ID1"><legend>5. Gibt es eine aktuelle Liste aller Computer, Handys und Server, die für die Arbeit genutzt werden?</legend><div class="opts"><div><input type="radio" name="ID1" id="ID1-yes" value="yes"><label for="ID1-yes">Ja</label></div><div><input type="radio" name="ID1" id="ID1-partial" value="partial"><label for="ID1-partial">Teilweise</label></div><div><input type="radio" name="ID1" id="ID1-no" value="no"><label for="ID1-no">Nein</label></div><div><input type="radio" name="ID1" id="ID1-unknown" value="unknown"><label for="ID1-unknown">Weiß nicht</label></div></div></fieldset>
+    <fieldset id="q-ID2"><legend>6. Gibt es eine Liste der Programme und Cloud-Dienste, die der Betrieb nutzt?</legend><div class="opts"><div><input type="radio" name="ID2" id="ID2-yes" value="yes"><label for="ID2-yes">Ja</label></div><div><input type="radio" name="ID2" id="ID2-partial" value="partial"><label for="ID2-partial">Teilweise</label></div><div><input type="radio" name="ID2" id="ID2-no" value="no"><label for="ID2-no">Nein</label></div><div><input type="radio" name="ID2" id="ID2-unknown" value="unknown"><label for="ID2-unknown">Weiß nicht</label></div></div></fieldset>
+    <fieldset id="q-ID3"><legend>7. Wissen Sie, wo Ihre wichtigsten Daten gespeichert sind (Kunden, Finanzen, Personal)?</legend><div class="opts"><div><input type="radio" name="ID3" id="ID3-yes" value="yes"><label for="ID3-yes">Ja</label></div><div><input type="radio" name="ID3" id="ID3-partial" value="partial"><label for="ID3-partial">Teilweise</label></div><div><input type="radio" name="ID3" id="ID3-no" value="no"><label for="ID3-no">Nein</label></div><div><input type="radio" name="ID3" id="ID3-unknown" value="unknown"><label for="ID3-unknown">Weiß nicht</label></div></div></fieldset>
+    <h2>Schutz</h2>
+    <fieldset id="q-PR1"><legend>8. Ist die Anmeldung in zwei Schritten (MFA) für E-Mail und alle aus dem Internet erreichbaren Cloud-Konten eingeschaltet?</legend><div class="opts"><div><input type="radio" name="PR1" id="PR1-yes" value="yes"><label for="PR1-yes">Ja</label></div><div><input type="radio" name="PR1" id="PR1-partial" value="partial"><label for="PR1-partial">Teilweise</label></div><div><input type="radio" name="PR1" id="PR1-no" value="no"><label for="PR1-no">Nein</label></div><div><input type="radio" name="PR1" id="PR1-unknown" value="unknown"><label for="PR1-unknown">Weiß nicht</label></div></div></fieldset>
+    <fieldset id="q-PR2"><legend>9. Ist MFA für jedes Administrator-Konto eingeschaltet?</legend><div class="opts"><div><input type="radio" name="PR2" id="PR2-yes" value="yes"><label for="PR2-yes">Ja</label></div><div><input type="radio" name="PR2" id="PR2-partial" value="partial"><label for="PR2-partial">Teilweise</label></div><div><input type="radio" name="PR2" id="PR2-no" value="no"><label for="PR2-no">Nein</label></div><div><input type="radio" name="PR2" id="PR2-unknown" value="unknown"><label for="PR2-unknown">Weiß nicht</label></div></div></fieldset>
+    <fieldset id="q-PR3"><legend>10. Arbeiten die Mitarbeiter im Alltag mit normalen Konten (ohne Admin-Rechte)?</legend><div class="opts"><div><input type="radio" name="PR3" id="PR3-yes" value="yes"><label for="PR3-yes">Ja</label></div><div><input type="radio" name="PR3" id="PR3-partial" value="partial"><label for="PR3-partial">Teilweise</label></div><div><input type="radio" name="PR3" id="PR3-no" value="no"><label for="PR3-no">Nein</label></div><div><input type="radio" name="PR3" id="PR3-unknown" value="unknown"><label for="PR3-unknown">Weiß nicht</label></div></div></fieldset>
+    <fieldset id="q-PR4"><legend>11. Hat jedes Konto ein eigenes Passwort, und gibt es einen Passwort-Manager?</legend><div class="opts"><div><input type="radio" name="PR4" id="PR4-yes" value="yes"><label for="PR4-yes">Ja</label></div><div><input type="radio" name="PR4" id="PR4-partial" value="partial"><label for="PR4-partial">Teilweise</label></div><div><input type="radio" name="PR4" id="PR4-no" value="no"><label for="PR4-no">Nein</label></div><div><input type="radio" name="PR4" id="PR4-unknown" value="unknown"><label for="PR4-unknown">Weiß nicht</label></div></div></fieldset>
+    <fieldset id="q-PR5"><legend>12. Werden die Konten von Mitarbeitern, die gehen, am letzten Arbeitstag gesperrt?</legend><div class="opts"><div><input type="radio" name="PR5" id="PR5-yes" value="yes"><label for="PR5-yes">Ja</label></div><div><input type="radio" name="PR5" id="PR5-partial" value="partial"><label for="PR5-partial">Teilweise</label></div><div><input type="radio" name="PR5" id="PR5-no" value="no"><label for="PR5-no">Nein</label></div><div><input type="radio" name="PR5" id="PR5-unknown" value="unknown"><label for="PR5-unknown">Weiß nicht</label></div></div></fieldset>
+    <fieldset id="q-PR6"><legend>13. Installieren die Betriebssysteme Sicherheitsupdates automatisch?</legend><div class="opts"><div><input type="radio" name="PR6" id="PR6-yes" value="yes"><label for="PR6-yes">Ja</label></div><div><input type="radio" name="PR6" id="PR6-partial" value="partial"><label for="PR6-partial">Teilweise</label></div><div><input type="radio" name="PR6" id="PR6-no" value="no"><label for="PR6-no">Nein</label></div><div><input type="radio" name="PR6" id="PR6-unknown" value="unknown"><label for="PR6-unknown">Weiß nicht</label></div></div></fieldset>
+    <fieldset id="q-PR7"><legend>14. Werden Programme (Browser, Office, PDF-Reader, Erweiterungen) innerhalb von 30 Tagen aktualisiert?</legend><div class="opts"><div><input type="radio" name="PR7" id="PR7-yes" value="yes"><label for="PR7-yes">Ja</label></div><div><input type="radio" name="PR7" id="PR7-partial" value="partial"><label for="PR7-partial">Teilweise</label></div><div><input type="radio" name="PR7" id="PR7-no" value="no"><label for="PR7-no">Nein</label></div><div><input type="radio" name="PR7" id="PR7-unknown" value="unknown"><label for="PR7-unknown">Weiß nicht</label></div></div></fieldset>
+    <fieldset id="q-PR8"><legend>15. Hat jeder Computer eine Bildschirmsperre und eine eingeschaltete Firewall?</legend><div class="opts"><div><input type="radio" name="PR8" id="PR8-yes" value="yes"><label for="PR8-yes">Ja</label></div><div><input type="radio" name="PR8" id="PR8-partial" value="partial"><label for="PR8-partial">Teilweise</label></div><div><input type="radio" name="PR8" id="PR8-no" value="no"><label for="PR8-no">Nein</label></div><div><input type="radio" name="PR8" id="PR8-unknown" value="unknown"><label for="PR8-unknown">Weiß nicht</label></div></div></fieldset>
+    <fieldset id="q-PR9"><legend>16. Sind die Festplatten der Laptops verschlüsselt (BitLocker / FileVault)?</legend><div class="opts"><div><input type="radio" name="PR9" id="PR9-yes" value="yes"><label for="PR9-yes">Ja</label></div><div><input type="radio" name="PR9" id="PR9-partial" value="partial"><label for="PR9-partial">Teilweise</label></div><div><input type="radio" name="PR9" id="PR9-no" value="no"><label for="PR9-no">Nein</label></div><div><input type="radio" name="PR9" id="PR9-unknown" value="unknown"><label for="PR9-unknown">Weiß nicht</label></div></div></fieldset>
+    <fieldset id="q-PR10"><legend>17. Läuft auf jedem Computer ein aktueller Virenschutz (z. B. Microsoft Defender)?</legend><div class="opts"><div><input type="radio" name="PR10" id="PR10-yes" value="yes"><label for="PR10-yes">Ja</label></div><div><input type="radio" name="PR10" id="PR10-partial" value="partial"><label for="PR10-partial">Teilweise</label></div><div><input type="radio" name="PR10" id="PR10-no" value="no"><label for="PR10-no">Nein</label></div><div><input type="radio" name="PR10" id="PR10-unknown" value="unknown"><label for="PR10-unknown">Weiß nicht</label></div></div></fieldset>
+    <fieldset id="q-PR11"><legend>18. Wurden die Standard-Passwörter von Router, WLAN, Druckern und Kameras geändert?</legend><div class="opts"><div><input type="radio" name="PR11" id="PR11-yes" value="yes"><label for="PR11-yes">Ja</label></div><div><input type="radio" name="PR11" id="PR11-partial" value="partial"><label for="PR11-partial">Teilweise</label></div><div><input type="radio" name="PR11" id="PR11-no" value="no"><label for="PR11-no">Nein</label></div><div><input type="radio" name="PR11" id="PR11-unknown" value="unknown"><label for="PR11-unknown">Weiß nicht</label></div></div></fieldset>
+    <fieldset id="q-PR12"><legend>19. Ist das Gäste-WLAN vom Firmennetz getrennt?</legend><div class="opts"><div><input type="radio" name="PR12" id="PR12-yes" value="yes"><label for="PR12-yes">Ja</label></div><div><input type="radio" name="PR12" id="PR12-partial" value="partial"><label for="PR12-partial">Teilweise</label></div><div><input type="radio" name="PR12" id="PR12-no" value="no"><label for="PR12-no">Nein</label></div><div><input type="radio" name="PR12" id="PR12-unknown" value="unknown"><label for="PR12-unknown">Weiß nicht</label></div></div></fieldset>
+    <fieldset id="q-PR13"><legend>20. Ist Ihre E-Mail gegen gefälschte Absender geschützt (SPF, DKIM und DMARC eingerichtet)?</legend><div class="opts"><div><input type="radio" name="PR13" id="PR13-yes" value="yes"><label for="PR13-yes">Ja</label></div><div><input type="radio" name="PR13" id="PR13-partial" value="partial"><label for="PR13-partial">Teilweise</label></div><div><input type="radio" name="PR13" id="PR13-no" value="no"><label for="PR13-no">Nein</label></div><div><input type="radio" name="PR13" id="PR13-unknown" value="unknown"><label for="PR13-unknown">Weiß nicht</label></div></div></fieldset>
+    <fieldset id="q-PR14"><legend>21. Blockieren Browser und E-Mail bekannte gefährliche Links und Anhänge (eingebauter Filter an)?</legend><div class="opts"><div><input type="radio" name="PR14" id="PR14-yes" value="yes"><label for="PR14-yes">Ja</label></div><div><input type="radio" name="PR14" id="PR14-partial" value="partial"><label for="PR14-partial">Teilweise</label></div><div><input type="radio" name="PR14" id="PR14-no" value="no"><label for="PR14-no">Nein</label></div><div><input type="radio" name="PR14" id="PR14-unknown" value="unknown"><label for="PR14-unknown">Weiß nicht</label></div></div></fieldset>
+    <fieldset id="q-PR15"><legend>22. Haben Mitarbeiter nur Zugriff auf die gemeinsamen Ordner, die sie brauchen?</legend><div class="opts"><div><input type="radio" name="PR15" id="PR15-yes" value="yes"><label for="PR15-yes">Ja</label></div><div><input type="radio" name="PR15" id="PR15-partial" value="partial"><label for="PR15-partial">Teilweise</label></div><div><input type="radio" name="PR15" id="PR15-no" value="no"><label for="PR15-no">Nein</label></div><div><input type="radio" name="PR15" id="PR15-unknown" value="unknown"><label for="PR15-unknown">Weiß nicht</label></div></div></fieldset>
+    <h2>Erkennen</h2>
+    <fieldset id="q-DE1"><legend>23. Werden Anmelde- und Sicherheitsprotokolle aufbewahrt (z. B. Audit-Log in Microsoft 365 / Google an)?</legend><div class="opts"><div><input type="radio" name="DE1" id="DE1-yes" value="yes"><label for="DE1-yes">Ja</label></div><div><input type="radio" name="DE1" id="DE1-partial" value="partial"><label for="DE1-partial">Teilweise</label></div><div><input type="radio" name="DE1" id="DE1-no" value="no"><label for="DE1-no">Nein</label></div><div><input type="radio" name="DE1" id="DE1-unknown" value="unknown"><label for="DE1-unknown">Weiß nicht</label></div></div></fieldset>
+    <fieldset id="q-DE2"><legend>24. Sieht sich jemand mindestens wöchentlich die Sicherheitswarnungen an (Anmelde- und Virenwarnungen)?</legend><div class="opts"><div><input type="radio" name="DE2" id="DE2-yes" value="yes"><label for="DE2-yes">Ja</label></div><div><input type="radio" name="DE2" id="DE2-partial" value="partial"><label for="DE2-partial">Teilweise</label></div><div><input type="radio" name="DE2" id="DE2-no" value="no"><label for="DE2-no">Nein</label></div><div><input type="radio" name="DE2" id="DE2-unknown" value="unknown"><label for="DE2-unknown">Weiß nicht</label></div></div></fieldset>
+    <h2>Reagieren</h2>
+    <fieldset id="q-RS1"><legend>25. Weiß jeder, wen er anruft, wenn etwas nach einem Hackerangriff aussieht?</legend><div class="opts"><div><input type="radio" name="RS1" id="RS1-yes" value="yes"><label for="RS1-yes">Ja</label></div><div><input type="radio" name="RS1" id="RS1-partial" value="partial"><label for="RS1-partial">Teilweise</label></div><div><input type="radio" name="RS1" id="RS1-no" value="no"><label for="RS1-no">Nein</label></div><div><input type="radio" name="RS1" id="RS1-unknown" value="unknown"><label for="RS1-unknown">Weiß nicht</label></div></div></fieldset>
+    <fieldset id="q-RS2"><legend>26. Gibt es einen kurzen schriftlichen Plan für die erste Stunde eines Vorfalls?</legend><div class="opts"><div><input type="radio" name="RS2" id="RS2-yes" value="yes"><label for="RS2-yes">Ja</label></div><div><input type="radio" name="RS2" id="RS2-partial" value="partial"><label for="RS2-partial">Teilweise</label></div><div><input type="radio" name="RS2" id="RS2-no" value="no"><label for="RS2-no">Nein</label></div><div><input type="radio" name="RS2" id="RS2-unknown" value="unknown"><label for="RS2-unknown">Weiß nicht</label></div></div></fieldset>
+    <fieldset id="q-RS3"><legend>27. Wissen Sie, ob Sie Vorfälle an Behörden melden müssen (NIS2 / DSGVO 72-Stunden-Regel)?</legend><div class="opts"><div><input type="radio" name="RS3" id="RS3-yes" value="yes"><label for="RS3-yes">Ja</label></div><div><input type="radio" name="RS3" id="RS3-partial" value="partial"><label for="RS3-partial">Teilweise</label></div><div><input type="radio" name="RS3" id="RS3-no" value="no"><label for="RS3-no">Nein</label></div><div><input type="radio" name="RS3" id="RS3-unknown" value="unknown"><label for="RS3-unknown">Weiß nicht</label></div></div></fieldset>
+    <h2>Wiederherstellen</h2>
+    <fieldset id="q-RC1"><legend>28. Werden wichtige Daten automatisch gesichert, mindestens wöchentlich?</legend><div class="opts"><div><input type="radio" name="RC1" id="RC1-yes" value="yes"><label for="RC1-yes">Ja</label></div><div><input type="radio" name="RC1" id="RC1-partial" value="partial"><label for="RC1-partial">Teilweise</label></div><div><input type="radio" name="RC1" id="RC1-no" value="no"><label for="RC1-no">Nein</label></div><div><input type="radio" name="RC1" id="RC1-unknown" value="unknown"><label for="RC1-unknown">Weiß nicht</label></div></div></fieldset>
+    <fieldset id="q-RC2"><legend>29. Wird eine Sicherungskopie offline oder getrennt aufbewahrt, sodass Erpressungs-Software sie nicht erreicht?</legend><div class="opts"><div><input type="radio" name="RC2" id="RC2-yes" value="yes"><label for="RC2-yes">Ja</label></div><div><input type="radio" name="RC2" id="RC2-partial" value="partial"><label for="RC2-partial">Teilweise</label></div><div><input type="radio" name="RC2" id="RC2-no" value="no"><label for="RC2-no">Nein</label></div><div><input type="radio" name="RC2" id="RC2-unknown" value="unknown"><label for="RC2-unknown">Weiß nicht</label></div></div></fieldset>
+    <fieldset id="q-RC3"><legend>30. Wurde in den letzten 6 Monaten getestet, ob sich Daten aus der Sicherung wiederherstellen lassen?</legend><div class="opts"><div><input type="radio" name="RC3" id="RC3-yes" value="yes"><label for="RC3-yes">Ja</label></div><div><input type="radio" name="RC3" id="RC3-partial" value="partial"><label for="RC3-partial">Teilweise</label></div><div><input type="radio" name="RC3" id="RC3-no" value="no"><label for="RC3-no">Nein</label></div><div><input type="radio" name="RC3" id="RC3-unknown" value="unknown"><label for="RC3-unknown">Weiß nicht</label></div></div></fieldset>
+  </form>
+  <section class="done" id="done" hidden tabindex="-1" aria-labelledby="done-h">
+    <h2 id="done-h">Fertig. Jetzt nur noch abschicken.</h2>
+    <p>Der Knopf öffnet Ihr E-Mail-Programm mit einer fertigen Nachricht. Ihre Antworten stehen darin als Code. Er ist nicht verschlüsselt, sondern nur kurz geschrieben.</p>
+    <div class="row"><a class="btn" id="mail" href="mailto:okan@axiomstudios.at">E-Mail öffnen</a><button type="button" class="btn line" id="copy">Code kopieren</button></div>
+    <p class="code" id="code"></p>
+    <p style="margin-top:16px">Öffnet sich nichts? Kopieren Sie den Code und schicken Sie ihn an okan@axiomstudios.at.</p>
+  </section>
+</main>
+<div class="qbar"><i id="prog" aria-hidden="true"></i><div class="wrap"><span id="msg" role="status">0 von 30 beantwortet</span><button type="button" class="btn" id="next">Weiter</button></div></div>
+<footer>
+  <div class="wrap">
+    <div>
+      <p class="mark" style="margin:0;color:var(--text)">AXIOM<span>.studios</span></p>
+      <p>Ein Studio von AXIOM.industries.<br>© 2026 Okan Urhan. VEYRMOOR ist eine eigene Marke von AXIOM.studios.</p>
+    </div>
+    <div>
+      <h4>Impressum</h4>
+      <p>Okan Urhan, AXIOM.industries (Einzelunternehmen)<br>
+      Salzburger Straße 22/8, 5201 Brunn (Seekirchen am Wallersee), Österreich<br>
+      E-Mail: <a href="mailto:okan@axiomstudios.at">okan@axiomstudios.at</a> · Tel.: <a href="tel:+4369010702616">+43 690 10702616</a><br>
+      UID: ATU83848801<br>
+      Gewerbe: Filmproduktion; Dienstleistungen in der automatischen Datenverarbeitung und Informationstechnik. Mitglied der WKO Salzburg.<br>
+      Gewerbebehörde: Bezirkshauptmannschaft Salzburg-Umgebung<br>
+      Umsatzsteuerbefreit als Kleinunternehmer gemäß § 6 Abs. 1 Z 27 UStG.<br>
+      <a href="datenschutz.html">Datenschutzerklärung</a></p>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var IDS=["GV1", "GV2", "GV3", "GV4", "ID1", "ID2", "ID3", "PR1", "PR2", "PR3", "PR4", "PR5", "PR6", "PR7", "PR8", "PR9", "PR10", "PR11", "PR12", "PR13", "PR14", "PR15", "DE1", "DE2", "RS1", "RS2", "RS3", "RC1", "RC2", "RC3"],LET={yes:'y',partial:'p',no:'n',unknown:'u'},KEY='axiom-check-v1';
+  var FIELDS=['client_name','sector','employees','turnover','balance','domain'],$=function(i){return document.getElementById(i)};
+  var picked=function(id){var e=document.querySelector('input[name="'+id+'"]:checked');return e?e.value:''};
+  var num=function(id){var v=parseFloat($(id).value.replace(/\s/g,'').replace(',','.'));return isFinite(v)&&v>0?v:0};
+  var domain=function(){
+    var v=$('domain').value.trim().toLowerCase().replace(/^[a-z]+:\/\//,'').replace(/^.*@/,'').split(/[\/?#:\s]/)[0].replace(/^www\./,'').replace(/\.$/,'');
+    return /^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(v)?v:'';
+  };
+  var fnv=function(s){var h=0x811c9dc5;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return('0000000'+h.toString(16)).slice(-8)};
+  /* code = AX1.<base64url of JSON>.<checksum>; read_code.py turns it back into antworten.json */
+  var encode=function(){
+    var d=[$('client_name').value.trim()||'Kunde',$('sector').value,Math.round(num('employees')),num('turnover'),num('balance'),domain(),IDS.map(function(i){return LET[picked(i)]}).join('')];
+    var b=btoa(String.fromCharCode.apply(null,new TextEncoder().encode(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    return'AX1.'+b+'.'+fnv(b);
+  };
+  var keep=function(){var o={};FIELDS.forEach(function(f){o[f]=$(f).value});IDS.forEach(function(i){o[i]=picked(i)});try{sessionStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+  var refresh=function(){
+    var n=IDS.filter(picked).length,all=n===IDS.length;
+    $('msg').textContent=n+' von '+IDS.length+' beantwortet';$('prog').style.setProperty('--p',100*n/IDS.length+'%');
+    $('next').textContent=all?'Abschicken':'Weiter';$('done').hidden=!all;
+    if(all){var c=encode();$('code').textContent=c;
+      $('mail').href='mailto:okan@axiomstudios.at?subject='+encodeURIComponent('Antworten IT-Sicherheits-Check')+'&body='+encodeURIComponent('Hallo Okan,\r\n\r\nhier sind unsere Antworten zum IT-Sicherheits-Check. Bitte den Code nicht ändern:\r\n\r\n'+c+'\r\n\r\nBetrieb: '+($('client_name').value.trim()||'')+'\r\n')}
+  };
+  try{var o=JSON.parse(sessionStorage.getItem(KEY)||'{}');FIELDS.forEach(function(f){if(o[f])$(f).value=o[f]});IDS.forEach(function(i){var e=o[i]&&document.querySelector('input[name="'+i+'"][value="'+o[i]+'"]');if(e)e.checked=true})}catch(e){}
+  $('qf').addEventListener('input',function(e){if(e.target.type==='radio')$('q-'+e.target.name).classList.remove('todo');keep();refresh()});
+  $('qf').addEventListener('submit',function(e){e.preventDefault()});
+  $('next').addEventListener('click',function(){
+    var open=IDS.filter(function(i){return!picked(i)});
+    if(!open.length){$('done').scrollIntoView();$('done').focus({preventScroll:true});return}
+    var q=$('q-'+open[0]),r=q.getBoundingClientRect(),on=r.top>=0&&r.bottom<=innerHeight-72;
+    if(on)q.classList.add('todo');q.scrollIntoView({block:'center'});q.querySelector('input').focus({preventScroll:true});
+  });
+  $('copy').addEventListener('click',function(){
+    var b=this,ok=function(t){b.textContent=t;setTimeout(function(){b.textContent='Code kopieren'},2500)};
+    var sel=function(){var r=document.createRange();r.selectNodeContents($('code'));var s=getSelection();s.removeAllRanges();s.addRange(r);ok('Markiert, jetzt kopieren')};
+    if(navigator.clipboard)navigator.clipboard.writeText($('code').textContent).then(function(){ok('Kopiert')},sel);else sel();
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
