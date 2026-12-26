@@ -19,6 +19,7 @@
   var s=null;try{s=localStorage.getItem(KEY)}catch(e){}
   s=(location.search.match(/[?&]lang=(de|en)\b/)||[])[1]||s;
   if(s!=='de'&&s!=='en')s=/^de/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'en')?'de':'en';
+  if(root.dataset.only)s=root.dataset.only;
   setLang(s,false);
   document.querySelectorAll('[data-set-lang]').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.setLang,true)})});
   if($('demostart'))$('demostart').addEventListener('click',function(){
@@ -60,10 +61,10 @@
   if(wall)wall.addEventListener('pointerleave',function(){held=false;arm()});
   if(wall)wall.addEventListener('focusout',function(){held=false;arm()});
   if(wall&&'IntersectionObserver' in window){
-    new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;open(at)},{threshold:.15}).observe(wall);
+    new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;if(document.readyState==='complete')open(at)},{threshold:.15}).observe(wall);
     var near=new IntersectionObserver(function(es){
       if(!narrow.matches)return;
-      es.forEach(function(e){if(e.isIntersecting)open(films.indexOf(e.target))});
+      es.forEach(function(e){if(e.isIntersecting&&document.readyState==='complete')open(films.indexOf(e.target))});
     },{root:wall,threshold:.75});
     films.forEach(function(f){near.observe(f)});
   }
@@ -91,7 +92,7 @@
   $('scr-c').addEventListener('click',function(){dlg.close()});
   dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
   dlg.addEventListener('close',function(){if(dlg.open)return;vid.pause();vid.removeAttribute('src');vid.replaceChildren();vid.load();open(at)});
-  open(0);
+  if(document.readyState==='complete')open(0);else addEventListener('load',function(){open(0)});
 
   /* 3D preview against finished film */
   if($('cut'))$('cut').addEventListener('input',function(){$('compare').style.setProperty('--cut',this.value+'%')});
@@ -99,16 +100,17 @@
   /* the message writes itself; nothing is stored or sent from here */
   var form=$('brief');
   if(form){
-    var need=(location.search.match(/[?&]need=(spots|product|social|auto)\b/)||[])[1];
+    var need=(location.search.match(/[?&]need=(spots|product|social|auto|security)\b/)||[])[1];
     write=function(){
       var l=cur(),de=l==='de',v=function(n){var c=form.querySelector('[name='+n+']:checked');return c?c.dataset[l]:''};
       var t=(de?'Hallo Okan, ich interessiere mich für ':'Hello Okan, I am interested in ')+(v('need')||(de?'einen Film':'a film'))+'.';
-      if(v('where'))t+=(de?' Einsatz: ':' Use: ')+v('where')+'.';
+      if(/[?&]von=anzeige\b/.test(location.search))t+=de?' Ich habe Ihre Anzeige gesehen.':' I saw your ad.';
+      if(v('where'))t+=' '+(form.getAttribute('data-where-'+l)||(de?'Einsatz':'Use'))+': '+v('where')+'.';
       if(v('when'))t+=(de?' Zeitplan: ':' Timing: ')+v('when')+'.';
       var free=$('b-free').value.trim();if(free)t+=(de?' Es geht um: ':' It is about: ')+free;
       $('b-msg').textContent=t;
       $('b-wa').href='https://wa.me/4369010702616?text='+encodeURIComponent(t);
-      $('b-mail').href='mailto:okan@axiomstudios.at?subject='+encodeURIComponent(de?'Meine Filmidee':'My film idea')+'&body='+encodeURIComponent(t);
+      $('b-mail').href='mailto:okan@axiomstudios.at?subject='+encodeURIComponent(form.getAttribute('data-subject-'+l)||(de?'Meine Filmidee':'My film idea'))+'&body='+encodeURIComponent(t);
     };
     var pick=function(n){var r=$('b-need-'+n);if(r){r.checked=true;write()}};
     form.addEventListener('input',write);
