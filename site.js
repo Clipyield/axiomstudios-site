@@ -120,7 +120,8 @@
   /* the visitor's name above the door: typing it wakes the little town up. Drawn on this device, nothing is sent */
   var cv=$('shopsign'),inp=$('shopname');
   if(cv&&cv.getContext){
-    var W=960,H=1208,g=cv.getContext('2d'),CX=441,CY=573,TILT=-.106,WIDE=338,BOX=[216,624];
+    var W=960,H=1208,art=document.createElement('canvas');art.width=W;art.height=H;
+    var out=cv.getContext('2d'),g=art.getContext('2d'),near=0,typing=false,CX=441,CY=573,TILT=-.106,WIDE=338,BOX=[216,624];
     var KINDS=['blumen','cafe','friseur','werkstatt'],pics={},base=new Image(),ready=false;
     var born=[],last='',raf=0,seenShop=false,kind='',prev='',swapAt=-1e9,chosen=false,woke=false,idle=0,t0=0;
     /* x, y, radius; the letters light them one after the other */
@@ -161,13 +162,19 @@
       g.setTransform(1,0,0,1,0,0);
       if(!done&&day<.995){ /* night over the town, with holes where a light is on */
         k.setTransform(1,0,0,1,0,0);k.globalCompositeOperation='source-over';k.clearRect(0,0,W/2,H/2);
-        k.globalAlpha=1-day;k.fillStyle='rgba(6,12,30,.7)';k.fillRect(0,0,W/2,H/2);k.globalAlpha=1;
+        k.globalAlpha=1-day;k.fillStyle='rgba(6,12,30,.52)';k.fillRect(0,0,W/2,H/2);k.globalAlpha=1;
         k.globalCompositeOperation='destination-out';k.setTransform(.5,0,0,.5,0,0);
         var hole=function(l,v){if(v<=0)return;var r=k.createRadialGradient(l[0],l[1],l[2]*.12,l[0],l[1],l[2]);r.addColorStop(0,'rgba(0,0,0,'+v+')');r.addColorStop(.45,'rgba(0,0,0,'+v*.72+')');r.addColorStop(1,'rgba(0,0,0,0)');k.fillStyle=r;k.fillRect(l[0]-l[2],l[1]-l[2],l[2]*2,l[2]*2)};
         lamps.forEach(function(l,i){hole(l,.82+.06*Math.sin(now/310+i*2)*Math.sin(now/97+i))});
-        hole(LIGHTS[0],.5);LIGHTS.forEach(function(l,i){hole(l,level[i])});
+        hole(LIGHTS[0],.85);LIGHTS.forEach(function(l,i){hole(l,level[i])});
         g.drawImage(dark,0,0,W,H);
       }
+    };
+    var caret=function(){ /* a gold cursor on the sign itself */
+      var L=split(shown()),px=L.length>1?37:64,t=L[L.length-1];if(!clean(inp.value))return;
+      font(100);L.forEach(function(s){px=Math.min(px,WIDE*100/g.measureText(s).width)});font(px);
+      var x=Math.min(178,g.measureText(t).width/2+5),y=L.length>1?px*.86:px*.35;
+      g.setTransform(1,TILT,-.01,1,CX,CY);g.fillStyle='#f6c680';g.fillRect(x,y-px*.76,3,px*.8);g.setTransform(1,0,0,1,0,0);
     };
     var snow=function(now,dt){
       g.fillStyle='#fff';
@@ -176,13 +183,20 @@
         g.globalAlpha=f[2]>3.4?.28:.62;g.beginPath();g.arc(f[0],f[1],f[2],0,6.3);g.fill();
       });g.globalAlpha=1;
     };
+    /* the camera: close to the sign while the name is typed, back out when the town wakes up */
+    var show=function(dt){
+      var to=typing&&!woke&&!still?1:0;near+=(to-near)*Math.min(1,dt*(to?3.2:2.2));if(Math.abs(to-near)<.002)near=to;
+      var e=near*near*(3-2*near),w=900-290*e,h=w*cv.height/cv.width,cx=450-9*e,cy=637-42*e;
+      out.drawImage(art,cx-w/2,cy-h/2,w,h,0,0,cv.width,cv.height);
+    };
+    var fit=function(){var h=Math.round(960*cv.clientHeight/cv.clientWidth)||900;if(h!==cv.height){cv.height=h;go()}};
     var frame=function(now){
       raf=0;if(!ready)return;
       var dt=Math.min(.05,(now-t0)/1000||0);t0=now;
-      var typed=clean(inp.value).length,want=woke?LIGHTS.length:Math.min(LIGHTS.length,Math.ceil(typed*1.7));
+      var typed=clean(inp.value).length,want=woke?LIGHTS.length:Math.min(LIGHTS.length,2+Math.ceil(typed*1.5));
       level.forEach(function(v,i){level[i]=still?(i<want?1:0):Math.max(0,Math.min(1,v+(i<want?3.4:-2.4)*dt*(woke?Math.max(.35,1-i*.05):1)))});
       day=still?(woke?1:0):Math.max(0,Math.min(1,day+(woke?.9:-1.6)*dt));
-      paint(now);if(!still){snow(now,dt);if(seenShop&&!document.hidden)raf=requestAnimationFrame(frame)}
+      paint(now);if(typing&&!woke&&!still&&now%1060<560)caret();if(!still)snow(now,dt);show(dt);if(!still){if(seenShop&&!document.hidden)raf=requestAnimationFrame(frame)}
     };
     var go=function(){if(!raf)raf=requestAnimationFrame(frame)};
     var setKind=function(id){
@@ -200,6 +214,7 @@
       return /b(ä|ae)ck|brot|baker/.test(t)?'baeckerei':/blum|flor|flower|g(ä|ae)rtn|garten/.test(t)?'blumen':/caf|kaffe|coffee|kondit|gasth|wirt|restaurant|hotel|pizz/.test(t)?'cafe':/fris|haar|hair|salon|barber|beauty|kosmetik/.test(t)?'friseur':/tischl|schrein|schloss|werk|install|elektr|metall|holz|kfz|auto|technik|maler|dach|bau(?!er)/.test(t)?'werkstatt':'';
     };
     sign=function(){
+      inp.placeholder=cur()==='de'?'Hier eintippen':'Type it here';
       var t=shown(),now=performance.now(),i=0;
       while(i<t.length&&t[i]===last[i])i++;
       for(var j=i;j<t.length;j++)born[j]=now+(j-i)*45;
@@ -207,11 +222,15 @@
     };
     var typedNow=function(){
       var t=clean(inp.value),q=guess(t);if(!chosen&&q)setKind(q);
-      clearTimeout(idle);if(t)idle=setTimeout(function(){woke=true;go()},650);else woke=false;
+      clearTimeout(idle);if(t)idle=setTimeout(function(){woke=true;go()},1100);woke=false;
       sign();
     };
     inp.addEventListener('input',typedNow);
     inp.addEventListener('keydown',function(e){if(e.key==='Enter')inp.blur()});
+    inp.addEventListener('focus',function(){typing=true;go()});
+    inp.addEventListener('blur',function(){typing=false;if(clean(inp.value))woke=true;go()});
+    cv.addEventListener('click',function(){inp.focus({preventScroll:true})});
+    fit();addEventListener('resize',fit);
     document.querySelectorAll('[name=shopkind]').forEach(function(r){r.addEventListener('change',function(){chosen=true;setKind(r.value);woke=true;go()})});
     var ask=new URLSearchParams(location.search),asked=ask.get('name'),trade=ask.get('shop');
     if(asked)inp.value=clean(asked).slice(0,40);
@@ -235,7 +254,7 @@
     $('shopsave').addEventListener('click',function(){
       if(!ready)return;
       var c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d'),now=performance.now();
-      paint(1e15,true);if(!still)snow(now,0);x.drawImage(cv,0,0);go();
+      paint(1e15,true);if(!still)snow(now,0);x.drawImage(art,0,0);go();
       var s=x.createLinearGradient(0,1080,0,H);s.addColorStop(0,'rgba(8,13,21,0)');s.addColorStop(1,'rgba(8,13,21,.85)');x.fillStyle=s;x.fillRect(0,1080,W,128);
       x.fillStyle='#fff';x.font='600 30px Archivo, sans-serif';x.fillText('axiomstudios.at',32,1176);
       c.toBlob(function(b){
