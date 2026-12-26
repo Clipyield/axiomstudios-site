@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="de" data-lang="de" data-only="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Musterbericht IT-Sicherheits-Check · AXIOM.studios</title>
+<meta name="description" content="So sieht der Bericht zum IT-Sicherheits-Check aus: ein vollständiges Beispiel mit erfundenen Daten, mit Punkten, Maßnahmen und nächsten Schritten.">
+<script>if(location.protocol==='http:'&&/(^|\.)axiomstudios\.at$/.test(location.hostname))location.replace('https:'+location.href.slice(5))</script>
+<link rel="stylesheet" href="fonts-v2.css?v=1226">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/touch-icon.png">
+<link rel="canonical" href="https://axiomstudios.at/musterbericht.html">
+<meta name="theme-color" content="#0b121c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AXIOM.studios">
+<meta property="og:title" content="Musterbericht IT-Sicherheits-Check · AXIOM.studios">
+<meta property="og:description" content="So sieht der Bericht zum IT-Sicherheits-Check aus: ein vollständiges Beispiel mit erfundenen Daten, mit Punkten, Maßnahmen und nächsten Schritten.">
+<meta property="og:url" content="https://axiomstudios.at/musterbericht.html">
+<meta property="og:image" content="https://axiomstudios.at/img/og-2.jpg">
+<meta property="og:locale" content="de_AT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="site.css?v=1234">
+</head>
+<body>
+<nav class="top" id="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="./">AXIOM<span>.studios</span></a>
+    <ul id="menu">
+      <li><a href="./#work">Filme</a></li>
+      <li><a href="./#services">Leistungen</a></li>
+      <li><a href="./#demo">3D-Demo</a></li>
+      <li><a href="it-sicherheit.html">IT-Sicherheit</a></li>
+      <li><a href="core.html">AXIOM.core</a></li>
+      <li class="keep"><a class="btn" href="it-sicherheit.html#contact">Kontakt</a></li>
+    </ul>
+    <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menü / Menu"><i aria-hidden="true"></i></button>
+  </div>
+</nav>
+
+<main id="top">
+<section class="sec snow"><div class="wrap"><article class="paper">
+<h1>Musterbericht: IT-Sicherheits-Check einer erfundenen Bäckerei</h1>
+<blockquote><p><strong>MUSTERBERICHT mit erfundenen Daten.</strong> Diese Bäckerei gibt es nicht; die Domain beispiel-baeckerei.example kann keine echte Website sein. So sieht Ihr Bericht aus.</p></blockquote>
+<p class="meta">Datum: 2026-12-22  ·  Erstellt von: Guardian (AXIOM) für Okan  ·  Grundlage: CIS Controls v8.1 IG1, NIST CSF 2.0</p>
+<p>Diese Einschätzung beruht auf den Antworten des Kunden. Sie ist kein Penetrationstest, kein Audit und keine Zertifizierung. Es wurde kein System des Kunden gescannt oder betreten. Die einzigen Prüfungen von außen waren öffentliche DNS-Abfragen und ein normaler Besuch der öffentlichen Startseite, wie im Auftrag erlaubt.</p>
+<h2>Zusammenfassung</h2>
+<ul><li>Gesamtpunktzahl: <strong>39/100</strong></li><li>Risikostufe: <strong>Kritisch</strong></li><li>Offene kritische Lücken: Zwei-Schritt-Anmeldung (MFA) für Admin-Konten, Sicherungskopie offline (diese zuerst schließen)</li></ul>
+<h2>Punkte nach Bereich</h2>
+<div class="tw"><table><thead><tr><th>Bereich</th><th>Punkte</th></tr></thead><tbody><tr><td>Organisation</td><td class="num">14</td></tr><tr><td>Überblick</td><td class="num">64</td></tr><tr><td>Schutz</td><td class="num">47</td></tr><tr><td>Erkennen</td><td class="num">0</td></tr><tr><td>Reagieren</td><td class="num">20</td></tr><tr><td>Wiederherstellen</td><td class="num">38</td></tr></tbody></table></div>
+<h2>Die wichtigsten Maßnahmen (größtes Risiko zuerst, günstigste zuerst)</h2>
+<ol><li><strong>MFA noch heute für jedes Admin-Konto verpflichtend machen; das ist der größte einzelne Gewinn.</strong><span class="why">Warum: "Ist MFA für jedes Administrator-Konto eingeschaltet?" wurde mit <em>Nein</em> beantwortet. Aufwand: gering. Referenz: CIS 6.5.</span></li><li><strong>Eine Sicherungskopie offline oder unveränderbar aufbewahren (3-2-1-Regel).</strong><span class="why">Warum: "Wird eine Sicherungskopie offline oder getrennt aufbewahrt, sodass Erpressungs-Software sie nicht erreicht?" wurde mit <em>Nein</em> beantwortet. Aufwand: mittel. Referenz: CIS 11.4.</span></li><li><strong>Einmal im Jahr und bei jedem neuen Mitarbeiter 30 Minuten Schulung zu Phishing und Passwörtern machen.</strong><span class="why">Warum: "Bekommen die Mitarbeiter mindestens einmal im Jahr eine kurze Sicherheitsschulung (Phishing, Passwörter)?" wurde mit <em>Nein</em> beantwortet. Aufwand: gering. Referenz: CIS 14.1.</span></li><li><strong>Alle Anbieter auflisten, die Ihre Daten speichern, mit Ansprechperson.</strong><span class="why">Warum: "Gibt es eine Liste der IT- und Cloud-Anbieter, bei denen Firmen- oder Kundendaten liegen?" wurde mit <em>Nein</em> beantwortet. Aufwand: gering. Referenz: CIS 15.1.</span></li><li><strong>Mitarbeitern normale Konten geben und getrennte Admin-Konten nur für Admin-Aufgaben nutzen.</strong><span class="why">Warum: "Arbeiten die Mitarbeiter im Alltag mit normalen Konten (ohne Admin-Rechte)?" wurde mit <em>Nein</em> beantwortet. Aufwand: gering. Referenz: CIS 5.4.</span></li><li><strong>BitLocker oder FileVault auf allen Laptops einschalten und die Wiederherstellungsschlüssel sicher aufbewahren.</strong><span class="why">Warum: "Sind die Festplatten der Laptops verschlüsselt (BitLocker / FileVault)?" wurde mit <em>Nein</em> beantwortet. Aufwand: gering. Referenz: CIS 3.6.</span></li><li><strong>Alle 6 Monate einen wichtigen Ordner testweise wiederherstellen und notieren, wie lange es gedauert hat.</strong><span class="why">Warum: "Wurde in den letzten 6 Monaten getestet, ob sich Daten aus der Sicherung wiederherstellen lassen?" wurde mit <em>Nein</em> beantwortet. Aufwand: gering. Referenz: CIS 11.5.</span></li><li><strong>Audit-Protokoll in der E-Mail-/Cloud-Lösung einschalten und mindestens 90 Tage aufbewahren.</strong><span class="why">Warum: "Werden Anmelde- und Sicherheitsprotokolle aufbewahrt (z. B. Audit-Log in Microsoft 365 / Google an)?" wurde mit <em>Weiß nicht</em> beantwortet. Aufwand: mittel. Referenz: CIS 8.2.</span></li><li><strong>Standard-Passwörter auf allen Netzwerkgeräten ändern und notieren, wer sie kennt.</strong><span class="why">Warum: "Wurden die Standard-Passwörter von Router, WLAN, Druckern und Kameras geändert?" wurde mit <em>Weiß nicht</em> beantwortet. Aufwand: mittel. Referenz: CIS 4.7.</span></li><li><strong>SPF, DKIM und eine DMARC-Regel für Ihre Domain gemeinsam mit dem E-Mail-Anbieter einrichten.</strong><span class="why">Warum: "Ist Ihre E-Mail gegen gefälschte Absender geschützt (SPF, DKIM und DMARC eingerichtet)?" wurde mit <em>Weiß nicht</em> beantwortet. Aufwand: mittel. Referenz: CIS 9.2.</span></li></ol>
+<h2>NIS2-Einschätzung (Österreich / EU)</h2>
+<ul><li>Die Branche steht in NIS2 Anhang II, aber das Unternehmen ist klein: meist nicht betroffen, außer es wird von der Behörde benannt oder ist einziger Anbieter eines kritischen Dienstes.</li><li>Angegebene Branche: Lebensmittel; Größenklasse: klein.</li><li>Nur eine erste Einschätzung, keine Rechtsberatung. Bitte mit der Behörde oder der WKO abklären.</li></ul>
+<h2>E-Mail-Sicherheit (öffentliche DNS-Prüfung)</h2>
+<p>Geprüft wurden nur öffentliche DNS-Einträge von beispiel-baeckerei.example, dieselben, die jeder empfangende Mailserver liest. Es wurde kein Server des Kunden kontaktiert.</p>
+<div class="tw"><table><thead><tr><th>Prüfung</th><th>Ergebnis</th><th>Details</th></tr></thead><tbody><tr><td>MX</td><td>OK</td><td>E-Mails werden verarbeitet von: mx01.webhoster-beispiel.example.</td></tr><tr><td>SPF</td><td>Fehlt / schwach</td><td>SPF endet mit "?all": Das hält gefälschte E-Mails nicht auf. Auf "~all" oder "-all" ändern.</td></tr><tr><td>DMARC</td><td>Fehlt / schwach</td><td>Kein DMARC-Eintrag: Empfänger haben keine Regel für gefälschte E-Mails, und Sie bekommen keine Berichte.</td></tr><tr><td>DKIM</td><td>Verbessern</td><td>Unter den üblichen Namen wurde kein DKIM-Schlüssel gefunden. Das beweist nicht, dass DKIM aus ist: Bitte beim E-Mail-Anbieter nachfragen, welchen Selector er verwendet.</td></tr></tbody></table></div>
+<p><strong>Was zu tun ist:</strong></p>
+<ul><li>Den richtigen SPF-Eintrag beim E-Mail-Anbieter erfragen und genau einen veröffentlichen.</li><li>Einen DMARC-Eintrag veröffentlichen, mit p=none und Berichtsadresse beginnen, nach 4 Wochen auf quarantine/reject stellen.</li><li>DKIM-Signatur im E-Mail-Dienst einschalten (Microsoft 365 / Google: ein Schalter in der Admin-Seite).</li></ul>
+<h2>Website-Sicherheit (ein normaler Besuch)</h2>
+<p>Es wurde nur die Startseite von beispiel-baeckerei.example einmal aufgerufen, wie es jeder Browser tut. Kein Scan, kein Anmeldeversuch.</p>
+<div class="tw"><table><thead><tr><th>Prüfung</th><th>Ergebnis</th><th>Details</th></tr></thead><tbody><tr><td>Website</td><td>OK</td><td>Geprüfte Website: beispiel-baeckerei.example.</td></tr><tr><td>Zertifikat</td><td>Fehlt / schwach</td><td>Zertifikat läuft in 18 Tagen ab: jetzt erneuern, sonst zeigt die Seite eine Warnung.</td></tr><tr><td>TLS</td><td>OK</td><td>Verschlüsselung: TLSv1.2.</td></tr><tr><td>http -&gt; https</td><td>Fehlt / schwach</td><td>http:// wird nicht auf https:// weitergeleitet: Manche Besucher nutzen die Seite unverschlüsselt.</td></tr><tr><td>HSTS</td><td>Verbessern</td><td>HSTS fehlt: Browser versuchen eventuell zuerst unverschlüsseltes http.</td></tr><tr><td>Sicherheits-Header</td><td>Verbessern</td><td>X-Content-Type-Options: nosniff fehlt (kleine, einfache Einstellung).</td></tr><tr><td>Sicherheits-Header</td><td>Verbessern</td><td>Kein Clickjacking-Schutz (X-Frame-Options oder CSP frame-ancestors fehlt).</td></tr><tr><td>Sicherheits-Header</td><td>Verbessern</td><td>Keine Content-Security-Policy (fortgeschritten; beim nächsten Website-Update mit dem Webdesigner klären).</td></tr><tr><td>Sicherheits-Header</td><td>Verbessern</td><td>Der Server verrät allen seine Software-Version (Apache/2.4.41 (Ubuntu); PHP/7.4.3); verbergen, damit Angreifer weniger erfahren.</td></tr></tbody></table></div>
+<p><strong>Was zu tun ist:</strong></p>
+<ul><li>Den Webhoster bitten, das Zertifikat zu erneuern und die automatische Erneuerung einzuschalten (Let's Encrypt ist gratis).</li><li>Den Webhoster bitten, alle http://-Aufrufe auf https:// weiterzuleiten und HSTS einzuschalten.</li><li>Den Webdesigner/Webhoster bitten, die fehlenden Sicherheits-Header zu setzen (bei den meisten Hostern 10 Minuten).</li></ul>
+<h2>Nächste Schritte</h2>
+<ol><li>Die ersten 3 Maßnahmen oben innerhalb von 30 Tagen umsetzen.</li><li>Den Check in 90 Tagen wiederholen, um den Fortschritt zu messen.</li><li>Im Ernstfall: Gerät vom Netz trennen, nicht zahlen, IT-Betreuer anrufen, Beweise sichern.</li></ol>
+</article></div></section>
+<section class="sec snow end"><div class="wrap head" style="margin-bottom:0"><h2>So einen Bericht bekommen Sie auch für Ihren Betrieb</h2><div><p class="lede">Ab 49 €, mit Gespräch und Nachkontrolle 299 €. Bezahlt wird erst danach.</p><div class="row" style="margin-top:22px"><a class="btn" href="it-sicherheit.html#pakete">Pakete und Preise</a></div></div></div></section>
+</main>
+
+<dialog class="screen" id="screen" aria-labelledby="scr-t">
+  <button type="button" class="shut" id="shut" aria-label="Close / Schließen">&times;</button>
+  <div class="in">
+    <video id="scr-v" controls playsinline preload="metadata"></video>
+    <div class="about"><h3 id="scr-t"></h3><small id="scr-m"></small><p class="lede" id="scr-d"></p><div class="row"><a class="btn" href="it-sicherheit.html#contact" id="scr-c">So einen Film möchte ich</a></div></div>
+  </div>
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p class="mark" style="margin:0;color:var(--text)">AXIOM<span>.studios</span></p>
+      <p>Ein Studio von AXIOM.industries.<br>© 2026 Okan Urhan. VEYRMOOR ist eine eigene Marke von AXIOM.studios.</p>
+    </div>
+    <div>
+      <h4>Impressum</h4>
+      <p>Okan Urhan, AXIOM.industries (Einzelunternehmen)<br>
+      Salzburger Straße 22/8, 5201 Brunn (Seekirchen am Wallersee), Österreich<br>
+      E-Mail: <a href="mailto:okan@axiomstudios.at">okan@axiomstudios.at</a> · Tel.: <a href="tel:+4369010702616">+43 690 10702616</a><br>
+      UID: ATU83848801<br>
+      Gewerbe: Filmproduktion; Dienstleistungen in der automatischen Datenverarbeitung und Informationstechnik. Mitglied der WKO Salzburg.<br>
+      Gewerbebehörde: Bezirkshauptmannschaft Salzburg-Umgebung<br>
+      Umsatzsteuerbefreit als Kleinunternehmer gemäß § 6 Abs. 1 Z 27 UStG.<br>
+      <a href="datenschutz.html">Datenschutzerklärung</a></p>
+    </div>
+  </div>
+</footer>
+<script src="site.js?v=1234"></script>
+</body>
+</html>

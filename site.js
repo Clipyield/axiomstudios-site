@@ -105,6 +105,7 @@
       var l=cur(),de=l==='de',v=function(n){var c=form.querySelector('[name='+n+']:checked');return c?c.dataset[l]:''};
       var t=(de?'Hallo Okan, ich interessiere mich für ':'Hello Okan, I am interested in ')+(v('need')||(de?'einen Film':'a film'))+'.';
       if(/[?&]von=anzeige\b/.test(location.search))t+=de?' Ich habe Ihre Anzeige gesehen.':' I saw your ad.';
+      if(v('pack')&&form.querySelector('#b-need-security:checked'))t+=(de?' Paket: ':' Package: ')+v('pack')+'.';
       if(v('where'))t+=' '+(form.getAttribute('data-where-'+l)||(de?'Einsatz':'Use'))+': '+v('where')+'.';
       if(v('when'))t+=(de?' Zeitplan: ':' Timing: ')+v('when')+'.';
       var free=$('b-free').value.trim();if(free)t+=(de?' Es geht um: ':' It is about: ')+free;
@@ -116,6 +117,7 @@
     form.addEventListener('input',write);
     form.addEventListener('submit',function(e){e.preventDefault()});
     document.querySelectorAll('[data-need]').forEach(function(a){a.addEventListener('click',function(){pick(a.dataset.need)})});
+    document.querySelectorAll('[data-pack]').forEach(function(a){a.addEventListener('click',function(){var r=$('b-pack-'+a.dataset.pack);if(r){r.checked=true;pick('security')}})});
     if(need)pick(need);else write();
   }
 
