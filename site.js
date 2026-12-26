@@ -129,6 +129,31 @@
     var lamps=[[113,728,150],[775,636,170]],level=LIGHTS.map(function(){return 0}),day=0;
     var dark=document.createElement('canvas');dark.width=W/2;dark.height=H/2;var k=dark.getContext('2d');
     var flakes=[];for(var i=0;i<70;i++)flakes.push([Math.random()*W,Math.random()*H,1.2+Math.pow(Math.random(),3)*5,Math.random()*6.3]);
+    /* the queue: everybody hops one place forward, the one in front is served and leaves, then joins again at the back.
+       sheet x, width, height, home x, home y, foot x, foot y */
+    var folk=new Image(),CREW=[[0,154,375,0,833,95,1238],[158,124,390,105,818,178,1206],[286,128,370,225,838,285,1202],[418,86,218,319,983,365,1198],[508,116,289,396,879,452,1168]],PAIR=[[628,150,326,553,882],[782,124,263,671,945]];
+    var SLOT=[[82,1234],[178,1212],[276,1204],[366,1192],[456,1168]],line=0,TURN=3.4;
+    var depth=function(y){return 1+(y-1200)*.0021};
+    var ease=function(v){v=v<0?0:v>1?1:v;return v*v*(3-2*v)};
+    var queue=function(now){
+      if(!folk.width)return;
+      var step=Math.floor(line),u=(line-step)*TURN,all=CREW.map(function(p,i){
+        var s=(i+step)%5,x,y,hop=0,mv=0; /* s: place in the queue, 4 is at the counter */
+        if(s===4){ /* served, off along the street behind the two in front */
+          var e=(u-.1)/2.1;if(e<1){var q=ease(e);x=SLOT[4][0]+q*600;y=SLOT[4][1]-46*Math.sin(Math.min(1,q*1.5)*1.571)+q*18;hop=e>0?e*7:0;mv=e>0&&e<1?1:0}
+          else{var b=(u-2.25)/1.05;if(b<=0)return null;var c=ease(b);x=-110+c*(SLOT[0][0]+110);y=SLOT[0][1];hop=b*3;mv=b<1?1:0}
+        }else{
+          var a=(u-.45-(3-s)*.17)/.8,k=ease(a),f=SLOT[s],t=SLOT[s+1];x=f[0]+(t[0]-f[0])*k;y=f[1]+(t[1]-f[1])*k;hop=a*2;mv=a>0&&a<1?1:0;
+        }
+        return {p:p,x:x,y:y,up:mv?Math.abs(Math.sin(hop*3.1416))*15:0,tilt:mv?Math.sin(hop*3.1416)*.05:Math.sin(now/620+i*1.9)*.011,z:depth(y)/depth(p[6])};
+      }).filter(Boolean).sort(function(a,b){return a.y-b.y});
+      all.forEach(function(m){ /* soft shadow on the stones */
+        var w=52*depth(m.y),s=g.createRadialGradient(0,0,2,0,0,w);s.addColorStop(0,'rgba(12,8,6,'+(.5-m.up*.014)+')');s.addColorStop(1,'rgba(12,8,6,0)');
+        g.save();g.translate(m.x,m.y-6);g.scale(1,.3);g.fillStyle=s;g.fillRect(-w,-w,2*w,2*w);g.restore();
+      });
+      all.forEach(function(m){var p=m.p;g.save();g.translate(m.x,m.y-m.up);g.rotate(m.tilt);g.scale(m.z,m.z);g.drawImage(folk,p[0],0,p[1],p[2],p[3]-p[5],p[4]-p[6],p[1],p[2]);g.restore()});
+      PAIR.forEach(function(p){g.drawImage(folk,p[0],0,p[1],p[2],p[3],p[4],p[1],p[2])});
+    };
     var clean=function(t){return t.replace(/\s+/g,' ').trim()};
     var shown=function(){return (clean(inp.value)||(cur()==='de'?'Ihr Name':'Your name')).toUpperCase()};
     var font=function(px){g.font='600 '+px+'px Cinzel, Georgia, "Times New Roman", serif'};
@@ -154,7 +179,7 @@
       g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.drawImage(base,0,0,W,H);
       var a=done||still?1:Math.min(1,Math.max(0,(now-swapAt)/450));
       if(a<1)shopPic(prev,kind?1:1-a);
-      shopPic(kind,a);
+      shopPic(kind,a);queue(now);
       var t=shown(),L=split(t),px=L.length>1?37:64;
       font(100);L.forEach(function(s){px=Math.min(px,WIDE*100/g.measureText(s).width)});
       g.setTransform(1,TILT,-.01,1,CX,CY);
@@ -186,7 +211,7 @@
     /* the camera: close to the sign while the name is typed, back out when the town wakes up */
     var show=function(dt){
       var to=typing&&!woke&&!still?1:0;near+=(to-near)*Math.min(1,dt*(to?3.2:2.2));if(Math.abs(to-near)<.002)near=to;
-      var e=near*near*(3-2*near),w=900-290*e,h=w*cv.height/cv.width,cx=450-9*e,cy=637-42*e;
+      var e=near*near*(3-2*near),w=900-290*e,h=w*cv.height/cv.width,cx=450-9*e,cy=676-81*e;
       out.drawImage(art,cx-w/2,cy-h/2,w,h,0,0,cv.width,cv.height);
     };
     var fit=function(){var h=Math.round(960*cv.clientHeight/cv.clientWidth)||900;if(h!==cv.height){cv.height=h;go()}};
@@ -196,6 +221,7 @@
       var typed=clean(inp.value).length,want=woke?LIGHTS.length:Math.min(LIGHTS.length,2+Math.ceil(typed*1.5));
       level.forEach(function(v,i){level[i]=still?(i<want?1:0):Math.max(0,Math.min(1,v+(i<want?3.4:-2.4)*dt*(woke?Math.max(.35,1-i*.05):1)))});
       day=still?(woke?1:0):Math.max(0,Math.min(1,day+(woke?.9:-1.6)*dt));
+      if(!still)line+=dt/TURN*(woke?1.25:1);
       paint(now);if(typing&&!woke&&!still&&now%1060<560)caret();if(!still)snow(now,dt);show(dt);if(!still){if(seenShop&&!document.hidden)raf=requestAnimationFrame(frame)}
     };
     var go=function(){if(!raf)raf=requestAnimationFrame(frame)};
@@ -206,7 +232,7 @@
       setKind.want=id;
       var turn=function(){if(setKind.want!==id)return;prev=kind;kind=id;swapAt=performance.now();go()};
       if(!id||(pics[id]&&pics[id].ok))return turn();
-      if(!pics[id]){pics[id]=new Image();pics[id].src='img/shop-'+id+'.jpg'}
+      if(!pics[id]){pics[id]=new Image();pics[id].src='img/street-'+id+'.jpg'}
       pics[id].addEventListener('load',function(){this.ok=true;turn()});
     };
     var guess=function(t){
@@ -239,7 +265,7 @@
       if(base.src)return;
       var f=document.fonts&&document.fonts.load?document.fonts.load('600 40px Cinzel').catch(function(){}):null;
       base.onload=function(){Promise.resolve(f).then(function(){ready=true;last='';if(clean(inp.value))typedNow();else sign()})};
-      base.src='img/shop-blank.jpg';
+      folk.onload=function(){if(ready)go()};folk.src='img/queue.webp';base.src='img/street.jpg';
     };
     if('IntersectionObserver' in window)new IntersectionObserver(function(e){seenShop=e[e.length-1].isIntersecting;if(seenShop){start();go()}},{rootMargin:'0px 0px -8% 0px'}).observe(cv);else{seenShop=true;start()}
     document.addEventListener('visibilitychange',function(){if(seenShop)go()});
