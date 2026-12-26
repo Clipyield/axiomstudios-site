@@ -100,17 +100,17 @@
   /* the message writes itself; nothing is stored or sent from here */
   var form=$('brief');
   if(form){
-    var need=(location.search.match(/[?&]need=(spots|product|social|auto)\b/)||[])[1];
+    var need=(location.search.match(/[?&]need=(spots|product|social|auto|security)\b/)||[])[1];
     write=function(){
       var l=cur(),de=l==='de',v=function(n){var c=form.querySelector('[name='+n+']:checked');return c?c.dataset[l]:''};
       var t=(de?'Hallo Okan, ich interessiere mich für ':'Hello Okan, I am interested in ')+(v('need')||(de?'einen Film':'a film'))+'.';
       if(/[?&]von=anzeige\b/.test(location.search))t+=de?' Ich habe Ihre Anzeige gesehen.':' I saw your ad.';
-      if(v('where'))t+=(de?' Einsatz: ':' Use: ')+v('where')+'.';
+      if(v('where'))t+=' '+(form.getAttribute('data-where-'+l)||(de?'Einsatz':'Use'))+': '+v('where')+'.';
       if(v('when'))t+=(de?' Zeitplan: ':' Timing: ')+v('when')+'.';
       var free=$('b-free').value.trim();if(free)t+=(de?' Es geht um: ':' It is about: ')+free;
       $('b-msg').textContent=t;
       $('b-wa').href='https://wa.me/4369010702616?text='+encodeURIComponent(t);
-      $('b-mail').href='mailto:okan@axiomstudios.at?subject='+encodeURIComponent(de?'Meine Filmidee':'My film idea')+'&body='+encodeURIComponent(t);
+      $('b-mail').href='mailto:okan@axiomstudios.at?subject='+encodeURIComponent(form.getAttribute('data-subject-'+l)||(de?'Meine Filmidee':'My film idea'))+'&body='+encodeURIComponent(t);
     };
     var pick=function(n){var r=$('b-need-'+n);if(r){r.checked=true;write()}};
     form.addEventListener('input',write);
