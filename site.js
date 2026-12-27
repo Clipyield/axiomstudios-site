@@ -294,4 +294,21 @@
       },'image/jpeg',.92);
     });
   }
+  /* phones: call or write from anywhere on the page. Shows after the first screen, steps aside at the contact form and the footer */
+  (function(){
+  var barWa=root.dataset.barWa;
+  if((form||barWa)&&'IntersectionObserver' in window){
+    var bar=document.createElement('div'),mk=function(id,en,de){var a=document.createElement('a');a.id=id;a.innerHTML='<span class="en">'+en+'</span><span class="de">'+de+'</span>';bar.append(a);return a};
+    bar.className='phonebar';bar.inert=true;
+    mk('pb-tel','Call','Anrufen').href='tel:+4369010702616';
+    var wa=mk('pb-wa','WhatsApp','WhatsApp');wa.target='_blank';wa.rel='noopener';wa.href=barWa||$('b-wa').href;
+    if(form)wa.addEventListener('click',function(){wa.href=$('b-wa').href});
+    document.body.append(bar);
+    var seen=new Set(),far=false,show=function(){var on=far&&!seen.size;bar.classList.toggle('on',on);bar.inert=!on};
+    var io=new IntersectionObserver(function(l){l.forEach(function(e){e.isIntersecting?seen.add(e.target):seen.delete(e.target)});show()});
+    [$('contact'),document.querySelector('footer')].forEach(function(e){if(e)io.observe(e)});
+    var far0=function(){var f=scrollY>innerHeight*.75;if(f!==far){far=f;show()}};
+    addEventListener('scroll',far0,{passive:true});far0();
+  }
+  })();
 })();
