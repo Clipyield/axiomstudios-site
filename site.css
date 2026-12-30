@@ -270,6 +270,10 @@ footer .wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:40px}
 footer h4{font:640 16px/1.2 var(--body);color:var(--text);margin:0 0 10px}
 footer p{margin:10px 0 0}
 footer a{color:var(--text);text-underline-offset:3px}
+footer .fsvc{margin-top:30px}
+footer .fsvc ul{list-style:none;margin:0;padding:0}
+footer .fsvc a{display:inline-block;padding-block:7px;text-decoration:none}
+footer .fsvc a:hover,footer .fsvc a[aria-current]{text-decoration:underline}
 @media (max-width:760px){footer .wrap{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 .solo>.sec{padding-top:clamp(38px,5vw,76px)}
