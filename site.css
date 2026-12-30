@@ -369,3 +369,11 @@ footer .fsvc a:hover,footer .fsvc a[aria-current]{text-decoration:underline}
   .phonebar #pb-wa{background:var(--amber);border-color:var(--amber);color:var(--ink)}
 }
 .qhead .langs{margin-left:auto}
+
+fieldset[hidden]{display:none}
+.contact #b-copied{margin-top:10px;min-height:1.3em}
+.contact .row .btn{flex:1 1 150px;padding-inline:14px}
+@media (max-width:560px){.contact .row #b-wa{flex-basis:100%}.contact .row .btn{padding-inline:8px}}
+.contact .next{margin-top:18px;padding-top:16px;border-top:1px solid rgba(0,0,0,.18);color:var(--ink);font-size:15px}
+.contact .next b{display:block;margin-bottom:6px;font-size:16px}
+.contact .next ol{margin:0;padding-left:1.4em;list-style:decimal}.contact .next li{margin:3px 0}

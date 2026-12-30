@@ -103,24 +103,42 @@
   var form=$('brief');
   if(form){
     var need=(location.search.match(/[?&]need=(spots|product|social|auto|security)\b/)||[])[1];
+    var row=form.querySelector('.row'),cp=null,steps=null,done=null;
+    if(row&&$('b-msg')){
+      cp=document.createElement('button');cp.type='button';cp.className='btn line';cp.id='b-copy';row.appendChild(cp);
+      done=document.createElement('p');done.id='b-copied';done.className='small';done.setAttribute('aria-live','polite');row.insertAdjacentElement('afterend',done);
+      steps=document.createElement('div');steps.className='next';steps.innerHTML='<b></b><ol><li></li><li></li><li></li></ol>';done.insertAdjacentElement('afterend',steps);
+      cp.addEventListener('click',function(){
+        var t=$('b-msg').textContent,de=cur()==='de',ok=function(){done.textContent=de?'Kopiert. Einfügen und an okan@axiomstudios.at senden.':'Copied. Paste it and send it to okan@axiomstudios.at.'},
+        sel=function(){var r=document.createRange();r.selectNodeContents($('b-msg'));var g=getSelection();g.removeAllRanges();g.addRange(r);done.textContent=de?'Die Nachricht ist markiert. Bitte kopieren und an okan@axiomstudios.at senden.':'The message is selected. Please copy it and send it to okan@axiomstudios.at.'};
+        try{navigator.clipboard.writeText(t).then(ok,sel)}catch(e){sel()}
+      });
+    }
     write=function(){
-      var l=cur(),de=l==='de',v=function(n){var c=form.querySelector('[name='+n+']:checked');return c?c.dataset[l]:''};
+      var l=cur(),de=l==='de',v=function(n){var c=form.querySelector('[name='+n+']:checked');return c?c.dataset[l]:''},v2=function(n){var c=form.querySelector('[name='+n+']:checked');return c?c.value:''};
       var t=(de?'Hallo Okan, ich interessiere mich für ':'Hello Okan, I am interested in ')+(v('need')||(de?'einen Film':'a film'))+'.';
       if(/[?&]von=anzeige\b/.test(location.search))t+=de?' Ich habe Ihre Anzeige gesehen.':' I saw your ad.';
       if(v('pack')&&form.querySelector('#b-need-security:checked'))t+=(de?' Paket: ':' Package: ')+v('pack')+'.';
-      if(v('where'))t+=' '+(form.getAttribute('data-where-'+l)||(de?'Einsatz':'Use'))+': '+v('where')+'.';
+      var ws=$('b-where-set'),skip=false;
+      if(ws){skip=(ws.dataset.skipFor||'').split(' ').indexOf(v2('need'))>-1;ws.hidden=skip}
+      var pk=form.querySelector('[name=pack]');if(pk)pk.closest('fieldset').hidden=v2('need')!=='security';
+      if(v('where')&&!skip)t+=' '+(form.getAttribute('data-where-'+l)||(de?'Einsatz':'Use'))+': '+v('where')+'.';
       if(v('when'))t+=(de?' Zeitplan: ':' Timing: ')+v('when')+'.';
       var free=$('b-free').value.trim();if(free)t+=(de?' Es geht um: ':' It is about: ')+free;
       $('b-msg').textContent=t;
+      if(cp){cp.textContent=de?'Nachricht kopieren':'Copy message';steps.querySelector('b').textContent=de?'So geht es weiter':'What happens next';
+        var li=steps.querySelectorAll('li'),sec=v2('need')==='security',tx=de?['Okan liest Ihre Nachricht selbst und meldet sich bei Ihnen.',sec?'Sie bekommen eine schriftliche Auftragsbestätigung mit dem festen Preis.':'Sie besprechen kurz, was Sie brauchen, und klären Umfang und Preis.',sec?'Erst wenn Sie zusagen, geht es los. Bezahlt wird nach dem Bericht.':'Erst wenn Sie zusagen, geht es los.']:['Okan reads your message himself and gets back to you.',sec?'You receive a written order confirmation with the fixed price.':'You briefly talk through what you need and agree on scope and price.',sec?'Work only starts once you say yes. You pay after the report.':'Work only starts once you say yes.'];
+        for(var i=0;i<3;i++)li[i].textContent=tx[i];
+        if(done.textContent)done.textContent=''}
       $('b-wa').href='https://wa.me/4369010702616?text='+encodeURIComponent(t);
-      $('b-mail').href='mailto:okan@axiomstudios.at?subject='+encodeURIComponent(form.getAttribute('data-subject-'+l)||(de?'Meine Filmidee':'My film idea'))+'&body='+encodeURIComponent(t);
+      $('b-mail').href='mailto:okan@axiomstudios.at?subject='+encodeURIComponent(({spots:['Meine Filmidee','My film idea'],product:['Meine Filmidee','My film idea'],social:['Social-Media-Betreuung','Social media management'],auto:['Automatisierung','Automation'],security:['IT-Sicherheits-Check','IT security check']}[v2('need')]||['Meine Anfrage','My enquiry'])[de?0:1])+'&body='+encodeURIComponent(t);
     };
     var pick=function(n){var r=$('b-need-'+n);if(r){r.checked=true;write()}};
     form.addEventListener('input',write);
     form.addEventListener('submit',function(e){e.preventDefault()});
     document.querySelectorAll('[data-need]').forEach(function(a){a.addEventListener('click',function(){pick(a.dataset.need)})});
     document.querySelectorAll('[data-pack]').forEach(function(a){a.addEventListener('click',function(){var r=$('b-pack-'+a.dataset.pack);if(r){r.checked=true;pick('security')}})});
-    if(need)pick(need);else write();
+    if(need&&$('b-need-'+need))pick(need);else write();
   }
 
   /* the visitor's name above the door: typing it wakes the little town up. Drawn on this device, nothing is sent */
