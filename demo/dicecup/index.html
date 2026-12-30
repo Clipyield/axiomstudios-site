@@ -103,13 +103,14 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
   </label>
   <label>Model
     <select id="model">
-      <option value="claude-sonnet-5-5">Claude Sonnet 5.5 (cheap, default)</option>
-      <option value="claude-opus-5-5">Claude Opus 5.5 (strongest)</option>
+      <option value="claude-opus-5-6">Claude Opus 5.6 (strongest, default)</option>
+      <option value="claude-opus-5-5">Claude Opus 5.5</option>
+      <option value="claude-sonnet-5-5">Claude Sonnet 5.5 (cheaper)</option>
       <option value="claude-haiku-5-5">Claude Haiku 5.5 (cheapest)</option>
     </select>
   </label>
   <label class="chk"><input id="fair" type="checkbox" checked> Fair test: send only frames after the cup is down</label>
-  <small>Fair test on = Claude never sees the die, only the cup (the real “see through the cup” test). Off = Claude also sees the roll, which is how a “trick” could succeed. Each guess costs about 1–3 cents.</small>
+  <small>Fair test on = Claude never sees the die, only the cup (the real “see through the cup” test). Off = Claude also sees the roll, which is how a “trick” could succeed. Each guess costs about 3–8 cents with Opus.</small>
   <details><summary>How it works</summary>
     <small>While recording, the page saves one small frame every 0.4 s from the headset camera. “Ask Claude” sends up to 12 of them to the Anthropic API straight from this browser and asks for one number. Frames and the key never go anywhere else. The log is saved in this browser only.</small>
   </details>
@@ -125,10 +126,10 @@ let stream = null, timer = null, frames = [], cupAt = null, lastGuess = null, la
 try { log = JSON.parse(LS('dice_log') || '[]'); } catch (e) { log = []; }
 
 $('key').value = LS('dice_key') || '';
-$('model').value = LS('dice_model') || 'claude-sonnet-5-5';
+$('model').value = LS('dice_model2') || 'claude-opus-5-6';
 $('fair').checked = LS('dice_fair') !== '0';
 $('key').addEventListener('change', () => LS('dice_key', $('key').value.trim()));
-$('model').addEventListener('change', () => LS('dice_model', $('model').value));
+$('model').addEventListener('change', () => LS('dice_model2', $('model').value));
 $('fair').addEventListener('change', () => LS('dice_fair', $('fair').checked ? '1' : '0'));
 
 const say = t => { msg.textContent = t; };
