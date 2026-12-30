@@ -22,6 +22,8 @@
   if(root.dataset.only)s=root.dataset.only;
   setLang(s,false);
   document.querySelectorAll('[data-set-lang]').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.setLang,true)})});
+  /* pages with one language each: the switch is a link, the homepage remembers the choice */
+  document.querySelectorAll('.langs a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(KEY,a.hreflang)}catch(e){}})});
   if($('demostart'))$('demostart').addEventListener('click',function(){
     var f=document.createElement('iframe');f.src='demo/waermepumpe/?lang='+cur();f.title='LW-8 3D';f.setAttribute('allowfullscreen','');
     $('demoframe').replaceChildren(f);

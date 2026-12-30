@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-only="en" data-bar-wa="https://wa.me/4369010702616?text=Hello%20Okan%2C%20I%20am%20interested%20in%20an%20IT%20security%20check.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sample report: IT security check · AXIOM.studios</title>
+<meta name="description" content="This is what the IT security check report looks like: a complete example with invented data, with scores, fixes and next steps.">
+<script>if(location.protocol==='http:'&&/(^|\.)axiomstudios\.at$/.test(location.hostname))location.replace('https:'+location.href.slice(5))</script>
+<link rel="stylesheet" href="fonts-v2.css?v=1226">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/touch-icon.png">
+<link rel="canonical" href="https://axiomstudios.at/sample-report.html">
+<link rel="alternate" hreflang="de" href="https://axiomstudios.at/musterbericht.html">
+<link rel="alternate" hreflang="en" href="https://axiomstudios.at/sample-report.html">
+<link rel="alternate" hreflang="x-default" href="https://axiomstudios.at/musterbericht.html">
+<meta name="theme-color" content="#0b121c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AXIOM.studios">
+<meta property="og:title" content="Sample report: IT security check · AXIOM.studios">
+<meta property="og:description" content="This is what the IT security check report looks like: a complete example with invented data, with scores, fixes and next steps.">
+<meta property="og:url" content="https://axiomstudios.at/sample-report.html">
+<meta property="og:image" content="https://axiomstudios.at/img/og-2.jpg">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="site.css?v=1230b">
+</head>
+<body>
+<nav class="top" id="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="./?lang=en">AXIOM<span>.studios</span></a>
+    <ul id="menu">
+      <li><a href="./?lang=en#work">Films</a></li>
+      <li><a href="./?lang=en#services">Services</a></li>
+      <li><a href="./?lang=en#demo">3D demo</a></li>
+      <li><a href="it-security.html">IT security</a></li>
+      <li><a href="core.html?lang=en">AXIOM.core</a></li>
+      <li class="keep"><div class="langs" role="group" aria-label="Language / Sprache"><a href="musterbericht.html" lang="de" hreflang="de">DE</a><a href="sample-report.html" lang="en" hreflang="en" aria-current="page">EN</a></div></li>
+      <li class="keep"><a class="btn" href="it-security.html#contact">Contact</a></li>
+    </ul>
+    <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i aria-hidden="true"></i></button>
+  </div>
+</nav>
+
+<main id="top">
+<section class="sec snow"><div class="wrap"><article class="paper">
+<h1>Sample report: IT security check of an invented bakery</h1>
+<blockquote><p><strong>SAMPLE REPORT with invented data.</strong> This bakery does not exist, and the domain sample-bakery.example can never be a real website. Your report will look like this.</p></blockquote>
+<p class="meta">Date: 22 December 2026 · Prepared by: AXIOM.studios · Basis: CIS Controls v8.1 IG1, NIST CSF 2.0</p>
+<p>This review is based on answers given by the client. It is not a penetration test, audit or certification, and no client system was scanned or accessed. The only outside checks were public DNS lookups and one normal visit to the public homepage, as permitted in the order.</p>
+<h2>Summary</h2>
+<ul><li>Overall score: <strong>39/100</strong></li><li>Risk level: <strong>Critical</strong></li><li>Critical gaps open: two-step login (MFA) for admin accounts, offline backup copy (close these first)</li></ul>
+<h2>Score by area</h2>
+<div class="tw"><table><thead><tr><th>Area</th><th>Score</th></tr></thead><tbody><tr><td>Organisation</td><td class="num">14</td></tr><tr><td>Overview</td><td class="num">64</td></tr><tr><td>Protection</td><td class="num">47</td></tr><tr><td>Detection</td><td class="num">0</td></tr><tr><td>Response</td><td class="num">20</td></tr><tr><td>Recovery</td><td class="num">38</td></tr></tbody></table></div>
+<h2>Top fixes (biggest risk first, cheapest first)</h2>
+<ol><li><strong>Require two-step login (MFA) on every admin account today; it is the single biggest win.</strong><span class="why">Why: "Is two-step login (MFA) also on for every admin account?" was answered <em>No</em>. Effort: low. Ref: CIS 6.5.</span></li><li><strong>Keep one backup copy offline or immutable (3-2-1 rule).</strong><span class="why">Why: "Is one backup copy kept offline or isolated so ransomware cannot reach it?" was answered <em>No</em>. Effort: medium. Ref: CIS 11.4.</span></li><li><strong>Run a 30-minute phishing and password session once a year and for every new hire.</strong><span class="why">Why: "Do staff get short security awareness training at least once a year (phishing, passwords)?" was answered <em>No</em>. Effort: low. Ref: CIS 14.1.</span></li><li><strong>List every supplier that stores your data and who the contact person is.</strong><span class="why">Why: "Is there a list of IT and cloud suppliers that hold company or customer data?" was answered <em>No</em>. Effort: low. Ref: CIS 15.1.</span></li><li><strong>Give staff normal accounts and keep separate admin accounts for admin tasks only.</strong><span class="why">Why: "Do staff use normal (non-admin) accounts for daily work?" was answered <em>No</em>. Effort: low. Ref: CIS 5.4.</span></li><li><strong>Turn on BitLocker or FileVault on all laptops and store the recovery keys safely.</strong><span class="why">Why: "Are laptop disks encrypted (BitLocker / FileVault)?" was answered <em>No</em>. Effort: low. Ref: CIS 3.6.</span></li><li><strong>Do a test restore of one important folder every 6 months and write down how long it took.</strong><span class="why">Why: "Has a restore from backup been tested in the last 6 months?" was answered <em>No</em>. Effort: low. Ref: CIS 11.5.</span></li><li><strong>Turn on audit logging in your email/cloud suite and keep it at least 90 days.</strong><span class="why">Why: "Are login and security logs kept (e.g. Microsoft 365 / Google audit logs on)?" was answered <em>Don't know</em>. Effort: medium. Ref: CIS 8.2.</span></li><li><strong>Change default passwords on all network devices and note who has them.</strong><span class="why">Why: "Have default passwords on routers, Wi-Fi, printers and cameras been changed?" was answered <em>Don't know</em>. Effort: medium. Ref: CIS 4.7.</span></li><li><strong>Set up SPF, DKIM and a DMARC policy for your domain with your email provider.</strong><span class="why">Why: "Is email protected against spoofing (SPF, DKIM and DMARC set up)?" was answered <em>Don't know</em>. Effort: medium. Ref: CIS 9.2.</span></li></ol>
+<h2>NIS2 screen (Austria / EU)</h2>
+<ul><li>Sector is in NIS2 Annex II, but the company is small: usually out of scope, unless named by the authority or a sole provider of a critical service.</li><li>Sector given: Food; size class: small.</li><li>First screen only, not legal advice. Please confirm with the authority or the Economic Chamber (WKO).</li></ul>
+<h2>Email security (public DNS check)</h2>
+<p>Checked only public DNS records of sample-bakery.example, the same ones every receiving mail server reads. No client server was contacted.</p>
+<div class="tw"><table><thead><tr><th>Check</th><th>Result</th><th>Details</th></tr></thead><tbody><tr><td>MX (incoming mail)</td><td>OK</td><td>Mail is handled by: mx01.webhost.example.</td></tr><tr><td>SPF (allowed senders)</td><td>Missing / weak</td><td>SPF ends with "?all": it does not stop forged mail. Change it to "~all" or "-all".</td></tr><tr><td>DMARC (rule for forgeries)</td><td>Missing / weak</td><td>No DMARC record: receivers get no rule for forged mail and you get no reports.</td></tr><tr><td>DKIM (digital signature)</td><td>Improve</td><td>No DKIM key found at the usual selector names. This does not prove DKIM is off: ask your email provider which selector it uses.</td></tr></tbody></table></div>
+<p><strong>What to do:</strong></p>
+<ul><li>Ask your email provider for the correct SPF record and publish exactly one.</li><li>Publish a DMARC record, start with p=none and a report address, move to quarantine/reject after 4 weeks.</li><li>Turn on DKIM signing in your email service (Microsoft 365 / Google: one switch in the admin page).</li></ul>
+<h2>Website security (one normal visit)</h2>
+<p>Visited only the homepage of sample-bakery.example once, like any browser. No scan, no login attempt.</p>
+<div class="tw"><table><thead><tr><th>Check</th><th>Result</th><th>Details</th></tr></thead><tbody><tr><td>Website</td><td>OK</td><td>Website checked: sample-bakery.example.</td></tr><tr><td>Certificate</td><td>Missing / weak</td><td>Certificate expires in 18 days: renew it now or the site will show a warning.</td></tr><tr><td>TLS</td><td>OK</td><td>Encryption: TLSv1.2.</td></tr><tr><td>http -&gt; https</td><td>Missing / weak</td><td>http:// is not sent on to https://: some visitors use the site unencrypted.</td></tr><tr><td>HSTS</td><td>Improve</td><td>HSTS header missing: browsers may still try unencrypted http first.</td></tr><tr><td>Security header</td><td>Improve</td><td>X-Content-Type-Options: nosniff is missing (small, easy fix).</td></tr><tr><td>Security header</td><td>Improve</td><td>No clickjacking protection (X-Frame-Options or CSP frame-ancestors missing).</td></tr><tr><td>Security header</td><td>Improve</td><td>No Content-Security-Policy (advanced; ask your web designer when the site is next updated).</td></tr><tr><td>Security header</td><td>Improve</td><td>The server tells everyone its software version (Apache/2.4.41 (Ubuntu); PHP/7.4.3); hide it so attackers learn less.</td></tr></tbody></table></div>
+<p><strong>What to do:</strong></p>
+<ul><li>Ask your web host to renew the certificate and turn on automatic renewal (Let's Encrypt is free).</li><li>Ask your web host to redirect all http:// visits to https:// and to switch on HSTS.</li><li>Ask your web designer/host to add the missing security headers (a 10-minute setting in most hosts).</li></ul>
+<h2>Next steps</h2>
+<ol><li>Fix the first 3 items above within 30 days.</li><li>Re-run this check in 90 days to measure progress.</li><li>If an incident happens: disconnect the device, do not pay, call your IT provider, keep evidence.</li></ol>
+</article></div></section>
+<section class="sec snow end"><div class="wrap head" style="margin-bottom:0"><h2>Get a report like this for your business</h2><div><p class="lede">From €49, or €299 with a call and a follow-up check. You pay afterwards.</p><div class="row" style="margin-top:22px"><a class="btn" href="it-security.html#packages">Packages and prices</a></div></div></div></section>
+</main>
+
+<dialog class="screen" id="screen" aria-labelledby="scr-t">
+  <button type="button" class="shut" id="shut" aria-label="Close">&times;</button>
+  <div class="in">
+    <video id="scr-v" controls playsinline preload="metadata"></video>
+    <div class="about"><h3 id="scr-t"></h3><small id="scr-m"></small><p class="lede" id="scr-d"></p><div class="row"><a class="btn" href="it-security.html#contact" id="scr-c">I want a film like this</a></div></div>
+  </div>
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p class="mark" style="margin:0;color:var(--text)">AXIOM<span>.studios</span></p>
+      <p>A studio of AXIOM.industries.<br>© 2026 Okan Urhan. VEYRMOOR is original IP of AXIOM.studios.</p>
+    </div>
+    <div>
+      <h4>Legal notice (Impressum)</h4>
+      <p>Okan Urhan, AXIOM.industries (sole proprietorship)<br>
+      Salzburger Straße 22/8, 5201 Brunn (Seekirchen am Wallersee), Austria<br>
+      Email: <a href="mailto:okan@axiomstudios.at">okan@axiomstudios.at</a> · Phone: <a href="tel:+4369010702616">+43 690 10702616</a><br>
+      VAT ID: ATU83848801<br>
+      Registered trades: film production; services in automatic data processing and information technology. Member of the Salzburg Economic Chamber (WKO).<br>
+      Trade authority: Bezirkshauptmannschaft Salzburg-Umgebung<br>
+      Exempt from VAT as a small business under § 6 (1) no. 27 of the Austrian VAT Act (UStG).<br>
+      <a href="privacy.html">Privacy policy</a></p>
+    </div>
+  </div>
+</footer>
+<script src="site.js?v=1230b"></script>
+</body>
+</html>
