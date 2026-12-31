@@ -235,7 +235,8 @@ button.tile{border:0;padding:0;margin:0;width:100%;background:var(--bg-2);color:
 .tile>span{position:relative;z-index:1;padding:clamp(18px,2.4vw,34px);max-width:46ch}
 .tile b{display:block;margin-bottom:6px;font:620 clamp(24px,2.4vw,34px)/1.1 var(--display);font-stretch:110%;letter-spacing:-.02em;color:var(--text)}
 .tile u{display:inline-block;margin-top:8px;color:var(--text);font-weight:620;text-decoration-color:var(--amber);text-decoration-thickness:3px;text-underline-offset:6px}
-.tile u span{color:inherit}
+.tile u span,.tile b span{color:inherit}
+button.tile u{display:table}
 @media (max-width:760px){.pair{grid-template-columns:1fr}.tile u{display:table}}
 
 /* contact */
