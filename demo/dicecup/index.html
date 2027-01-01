@@ -109,7 +109,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
     </select>
   </label>
   <label class="chk"><input id="fair" type="checkbox" checked> Fair test: send only frames after the cup is down</label>
-  <small>Fair test on = Claude never sees the die, only the cup (the real “see through the cup” test). Off = Claude also sees the roll, which is how a “trick” could succeed. Each guess costs about 1–3 cents.</small>
+  <small>Fair test on = Claude never sees the die, only the cup (the real “see through the cup” test). Off = Claude also sees the roll, which is how a “trick” could succeed. Each guess uses a little of your API credit.</small>
   <details><summary>How it works</summary>
     <small>While recording, the page saves one small frame every 0.4 s from the headset camera. “Ask Claude” sends up to 12 of them to the Anthropic API straight from this browser and asks for one number. Frames and the key never go anywhere else. The log is saved in this browser only.</small>
   </details>
