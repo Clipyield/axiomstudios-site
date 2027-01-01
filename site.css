@@ -115,14 +115,14 @@ dialog.screen::backdrop{background:rgba(5,9,15,.88)}
 .shut{position:absolute;z-index:2;top:12px;right:12px;width:46px;height:46px;border:0;border-radius:8px;background:rgba(8,13,21,.86);color:var(--text);font-size:26px;line-height:1;cursor:pointer}
 @media (max-width:760px){.screen .in{grid-template-columns:1fr}.screen:not(.wide) video{height:min(62dvh,620px);margin-inline:auto}}
 
-/* the visitor's name on the shop: the picture is the stage, the field sits under the sign */
+/* the visitor's name on the shop: the picture is the stage, the field sits with the choices, on phones under the picture */
 .shop{padding-top:0}
-.shop .wrap{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(300px,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:clamp(28px,4vw,64px)}
-.shop .town{grid-column:1;grid-row:1/-1;position:relative}
-.shop .say{grid-column:2;grid-row:2}.shop .act{grid-column:2;grid-row:3;margin-top:34px}
+.shop .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:clamp(28px,4vw,64px)}
+.shop .town{display:contents}.shop canvas{grid-column:1;grid-row:1/-1;align-self:center}
+.shop .say{grid-column:2;grid-row:2}.shop .act{grid-column:2;grid-row:4;margin-top:26px}
 .shop h2{font-size:clamp(32px,3.5vw,50px);margin-bottom:16px}
 .shop canvas{display:block;width:100%;height:auto;aspect-ratio:16/15;border-radius:12px;background:var(--bg-2);cursor:text}
-.shop .plate{position:absolute;left:50%;bottom:-54px;transform:translateX(-50%);width:min(460px,calc(100% - 32px));padding:11px 18px 4px;border:1.5px solid var(--amber);border-radius:10px;background:var(--bg)}
+.shop .plate{grid-column:2;grid-row:3;margin-top:28px;padding:11px 18px 4px;border:1.5px solid var(--amber);border-radius:10px;background:var(--bg)}
 .shop .plate:focus-within{border-color:var(--amber-2);box-shadow:0 0 0 3px rgba(246,198,128,.45)}
 .shop .plate label{display:block;font-size:15px;font-weight:560;line-height:1.2;color:var(--amber-2)}
 .shop .plate input{display:block;width:100%;height:44px;padding:0;border:0;outline:0;background:none;color:var(--text);caret-color:var(--amber);font:620 23px/1.2 var(--body)}
@@ -143,7 +143,7 @@ dialog.screen::backdrop{background:rgba(5,9,15,.88)}
 .shop .sh,.shop .share .sv{display:none}.shop .share .sh{display:inline}
 .shop .small{margin-top:14px;font-size:15px;color:var(--dim)}
 @media (max-width:900px){
-  .shop .wrap{display:block}.shop .town{margin-top:22px}.shop .act{margin-top:80px}
+  .shop .wrap{display:block}.shop .town{display:block;margin-top:22px}.shop .plate{margin-top:12px}.shop .act{margin-top:24px}
   .shop canvas{aspect-ratio:1}
   .shop .trades{gap:6px}
   .shop .row{margin-top:24px}.shop .row .btn{flex:1 0 100%}.shop .save{width:100%}.shop .small{text-align:center;margin-top:6px}
@@ -227,13 +227,16 @@ dialog.screen::backdrop{background:rgba(5,9,15,.88)}
 .also h2{margin-bottom:clamp(24px,3vw,44px)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,28px)}
 .tile{position:relative;display:flex;align-items:flex-end;min-height:clamp(300px,30vw,440px);border-radius:12px;overflow:hidden;text-decoration:none}
+button.tile{border:0;padding:0;margin:0;width:100%;background:var(--bg-2);color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.tile small{font-size:inherit}
 .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 20%,rgba(8,13,21,.92) 78%)}
 .tile span{color:#d5dee7}
 .tile>span{position:relative;z-index:1;padding:clamp(18px,2.4vw,34px);max-width:46ch}
 .tile b{display:block;margin-bottom:6px;font:620 clamp(24px,2.4vw,34px)/1.1 var(--display);font-stretch:110%;letter-spacing:-.02em;color:var(--text)}
 .tile u{display:inline-block;margin-top:8px;color:var(--text);font-weight:620;text-decoration-color:var(--amber);text-decoration-thickness:3px;text-underline-offset:6px}
-.tile u span{color:inherit}
+.tile u span,.tile b span{color:inherit}
+button.tile u{display:table}
 @media (max-width:760px){.pair{grid-template-columns:1fr}.tile u{display:table}}
 
 /* contact */
