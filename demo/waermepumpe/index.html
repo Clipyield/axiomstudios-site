@@ -109,7 +109,7 @@ body.rec .lbl{transition:none}
  #nav{right:10px;left:10px;bottom:10px;justify-content:space-between}
  #nav button{width:48px;height:48px}
  #rail{top:56px;right:10px;transform:none;flex-direction:row;padding:4px;border-radius:14px}#rail button{padding:5px 9px 5px 20px}#rail button span{display:none}#rail button b{font-size:12px}#rail button::before{left:7px}
- #pcb{left:10px;right:10px;top:auto;bottom:10px;width:auto;padding:14px;border-radius:18px}#pcbS svg{width:560px;max-width:none}#rail button.pcbb{border-top:0;border-left:1px solid var(--line);border-radius:0 10px 10px 0;margin:0}
+ #pcb{left:10px;right:10px;top:auto;bottom:10px;width:auto;padding:14px;border-radius:18px}#pcbS svg{width:560px;max-width:none}#rail button.pcbb{border-top:0;border-left:1px solid var(--line);border-radius:0 10px 10px 0;margin:0;min-height:40px}#rail button.pcbb b{display:none}#rail button.pcbb span{display:inline;font-size:12.5px;font-weight:700;color:var(--ink)}
  #deeper{display:none}body.lvl #panel{max-height:50%}body.bom #panel{width:auto;max-height:56%;bottom:64px}body.bom #nav,body.bom #rail{display:none}body.bom #bar{bottom:10px}#bar label{display:none}#bar input[type=range]{width:50px}.tg{padding:8px 8px;font-size:12.5px;white-space:nowrap}#bar{gap:4px}
  #foot,#build{display:none}#hint{top:58px}
  .dots{display:flex}
@@ -711,12 +711,13 @@ function pcbLive(dt){if($('pcb').hidden)return;PCB.t+=dt;const live=S.runUser,st
   const f=v=>(v>0?'+':'')+Math.round(v)+' °C',set=(id,t)=>{const e=document.getElementById(id);if(e&&e.textContent!==t)e.textContent=t};
   set('pT1',f(live?SIM.T:7));set('pT2',f(live?SD.te:1));set('pT3',f(live?SD.tv:35));set('pT4',f(live?SD.tr:32));set('pHz',Math.round(live?SD.hz:52)+' Hz');set('pMode',PCB.T[S.lang][live?'live':'idle'])}
 let boardLoad=null;
-function boardJs(f){return new Promise((ok,no)=>{const e=document.createElement('script');e.src='board/'+f+'?v=2';e.onload=ok;e.onerror=no;document.head.appendChild(e)})}
+function boardJs(f){return new Promise((ok,no)=>{const e=document.createElement('script');e.src='board/'+f+'.js?v=4';e.async=false;e.onload=ok;e.onerror=no;document.head.appendChild(e)})}
 // the board opens as its own full-screen 3D scene; the flat plan stays as the fallback without WebGL 2
-function boardOpen(){if(S.level)applyLevel(0);stopTour();bomClose();boardLoad=boardLoad||boardJs('board.js');boardLoad.then(()=>{if(!LW8Board.open(S.lang))pcbOpen(true)},()=>{boardLoad=null;pcbOpen(true)})}
+function boardOpen(){if(S.level)applyLevel(0);stopTour();bomClose();const w=document.createElement('div');w.setAttribute('role','status');w.style.cssText='position:fixed;inset:0;z-index:29;display:grid;place-items:center;background:#05070a;color:#dfe5ea;font:600 16px system-ui';w.textContent=S.lang==='de'?'Platine wird geladen …':'Loading the board …';document.body.append(w);
+ const no=()=>{w.remove();pcbOpen(true)};boardLoad=boardLoad||Promise.all(['pcb','sim','copper','parts','board'].map(boardJs));boardLoad.then(()=>setTimeout(()=>{if(LW8Board.open(S.lang))w.remove();else no()},40),()=>{boardLoad=null;no()})}
 function pcbOpen(on){$('pcb').hidden=!on;document.querySelector('#rail .pcbb').classList.toggle('on',on);if(on){if(!$('pcbS').firstChild)pcbBuild();PCB.sel=null;pcbText();pcbLive(0)}}
 {const b=document.createElement('button');b.className='pcbb';b.innerHTML='<b>10 cm</b><span></span>';b.onclick=()=>$('pcb').hidden?boardOpen():pcbOpen(false);$('rail').appendChild(b);$('pcbX').onclick=()=>pcbOpen(false)}
-function railUpd(){[...$('rail').children].forEach((b,i)=>{if(b.classList.contains('pcbb')){b.querySelector('span').textContent=PCB.T[S.lang].b;return}b.classList.toggle('on',i===S.level);b.querySelector('span').textContent=CONFIG.levels[i][S.lang][0]});if(!$('pcb').hidden)pcbText()}
+function railUpd(){[...$('rail').children].forEach((b,i)=>{if(b.classList.contains('pcbb')){b.querySelector('span').textContent=PCB.T[S.lang].b;b.setAttribute('aria-label',S.lang==='de'?'Steuerplatine live ansehen':'See the control board live');return}b.classList.toggle('on',i===S.level);b.querySelector('span').textContent=CONFIG.levels[i][S.lang][0]});if(!$('pcb').hidden)pcbText()}
 function applyLevel(i,quiet){
   if(i){bomClose();pcbOpen(false)}S.level=i;G1.visible=i===1;G2.visible=i===2;document.body.classList.toggle('lvl',i>0);$('lvlnav').hidden=i===0;$('lvdots').hidden=i!==1;S.sub=0;if(i===1)cueStart(CONFIG.levels[1].sub[0].cues,'sub');else if(i===2){S.cue=null;if(audio)audio.pause()}if(i===1&&!quiet)setTimeout(playLvl,0);$('sim2').hidden=i!==2;simLevels.k='';
   if(i===0){L0.forEach(o=>{o.visible=true});if(!quiet)go(S.step)}
