@@ -377,3 +377,6 @@ fieldset[hidden]{display:none}
 .contact .next{margin-top:18px;padding-top:16px;border-top:1px solid rgba(0,0,0,.18);color:var(--ink);font-size:15px}
 .contact .next b{display:block;margin-bottom:6px;font-size:16px}
 .contact .next ol{margin:0;padding-left:1.4em;list-style:decimal}.contact .next li{margin:3px 0}
+/* only for browsers that are not set to German */
+.enhint{display:none}
+[data-hint] .enhint{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 16px;background:#e8eef3;color:#0b121c;font:560 15px/1.3 var(--body);text-decoration:underline;text-underline-offset:4px}

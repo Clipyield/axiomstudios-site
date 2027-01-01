@@ -13,14 +13,16 @@
     if(sign)sign();
     var f=document.querySelector('#demoframe iframe');
     try{if(f&&f.contentWindow.__demo)f.contentWindow.__demo.setLang(l)}catch(e){}
-    if(save){try{localStorage.setItem(KEY,l)}catch(e){}}
+    if(save){root.removeAttribute('data-hint');try{localStorage.setItem(KEY,l)}catch(e){}}
   }
   var write=null,sign=null;
   var s=null;try{s=localStorage.getItem(KEY)}catch(e){}
   s=(location.search.match(/[?&]lang=(de|en)\b/)||[])[1]||s;
-  if(s!=='de'&&s!=='en')s=/^de/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'en')?'de':'en';
+  var asked=/[?&]lang=(de|en)\b/.test(location.search);
+  if(s!=='de'&&s!=='en')s='de';
   if(root.dataset.only)s=root.dataset.only;
-  setLang(s,false);
+  setLang(s,asked&&!root.dataset.only);
+  document.querySelectorAll('.enhint').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();setLang('en',true);var t=document.querySelector('[data-set-lang=en]');if(t)t.focus({preventScroll:true})})});
   document.querySelectorAll('[data-set-lang]').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.setLang,true)})});
   /* pages with one language each: the switch is a link, the homepage remembers the choice */
   document.querySelectorAll('.langs a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(KEY,a.hreflang)}catch(e){}})});
