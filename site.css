@@ -132,7 +132,7 @@ dialog.screen::backdrop{background:rgba(5,9,15,.88)}
 .shop .trades div{position:relative}
 .shop .trades input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .shop .trades label{display:block;min-height:0;margin:0;padding:0;border:0;background:none;font-weight:500;text-align:center;font-size:clamp(12.5px,1vw,15px);line-height:1.25;color:var(--mute);cursor:pointer}
-.shop .trades i{display:block;aspect-ratio:200/168;margin-bottom:7px;border-radius:8px;background:var(--bg-3) url(img/shop-kinds.jpg) calc(var(--n)*25%) 0/500% 100%;opacity:.72;transition:opacity .2s,box-shadow .2s}
+.shop .trades i{display:block;aspect-ratio:200/168;margin-bottom:7px;border-radius:8px;background:var(--bg-3) url(img/shop3d/kinds.webp) calc(var(--n)*25%) 0/500% 100%;opacity:.72;transition:opacity .2s,box-shadow .2s}
 .shop .trades input:hover+label i{opacity:1}
 .shop .trades input:checked+label{background:none;color:var(--text);font-weight:620}
 .shop .trades input:checked+label i{opacity:1;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--amber)}
