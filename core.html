@@ -9,7 +9,8 @@
 /* before first paint: right language, and always the secure address */
 (function(d,l){if(l.protocol==='http:'&&/(^|\.)axiomstudios\.at$/.test(l.hostname)){l.replace('https:'+l.href.slice(5));return}
 var s=(l.search.match(/[?&]lang=(de|en)\b/)||[])[1];try{s=s||localStorage.getItem('axiom-lang')}catch(e){}
-if(s!=='de'&&s!=='en')s=/^de/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'de')?'de':'en';
+/* German first for everyone, search engines included; other browsers get a small link to English */
+if(s!=='de'&&s!=='en'){s='de';if(!/^de/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'de'))d.setAttribute('data-hint','')}
 d.lang=s;d.setAttribute('data-lang',s)})(document.documentElement,location);
 </script>
 <link rel="stylesheet" href="fonts-v2.css?v=1226">
@@ -33,6 +34,7 @@ d.lang=s;d.setAttribute('data-lang',s)})(document.documentElement,location);
 <link rel="stylesheet" href="core-chat.css?v=1229">
 </head>
 <body>
+<a class="enhint" href="?lang=en" lang="en" hreflang="en">Read this page in English</a>
 <nav class="top" id="nav" aria-label="Main">
   <div class="wrap">
     <a class="mark" href="./">AXIOM<span>.studios</span></a>
