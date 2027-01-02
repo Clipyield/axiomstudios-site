@@ -9,6 +9,7 @@
     document.querySelectorAll('[data-set-lang]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.setLang===l))});
     document.querySelectorAll('[data-img-de]').forEach(function(i){i.src=i.getAttribute('data-img-'+l)});
     if($('demofull'))$('demofull').href='demo/waermepumpe/?lang='+l;
+    if($('demoboard'))$('demoboard').href='demo/waermepumpe/?board=1&lang='+l;
     if(write)write();
     if(sign)sign();
     var f=document.querySelector('#demoframe iframe');
