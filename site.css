@@ -5,9 +5,9 @@
   --amber:#eaa84c; --amber-2:#f6c680; --ink:#101823;
   --snow:#eaeff4; --snow-line:#c3cedb; --ink-2:#45566a; --rust:#8a4b00;
   --red:#ff6257; --core:#c8ff1a;
-  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
-  --body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"Archivo","Archivo Head","Helvetica Neue",Arial,sans-serif;
+  --body:"Archivo","Archivo Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Archivo","Archivo Text",system-ui,-apple-system,"Segoe UI",sans-serif;
   --pad:clamp(18px,4vw,64px); --gap:clamp(72px,10vw,152px);
 }
 *{box-sizing:border-box}
@@ -383,3 +383,4 @@ fieldset[hidden]{display:none}
 /* only for browsers that are not set to German */
 .enhint{display:none}
 [data-hint] .enhint{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 16px;background:#e8eef3;color:#0b121c;font:560 15px/1.3 var(--body);text-decoration:underline;text-underline-offset:4px}
+@media (max-width:420px){.row{column-gap:8px}}
