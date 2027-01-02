@@ -183,7 +183,7 @@ dialog.screen::backdrop{background:rgba(5,9,15,.88)}
 #demostart:hover{background:rgba(8,13,21,.12)}
 [data-lang=en] #demoframe{background-image:url(img/waermepumpe-demo-poster-en.jpg)}
 #demoframe+.row{margin-top:22px}
-@media (max-width:760px){#demoframe{aspect-ratio:4/5}}
+@media (max-width:1000px){#demoframe{aspect-ratio:auto;height:min(86vh,760px);height:min(86svh,760px);min-height:600px;max-height:none}}
 
 /* process: a real order, so it is numbered; next to it one real scene, preview against film */
 .make{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(34px,6vw,110px);align-items:center}
